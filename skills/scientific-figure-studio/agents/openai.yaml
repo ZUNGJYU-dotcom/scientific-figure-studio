@@ -1,4 +1,4 @@
 interface:
   display_name: "Scientific Figure Studio"
-  short_description: "Draw scientific schematics and check overlaps"
-  default_prompt: "Use $scientific-figure-studio to create an editable English mechanism diagram from my notes, verify its sources, and check label overlaps and part clearances."
+  short_description: "Draw and revise editable schematics for papers and theses"
+  default_prompt: "Use $scientific-figure-studio to turn my method or apparatus sketch into an editable English figure. Keep my evidence and sources, check callouts and clearances, and give me the PowerPoint file and a separate caption."

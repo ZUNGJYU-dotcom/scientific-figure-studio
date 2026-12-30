@@ -1,8 +1,50 @@
 # Scientific Figure Studio
 
-[English](README.en.md) · [下载 Skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-figure-studio-v1.1.0.zip) · [可编辑 PPTX](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pptx) · [PDF 预览](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pdf)
+[English](README.en.md) · [下载 Skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-figure-studio-v1.2.0.zip) · [可编辑 PPTX](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-schematics.pptx) · [PDF 预览](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-schematics.pdf)
 
-用于论文、海报和答辩的**英文科研示意图**制作工具。它把构图、建模、原生 PowerPoint 标注、来源记录和碰撞检查整理成一个 Codex Skill，也可以单独运行本地脚本。
+给写毕设、硕博学位论文和期刊论文的同学。**在你平时用的 Agent 里发中文需求，拿到一张可以继续改的英文示意图。** 附自己的装置图、草稿或实验步骤，说明要讲清哪个关系。Skill 会指导 Agent 组织材料、绘制、检查并另存修订版。
+
+[第一次使用](skills/scientific-figure-studio/START_HERE.md) · [按 Agent 安装](skills/scientific-figure-studio/references/agent-guide.md) · [12 条示例指令](skills/scientific-figure-studio/references/student-prompts.md) · [验证范围](docs/VERIFICATION.md)
+
+[![悬臂梁加载装置，标出固定端、应变片、加载端和砝码](docs/student/device.png)](skills/scientific-figure-studio/assets/teaching/device.pptx)
+
+图里的悬臂梁由 Blender 建模。下载[装置图 PPTX](skills/scientific-figure-studio/assets/teaching/device.pptx)，直接点选一条引线、圆点或英文标签就能改。渲染图可以整张替换。改三维结构时，用[建模脚本](skills/scientific-figure-studio/scripts/student_models.py)重建。
+
+## 只安装一个 Skill
+
+1. [下载完整 ZIP](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-figure-studio-v1.2.0.zip)，解压并保留整个 `scientific-figure-studio` 文件夹。里面应直接看到 `SKILL.md`。也可从仓库复制包含 [SKILL.md](skills/scientific-figure-studio/SKILL.md) 的同名文件夹。
+2. 在[安装指南](skills/scientific-figure-studio/references/agent-guide.md)中找到你的工具，把文件夹放入项目技能目录。列有 Codex、Claude Code、Gemini CLI、Cursor、OpenCode、VS Code 中的 GitHub Copilot、Qwen Code、TRAE、Qoder CLI、OpenClaw 的目录及官方文档。支持直接让 Agent 检查并复制到指定项目。
+3. 按宿主说明刷新或开启新会话。附上你有权使用的素材。第一次可以只发一段方法描述，看看输出是否能在自己的编辑器里继续修改。
+
+> 使用 scientific-figure-studio。实验顺序是样品制备、力传感器标定、加载测试和误差分析。请画一张宽 150 mm 的技术路线图。用英文短标签，给我可编辑 PPTX、SVG 和中英文图注。不要补写我没做过的实验。
+
+> 导师要求改为 85 mm 单栏。第二步改成 Force calibration，保留其他步骤和顺序。按最终尺寸重排，字号至少 8 pt。保留原稿并同步导出新版本。
+
+**使用条件**　基础出图需要 Agent 能读写项目文件、运行 Python 3.10+，仅聊天的环境可以提供构图方案。Skill 的基础脚本只使用标准库，执行时无需联网。宿主、账号和模型权限由使用者自备。不同版本的技能发现方式可能不同。十种目录均在独立项目内试装并运行过脚本，客户端登录和自动触发没有逐一实测。完整 Skill 和示例可在本仓库免费获取。
+
+## 四种常用任务
+
+| 类型 | 交给 Agent 的材料 | 打开示例 |
+| --- | --- | --- |
+| 装置标注 | 一张自有图片、1 至 12 个可辨认的位置及名称 | [PPTX](skills/scientific-figure-studio/assets/teaching/device.pptx) · [预览](docs/student/device.png) |
+| 技术路线 | 按顺序给出 2 至 8 步可复核的操作，可逐步配图 | [PPTX](skills/scientific-figure-studio/assets/teaching/route.pptx) · [预览](docs/student/route.png) |
+| 双状态对照 | 两幅保持视角和比例的图片，说明什么发生了改变 | [PPTX](skills/scientific-figure-studio/assets/teaching/pair.pptx) · [预览](docs/student/pair.png) |
+| 多图拼版 | 2 至 6 幅图片，以及需要保留的标尺与出处 | [PPTX](skills/scientific-figure-studio/assets/teaching/plate.pptx) · [预览](docs/student/plate.png) |
+
+[![电容式传感器从底部电极、间隔柱到顶层与引线的装配路线](docs/student/route.png)](skills/scientific-figure-studio/assets/teaching/route.pptx)
+
+`paper.py` 为每张图保留 PPTX、SVG、图注、工程文件和预检记录。SVG 中的位图仍然是位图。使用 Windows 桌面 PowerPoint 校样后，可将匹配的 PNG 和可编辑图注放入新的 Word 文档。详见[执行手册](skills/scientific-figure-studio/references/paper-guide.md)。教学图不代表实测数据。
+
+<details>
+<summary>在 Codex 中通过安装器获取固定版本</summary>
+
+```text
+$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.2.0/skills/scientific-figure-studio 安装该 Skill。
+```
+
+安装后开启新会话。若已有旧版本，先备份改过的文件，避免同一项目出现多个版本。
+
+</details>
 
 ## 触觉传感案例
 
@@ -14,20 +56,6 @@
 | [环形总览的来源](docs/CREDITS.md#1-tactile-sensing) | [分类图的来源](docs/CREDITS.md#2-tactile-cues) | [各机理的文献](docs/CREDITS.md#3-transduction-principles) |
 
 这三张经许可公开的案例以静态图展示。第一张含有裁切、缩放和重新编排的论文分图。请随图保留[作者、原文图号、改动与许可记录](docs/CREDITS.md)。仓库中的安装包和可编辑模板以独立建模的弹簧加载装置与流通池为例。
-
-## 在 Codex 中使用
-
-把下面一句话发给 Codex，或下载页面顶部的安装包，把解压后的 `scientific-figure-studio` 文件夹放进 `$CODEX_HOME/skills`。默认路径是 `~/.codex/skills`。文件夹内应直接包含 `SKILL.md`。
-
-```text
-$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.1.0/skills/scientific-figure-studio 安装这个 Skill。
-```
-
-安装后，在下一轮对话中附上结构草图、已有 PPT 或建模文件。可以这样提要求。
-
-> $scientific-figure-studio 请用我的装置图画一张英文工作机理图。左边是原始状态，右边是受压状态。保持机位、比例和固定部件一致，标明位移与力各由哪个部件测量。引线避开指针和导线。交付可编辑 PPTX、校样和碰撞检查结果。
-
-> $scientific-figure-studio 按我给的参考图学习分区和阅读顺序，用我的材料和术语重画技术路线。先交代输入，再展示关键结构变化和最终读出。把各分图的出处、许可和改动写进备注。
 
 ## 七种可编辑版式
 
@@ -53,6 +81,8 @@ $skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-stud
 
 ```sh
 cd skills/scientific-figure-studio
+python scripts/agent_setup.py
+python scripts/paper.py demo --out student-examples
 python scripts/studio.py demo --out demo-files --collection
 python scripts/studio.py check demo-files/collection.pptx --strict --require-notes --project assets/example/project.json
 ```

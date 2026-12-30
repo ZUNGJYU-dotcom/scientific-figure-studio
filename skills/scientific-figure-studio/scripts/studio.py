@@ -21,7 +21,7 @@ from guards import project_for_check
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "assets" / "templates"
 EXAMPLE = ROOT / "assets" / "example" / "project.json"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 
 def serial(obj):
@@ -181,6 +181,7 @@ def verify(args):
             pages.append(args.out/"proof.pdf")
         if any(not p.is_file() or p.stat().st_size == 0 for p in pages):
             raise Invalid("Missing proof output. Inspect the partial export and use a new folder.")
+        result['proof_files'] = {p.name: fingerprint(p) for p in pages}
     strict = live or args.strict
     result["accepted"] = result["ok"] and not (strict and result["review"])
     if output:

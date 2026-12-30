@@ -1,8 +1,50 @@
 # Scientific Figure Studio
 
-[中文](README.md) · [Installable skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-figure-studio-v1.1.0.zip) · [Editable PowerPoint collection](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pptx) · [PDF proof](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pdf)
+[中文](README.md) · [Installable skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-figure-studio-v1.2.0.zip) · [Editable PowerPoint collection](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-schematics.pptx) · [PDF proof](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-schematics.pdf)
 
-A Codex skill and local toolkit for English scientific schematics in papers, posters and thesis defenses. Draw a physical mechanism, map a field, show an assembly or explain a technical route. Keep labels editable and the evidence for each panel close to the artwork.
+**Create and revise English scientific schematics in your existing agent.** Start with a method, sketch or authorized image from a thesis, dissertation or journal manuscript. Describe the relationship you want to communicate. The skill guides your agent through composition, construction, source tracking and checks.
+
+[Quick start](skills/scientific-figure-studio/START_HERE.md#quick-start-in-english) · [Host directories](skills/scientific-figure-studio/references/agent-guide.md) · [12 example requests in Chinese](skills/scientific-figure-studio/references/student-prompts.md) · [Verification](docs/VERIFICATION.md)
+
+[![A cantilever fixture showing the supports, strain gauge, load hanger and weights](docs/student/device.png)](skills/scientific-figure-studio/assets/teaching/device.pptx)
+
+Open the [apparatus example](skills/scientific-figure-studio/assets/teaching/device.pptx) in PowerPoint to edit each label, leader and marker. Replace the transparent image or change the three-dimensional assembly using the included [Blender source](skills/scientific-figure-studio/scripts/student_models.py).
+
+## Install in your agent
+
+1. [Download the full ZIP](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-figure-studio-v1.2.0.zip) and extract the intact `scientific-figure-studio` folder. Check that `SKILL.md` is directly inside it.
+2. Use the [directory table and vendor links](skills/scientific-figure-studio/references/agent-guide.md) to select one project location for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot in VS Code, Qwen Code, TRAE, Qoder CLI or OpenClaw. Copy the folder into that location. An agent with local file access can also run `python scripts/agent_setup.py --agent claude --project "path/to/project"` from the skill folder. Change the host and path. Inspect the preview before adding `--apply`.
+3. Refresh skills or start a new session as directed by the host. Supply materials you have permission to use.
+
+> Use scientific-figure-studio to show these four steps in a 150 mm workflow. Prepare the specimen, calibrate the force sensor, run the loading test and analyze errors. Return editable PowerPoint labels and arrows, an SVG and a separate caption. Keep the original sequence.
+
+> Reflow this figure for an 85 mm column. Change the second label to Force calibration and keep all text at least 8 pt. Retain the previous version.
+
+File generation requires local read and write access, command execution and Python 3.10+. Core helpers use the standard library and run offline. A chat-only environment can discuss the design. Access to an agent and model is separate. The ten project paths were tested with isolated file copies and script runs. Login, discovery and automatic triggering have not been tested across all clients. The complete skill and examples are free to download.
+
+## Four student workflows
+
+| Task | Input | Preview and editable file |
+| --- | --- | --- |
+| Annotated apparatus | One image with 1 to 12 identified landmarks | [Image](docs/student/device.png) · [PowerPoint](skills/scientific-figure-studio/assets/teaching/device.pptx) |
+| Sequence | 2 to 8 ordered stages, with optional images | [Image](docs/student/route.png) · [PowerPoint](skills/scientific-figure-studio/assets/teaching/route.pptx) |
+| State comparison | Two registered views | [Image](docs/student/pair.png) · [PowerPoint](skills/scientific-figure-studio/assets/teaching/pair.pptx) |
+| Plate | 2 to 6 related images with sources and original scale bars | [Image](docs/student/plate.png) · [PowerPoint](skills/scientific-figure-studio/assets/teaching/plate.pptx) |
+
+[![Four illustrated assembly stages of a compliant capacitive sensor](docs/student/route.png)](skills/scientific-figure-studio/assets/teaching/route.pptx)
+
+`paper.py` saves the editable slide, SVG, caption, source plan and layout report together. Raster images remain raster in SVG. After measured proofing with desktop PowerPoint on Windows, `word_figure.py` can place the matching PNG and editable caption in a new Word document. The models are instructional illustrations.
+
+<details>
+<summary>Use the Codex installer with a fixed version</summary>
+
+```text
+$skill-installer Install https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.2.0/skills/scientific-figure-studio
+```
+
+Start a new conversation after installation. Back up local edits before updating any existing copy.
+
+</details>
 
 ## Three tactile sensing examples
 
@@ -12,20 +54,6 @@ A Codex skill and local toolkit for English scientific schematics in papers, pos
 | [Overview credits](docs/CREDITS.md#1-tactile-sensing) | [Layout and studies](docs/CREDITS.md#2-tactile-cues) | [Sources by mechanism](docs/CREDITS.md#3-transduction-principles) |
 
 These examples are shared as static illustrations. Several panels in the first figure are licensed excerpts from papers. Keep the [source and license register](docs/CREDITS.md) with the figures. The installable skill includes a separate set of editable examples featuring original models of a compression fixture and a gasketed flow cell.
-
-## Use in Codex
-
-Ask Codex to install the versioned skill.
-
-```text
-$skill-installer Install https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.1.0/skills/scientific-figure-studio
-```
-
-Alternatively, extract the release ZIP into `$CODEX_HOME/skills`, normally `~/.codex/skills`. Look for `scientific-figure-studio/SKILL.md`. On the next turn, attach your drawing or editable model and describe what the reader should understand.
-
-> $scientific-figure-studio Draw my fixture at rest and under compression. Use matched cameras and show where displacement and force are measured. Keep leaders away from the gauge face and cables. Deliver an editable PPTX, a proof and the collision report.
-
-> $scientific-figure-studio Study the reading order of the supplied schematic. Build a new technical route with my components, keep the artwork in English and record sources and changes in the notes.
 
 ## Editable examples
 

@@ -1,0 +1,338 @@
+{
+  "beam": {
+    "w": 1680,
+    "h": 1140,
+    "marks": [
+      {
+        "name": "Clamp",
+        "at": [
+          0.155274,
+          0.29848
+        ],
+        "first_hit": "Top jaw"
+      },
+      {
+        "name": "Fixed support",
+        "at": [
+          0.151758,
+          0.501139
+        ],
+        "first_hit": "Support"
+      },
+      {
+        "name": "Base",
+        "at": [
+          0.152606,
+          0.779714
+        ],
+        "first_hit": "Foot"
+      },
+      {
+        "name": "Strain gauge",
+        "at": [
+          0.362546,
+          0.301931
+        ],
+        "first_hit": "Meander"
+      },
+      {
+        "name": "Cantilever",
+        "at": [
+          0.664048,
+          0.442609
+        ],
+        "first_hit": "Beam"
+      },
+      {
+        "name": "Load hanger",
+        "at": [
+          0.815212,
+          0.461061
+        ],
+        "first_hit": "Loading pad"
+      },
+      {
+        "name": "Weights",
+        "at": [
+          0.813237,
+          0.759092
+        ],
+        "first_hit": "Mass.001"
+      }
+    ],
+    "contacts": [
+      [
+        "Foot",
+        "Foot rim"
+      ],
+      [
+        "Foot rim",
+        "Support"
+      ],
+      [
+        "Beam",
+        "Top jaw"
+      ]
+    ]
+  },
+  "beam_rest": {
+    "w": 1680,
+    "h": 1140,
+    "marks": [
+      {
+        "name": "Clamp",
+        "at": [
+          0.155274,
+          0.29848
+        ],
+        "first_hit": "Top jaw"
+      },
+      {
+        "name": "Fixed support",
+        "at": [
+          0.151758,
+          0.501139
+        ],
+        "first_hit": "Support"
+      },
+      {
+        "name": "Base",
+        "at": [
+          0.152606,
+          0.779714
+        ],
+        "first_hit": "Foot"
+      },
+      {
+        "name": "Strain gauge",
+        "at": [
+          0.362546,
+          0.299366
+        ],
+        "first_hit": "Meander"
+      },
+      {
+        "name": "Cantilever",
+        "at": [
+          0.664048,
+          0.404124
+        ],
+        "first_hit": "Beam"
+      },
+      {
+        "name": "Load hanger",
+        "at": [
+          0.815212,
+          0.39739
+        ],
+        "first_hit": "Loading pad"
+      }
+    ],
+    "contacts": [
+      [
+        "Foot",
+        "Foot rim"
+      ],
+      [
+        "Foot rim",
+        "Support"
+      ],
+      [
+        "Beam",
+        "Top jaw"
+      ]
+    ]
+  },
+  "capacitor": {
+    "w": 1620,
+    "h": 980,
+    "marks": [
+      {
+        "name": "Plunger",
+        "at": [
+          0.461332,
+          0.335297
+        ],
+        "first_hit": "Plunger"
+      },
+      {
+        "name": "Top film",
+        "at": [
+          0.214951,
+          0.510901
+        ],
+        "first_hit": "Top carrier"
+      },
+      {
+        "name": "Spacer",
+        "at": [
+          0.555248,
+          0.707254
+        ],
+        "first_hit": "Pillar.005"
+      },
+      {
+        "name": "Base film",
+        "at": [
+          0.635231,
+          0.846524
+        ],
+        "first_hit": "Lower carrier"
+      }
+    ],
+    "contacts": [
+      [
+        "Lower carrier",
+        "Lower electrode"
+      ],
+      [
+        "Lower electrode",
+        "Pillar.005"
+      ],
+      [
+        "Pillar.005",
+        "Top electrode"
+      ],
+      [
+        "Top electrode",
+        "Top carrier"
+      ],
+      [
+        "Top carrier",
+        "Loading head"
+      ]
+    ]
+  },
+  "compressed": {
+    "w": 1620,
+    "h": 980,
+    "marks": [
+      {
+        "name": "Plunger",
+        "at": [
+          0.461332,
+          0.411615
+        ],
+        "first_hit": "Plunger"
+      },
+      {
+        "name": "Top film",
+        "at": [
+          0.214951,
+          0.587219
+        ],
+        "first_hit": "Top carrier"
+      },
+      {
+        "name": "Spacer",
+        "at": [
+          0.555248,
+          0.736255
+        ],
+        "first_hit": "Pillar.005"
+      },
+      {
+        "name": "Base film",
+        "at": [
+          0.635231,
+          0.846524
+        ],
+        "first_hit": "Lower carrier"
+      }
+    ],
+    "contacts": [
+      [
+        "Lower carrier",
+        "Lower electrode"
+      ],
+      [
+        "Lower electrode",
+        "Pillar.005"
+      ],
+      [
+        "Pillar.005",
+        "Top electrode"
+      ],
+      [
+        "Top electrode",
+        "Top carrier"
+      ],
+      [
+        "Top carrier",
+        "Loading head"
+      ]
+    ]
+  },
+  "electrode": {
+    "w": 1620,
+    "h": 980,
+    "marks": [],
+    "contacts": [
+      [
+        "Lower carrier",
+        "Lower electrode"
+      ]
+    ]
+  },
+  "pillars": {
+    "w": 1620,
+    "h": 980,
+    "marks": [],
+    "contacts": [
+      [
+        "Lower carrier",
+        "Lower electrode"
+      ],
+      [
+        "Lower electrode",
+        "Pillar.005"
+      ]
+    ]
+  },
+  "sandwich": {
+    "w": 1620,
+    "h": 980,
+    "marks": [],
+    "contacts": [
+      [
+        "Lower carrier",
+        "Lower electrode"
+      ],
+      [
+        "Lower electrode",
+        "Pillar.005"
+      ],
+      [
+        "Pillar.005",
+        "Top electrode"
+      ],
+      [
+        "Top electrode",
+        "Top carrier"
+      ]
+    ]
+  },
+  "sensor": {
+    "w": 1620,
+    "h": 980,
+    "marks": [],
+    "contacts": [
+      [
+        "Lower carrier",
+        "Lower electrode"
+      ],
+      [
+        "Lower electrode",
+        "Pillar.005"
+      ],
+      [
+        "Pillar.005",
+        "Top electrode"
+      ],
+      [
+        "Top electrode",
+        "Top carrier"
+      ]
+    ]
+  }
+}
