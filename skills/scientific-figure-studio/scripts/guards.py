@@ -76,7 +76,7 @@ def check_regions(tree, objects, page, regions):
         for item in objects:
             if item.kind == "text" or item.name.startswith("Anchor "):
                 hit = overlap(target, item.rect, item.radius)
-            elif item.leader or item.name.startswith("Registration "):
+            elif item.leader or item.name.startswith(("Registration ","Path ")):
                 hit = any(enters(line, target, item.radius+1) for line in item.path)
             else:
                 continue

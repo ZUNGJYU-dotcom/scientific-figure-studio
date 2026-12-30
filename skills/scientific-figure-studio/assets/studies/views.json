@@ -1,0 +1,6056 @@
+{
+  "version": "1.3.0",
+  "views": {
+    "stomata-anatomy": {
+      "sha256": "07778b6f8763f9269915eff9f4c43ac84a2a28ca75e041dc949122af8e476559",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Chloroplast",
+          "at": [
+            0.6391376,
+            0.347059
+          ],
+          "side": "right",
+          "level": 0.18
+        },
+        {
+          "text": "Nucleus",
+          "at": [
+            0.4913214,
+            0.6110207
+          ],
+          "side": "right",
+          "level": 0.79
+        },
+        {
+          "text": "Guard cell",
+          "at": [
+            0.3869545,
+            0.2712845
+          ],
+          "side": "left",
+          "level": 0.22
+        },
+        {
+          "text": "Stomatal pore",
+          "at": [
+            0.4279001,
+            0.484149
+          ],
+          "side": "left",
+          "level": 0.53
+        },
+        {
+          "text": "Epidermis",
+          "at": [
+            0.1619758,
+            0.6470823
+          ],
+          "side": "left",
+          "level": 0.81
+        },
+        {
+          "text": "Cell wall",
+          "at": [
+            0.7186365,
+            0.6346601
+          ],
+          "side": "right",
+          "level": 0.55
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          2.0104994773864746,
+          -9.047246932983398,
+          23.981407165527344
+        ],
+        "center": [
+          0.01049951370805502,
+          -0.04724670946598053,
+          -0.018592482432723045
+        ],
+        "width": 9.748335688114166,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Air space",
+          "b": "Upper guard cell",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.4901161193847656e-08,
+          "witness_distance": 1.4901161193847656e-08
+        },
+        {
+          "frame": 1,
+          "a": "Upper guard cell",
+          "b": "Interior 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Chloroplast",
+          "at": [
+            0.6391376,
+            0.347059
+          ],
+          "expected": [
+            "Chloroplast 0 5"
+          ],
+          "first_hit": "Chloroplast 0 5",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Nucleus",
+          "at": [
+            0.4913214,
+            0.6110207
+          ],
+          "expected": [
+            "Nucleus 1"
+          ],
+          "first_hit": "Nucleus 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Guard cell",
+          "at": [
+            0.3869545,
+            0.2712845
+          ],
+          "expected": [
+            "Interior 0"
+          ],
+          "first_hit": "Interior 0",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Stomatal pore",
+          "at": [
+            0.4279001,
+            0.484149
+          ],
+          "expected": [
+            "Air space"
+          ],
+          "first_hit": "Air space",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Epidermis",
+          "at": [
+            0.1619758,
+            0.6470823
+          ],
+          "expected": [
+            "Pavement 10",
+            "Pavement 11",
+            "Pavement 12"
+          ],
+          "first_hit": "Pavement 10",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Cell wall",
+          "at": [
+            0.7186365,
+            0.6346601
+          ],
+          "expected": [
+            "Lower guard cell"
+          ],
+          "first_hit": "Lower guard cell",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Two guard cell margins remain ordered"
+      ]
+    },
+    "stomata-closed": {
+      "sha256": "ec89592fdbc5b69ad23ce27c518a71de12fc993666b8df5ccb80c9074ab23113",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          0.0,
+          -2.008441209793091,
+          23.999296188354492
+        ],
+        "center": [
+          0.0,
+          -0.008441276848316193,
+          -0.0007034362643025815
+        ],
+        "width": 8.66254058265686,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Air space",
+          "b": "Upper guard cell",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.4901161193847656e-08,
+          "witness_distance": 1.4901161193847656e-08
+        },
+        {
+          "frame": 1,
+          "a": "Upper guard cell",
+          "b": "Interior 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Two guard cell margins remain ordered"
+      ]
+    },
+    "stomata-open": {
+      "sha256": "bef510a3385648cffffa5d4ea077d2ad79660d1a39a07db3b82753c3f63d0546",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          0.0,
+          -2.008441209793091,
+          23.999296188354492
+        ],
+        "center": [
+          0.0,
+          -0.008441276848316193,
+          -0.0007034362643025815
+        ],
+        "width": 8.66254058265686,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Air space",
+          "b": "Upper guard cell",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.4901161193847656e-08,
+          "witness_distance": 1.4901161193847656e-08
+        },
+        {
+          "frame": 1,
+          "a": "Upper guard cell",
+          "b": "Interior 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Two guard cell margins remain ordered"
+      ]
+    },
+    "axon-section": {
+      "sha256": "52f4b14cbd18a0ca61e770a520f65f320953c48e97728a7172b903fc2aaeb14d",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Myelin sheath",
+          "at": [
+            0.1388974,
+            0.4073706
+          ],
+          "side": "left",
+          "level": 0.25
+        },
+        {
+          "text": "Node of Ranvier",
+          "at": [
+            0.3314958,
+            0.481218
+          ],
+          "side": "left",
+          "level": 0.72
+        },
+        {
+          "text": "Glial nucleus",
+          "at": [
+            0.4575831,
+            0.4458899
+          ],
+          "side": "right",
+          "level": 0.14
+        },
+        {
+          "text": "Myelin layers",
+          "at": [
+            0.8401747,
+            0.5780403
+          ],
+          "side": "right",
+          "level": 0.54
+        },
+        {
+          "text": "Axon",
+          "at": [
+            0.9330245,
+            0.6083726
+          ],
+          "side": "right",
+          "level": 0.84
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          10.995291709899902,
+          -18.991867065429688,
+          8.025787353515625
+        ],
+        "center": [
+          -0.0047081150114536285,
+          0.008132198825478554,
+          0.025787634775042534
+        ],
+        "width": 8.847318760871888,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Wrap 0 4",
+          "b": "Wrap 1 4",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.7060000896453857
+        },
+        {
+          "frame": 1,
+          "a": "Wrap 1 4",
+          "b": "Wrap 2 4",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 1.0260000228881836
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Myelin sheath",
+          "at": [
+            0.1388974,
+            0.4073706
+          ],
+          "expected": [
+            "Wrap 0 4"
+          ],
+          "first_hit": "Wrap 0 4",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Node of Ranvier",
+          "at": [
+            0.3314958,
+            0.481218
+          ],
+          "expected": [
+            "Axolemma"
+          ],
+          "first_hit": "Axolemma",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Glial nucleus",
+          "at": [
+            0.4575831,
+            0.4458899
+          ],
+          "expected": [
+            "Glial nucleus 1"
+          ],
+          "first_hit": "Glial nucleus 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Myelin layers",
+          "at": [
+            0.8401747,
+            0.5780403
+          ],
+          "expected": [
+            "Wrap 2 0",
+            "Wrap 2 1",
+            "Wrap 2 2",
+            "Wrap 2 3",
+            "Wrap 2 4"
+          ],
+          "first_hit": "Wrap 2 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Axon",
+          "at": [
+            0.9330245,
+            0.6083726
+          ],
+          "expected": [
+            "Axon"
+          ],
+          "first_hit": "Axon",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Axon and sheath share a longitudinal axis"
+      ]
+    },
+    "axon-bare": {
+      "sha256": "52d44f3fe0af0620b0a2170885e08d937877d5aca388b3713e089190f8366533",
+      "size": [
+        2178,
+        656
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.0792954,
+            0.1528498
+          ],
+          "end": [
+            0.1673498,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.1869175,
+            0.1528498
+          ],
+          "end": [
+            0.2749719,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.2945396,
+            0.1528498
+          ],
+          "end": [
+            0.382594,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.4021617,
+            0.1528498
+          ],
+          "end": [
+            0.4902162,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.5097838,
+            0.1528498
+          ],
+          "end": [
+            0.5978383,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.617406,
+            0.1528498
+          ],
+          "end": [
+            0.7054604,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.725028,
+            0.1528498
+          ],
+          "end": [
+            0.8130825,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.8326502,
+            0.1528498
+          ],
+          "end": [
+            0.9207047,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -23.975557327270508,
+          4.146660327911377
+        ],
+        "center": [
+          0.0,
+          0.024443387985229492,
+          0.14666031301021576
+        ],
+        "width": 9.709899583816528,
+        "size": [
+          1980,
+          596
+        ]
+      },
+      "pairs": [],
+      "landmarks": [],
+      "conditions": [
+        "Axon and sheath share a longitudinal axis"
+      ]
+    },
+    "axon-wrapped": {
+      "sha256": "9f0396f65cd88df23fe378e0d57c074c401bdf527233202baa4227c1ff323eba",
+      "size": [
+        2178,
+        656
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.0792954,
+            0.1528498
+          ],
+          "end": [
+            0.3470633,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.366631,
+            0.1528498
+          ],
+          "end": [
+            0.633369,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.6529367,
+            0.1528498
+          ],
+          "end": [
+            0.9207047,
+            0.1528498
+          ],
+          "color": "teal",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -23.975557327270508,
+          4.146660327911377
+        ],
+        "center": [
+          0.0,
+          0.024443387985229492,
+          0.14666031301021576
+        ],
+        "width": 9.709899583816528,
+        "size": [
+          1980,
+          596
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Wrap 0 4",
+          "b": "Wrap 1 4",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.7060000896453857
+        },
+        {
+          "frame": 1,
+          "a": "Wrap 1 4",
+          "b": "Wrap 2 4",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.7060000896453857
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Axon and sheath share a longitudinal axis"
+      ]
+    },
+    "cell-stack": {
+      "sha256": "254a459319659753a7ef72fb4301ec84f9b7c579f5089becf9026f7b845786d2",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Al collector",
+          "at": [
+            0.5951334,
+            0.2389711
+          ],
+          "side": "right",
+          "level": 0.09
+        },
+        {
+          "text": "Metal oxide",
+          "at": [
+            0.2554771,
+            0.4367455
+          ],
+          "side": "left",
+          "level": 0.27
+        },
+        {
+          "text": "Separator",
+          "at": [
+            0.5523977,
+            0.6279507
+          ],
+          "side": "right",
+          "level": 0.5
+        },
+        {
+          "text": "Graphite",
+          "at": [
+            0.2443287,
+            0.7134506
+          ],
+          "side": "left",
+          "level": 0.71
+        },
+        {
+          "text": "Cu collector",
+          "at": [
+            0.6107413,
+            0.9220742
+          ],
+          "side": "right",
+          "level": 0.9
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          6.745211601257324,
+          -20.23563575744629,
+          11.783516883850098
+        ],
+        "center": [
+          -0.25478819012641907,
+          0.7643646597862244,
+          1.7835166454315186
+        ],
+        "width": 8.509548796941363,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Copper foil",
+          "b": "Graphite",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.7599999383091927
+        },
+        {
+          "frame": 1,
+          "a": "Flakes",
+          "b": "Separator",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.7970001697540283
+        },
+        {
+          "frame": 1,
+          "a": "Separator",
+          "b": "Positive layer",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.7249999046325684
+        },
+        {
+          "frame": 1,
+          "a": "Oxide grains",
+          "b": "Aluminum foil",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.7989997863769531
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Al collector",
+          "at": [
+            0.5951334,
+            0.2389711
+          ],
+          "expected": [
+            "Aluminum foil"
+          ],
+          "first_hit": "Aluminum foil",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Metal oxide",
+          "at": [
+            0.2554771,
+            0.4367455
+          ],
+          "expected": [
+            "Positive layer"
+          ],
+          "first_hit": "Positive layer",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Separator",
+          "at": [
+            0.5523977,
+            0.6279507
+          ],
+          "expected": [
+            "Separator"
+          ],
+          "first_hit": "Separator",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Graphite",
+          "at": [
+            0.2443287,
+            0.7134506
+          ],
+          "expected": [
+            "Graphite"
+          ],
+          "first_hit": "Graphite",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Cu collector",
+          "at": [
+            0.6107413,
+            0.9220742
+          ],
+          "expected": [
+            "Copper foil"
+          ],
+          "first_hit": "Copper foil",
+          "issues": []
+        }
+      ],
+      "conditions": []
+    },
+    "cell-discharge": {
+      "sha256": "db166f220e3fa280b171d85374d8977d66a2ac4c4235db48897caae40f21f7f6",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.327471,
+            0.6199797
+          ],
+          "end": [
+            0.6393687,
+            0.6324308
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.230874,
+            0.095606
+          ],
+          "end": [
+            0.7648007,
+            0.1169205
+          ],
+          "color": "copper",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          2.9420111179351807,
+          -21.57474708557129,
+          6.90590238571167
+        ],
+        "center": [
+          -0.05798892304301262,
+          0.42525216937065125,
+          1.9059025049209595
+        ],
+        "width": 7.497196688652038,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Graphite",
+          "b": "Electrolyte",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 2.9802322387695312e-08
+        },
+        {
+          "frame": 1,
+          "a": "Electrolyte",
+          "b": "Oxide",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 2.9802322387695312e-08
+        },
+        {
+          "frame": 1,
+          "a": "Graphite",
+          "b": "Membrane",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 1.424999974668026
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "cell-charge": {
+      "sha256": "4926d5b7a3c54550af35e00f00c07c720d4b79976449d065269840781cdc9a66",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.6393687,
+            0.6324308
+          ],
+          "end": [
+            0.327471,
+            0.6199797
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.7648007,
+            0.1169205
+          ],
+          "end": [
+            0.230874,
+            0.095606
+          ],
+          "color": "copper",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          2.9420111179351807,
+          -21.57474708557129,
+          6.90590238571167
+        ],
+        "center": [
+          -0.05798892304301262,
+          0.42525216937065125,
+          1.9059025049209595
+        ],
+        "width": 7.497196688652038,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Graphite",
+          "b": "Electrolyte",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 2.9802322387695312e-08
+        },
+        {
+          "frame": 1,
+          "a": "Electrolyte",
+          "b": "Oxide",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 2.9802322387695312e-08
+        },
+        {
+          "frame": 1,
+          "a": "Graphite",
+          "b": "Membrane",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 1.424999974668026
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "catalysis-surface": {
+      "sha256": "f4abc128d99b3b83ddf229a9ff964ccfd94ae871906bc6755ceb5ade22d1db4b",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Adsorbed CO",
+          "at": [
+            0.3204123,
+            0.2890867
+          ],
+          "side": "left",
+          "level": 0.165
+        },
+        {
+          "text": "O adatom",
+          "at": [
+            0.6027297,
+            0.4491774
+          ],
+          "side": "right",
+          "level": 0.32
+        },
+        {
+          "text": "Pt(111)",
+          "at": [
+            0.3173971,
+            0.5329542
+          ],
+          "side": "left",
+          "level": 0.77
+        },
+        {
+          "text": "Second layer",
+          "at": [
+            0.6356827,
+            0.8102052
+          ],
+          "side": "right",
+          "level": 0.904
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          9.23379135131836,
+          -14.944775581359863,
+          11.893686294555664
+        ],
+        "center": [
+          0.233791321516037,
+          0.055224042385816574,
+          -0.10631344467401505
+        ],
+        "width": 8.847309656858444,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Carbon",
+          "b": "Oxygen bound to carbon",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.3190000057220459
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Adsorbed CO",
+          "at": [
+            0.3204123,
+            0.2890867
+          ],
+          "expected": [
+            "Carbon"
+          ],
+          "first_hit": "Carbon",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "O adatom",
+          "at": [
+            0.6027297,
+            0.4491774
+          ],
+          "expected": [
+            "O adatom"
+          ],
+          "first_hit": "O adatom",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Pt(111)",
+          "at": [
+            0.3173971,
+            0.5329542
+          ],
+          "expected": [
+            "Pt top"
+          ],
+          "first_hit": "Pt top",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Second layer",
+          "at": [
+            0.6356827,
+            0.8102052
+          ],
+          "expected": [
+            "Pt sublayer"
+          ],
+          "first_hit": "Pt sublayer",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "The adatom does not intersect carbon",
+        "No overlap between nearest Pt site markers"
+      ]
+    },
+    "catalysis-adsorption": {
+      "sha256": "21ab5ccf117acbe2f544ed7336c48e68c4a24618f7195d6d5d2be629c8a9bc16",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          4.073361396789551,
+          -16.853946685791016,
+          9.243271827697754
+        ],
+        "center": [
+          0.07336153090000153,
+          0.14605264365673065,
+          0.2432721108198166
+        ],
+        "width": 8.493562809944153,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Carbon",
+          "b": "Oxygen bound to carbon",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.3190000057220459
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "The adatom does not intersect carbon",
+        "No overlap between nearest Pt site markers"
+      ]
+    },
+    "catalysis-adjacent": {
+      "sha256": "653d090cce73bedffaee492f55054d5a91fa379aaa0953fd4ce56fe8222f1f24",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          4.073361396789551,
+          -16.853946685791016,
+          9.243271827697754
+        ],
+        "center": [
+          0.07336153090000153,
+          0.14605264365673065,
+          0.2432721108198166
+        ],
+        "width": 8.493562809944153,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Carbon",
+          "b": "Oxygen bound to carbon",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.3190000057220459
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "The adatom does not intersect carbon",
+        "No overlap between nearest Pt site markers"
+      ]
+    },
+    "catalysis-release": {
+      "sha256": "948055394cf2959ea625a7fe5097a941b08dcd525eea424b2da82f74f0abc611",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          4.073361396789551,
+          -16.853946685791016,
+          9.243271827697754
+        ],
+        "center": [
+          0.07336153090000153,
+          0.14605264365673065,
+          0.2432721108198166
+        ],
+        "width": 8.493562809944153,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Pt top",
+          "b": "Carbon",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.7020000517368317
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Oxygen atoms on opposite sides of carbon",
+        "No overlap between nearest Pt site markers"
+      ]
+    },
+    "membrane-module": {
+      "sha256": "7bd8bc4b39f11d455f91a728370c2fa53168f1911e7fe21fd54aa306608aaa40",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Feed port",
+          "at": [
+            0.2155669,
+            0.1382612
+          ],
+          "side": "left",
+          "level": 0.08
+        },
+        {
+          "text": "Retentate port",
+          "at": [
+            0.7608542,
+            0.2346897
+          ],
+          "side": "right",
+          "level": 0.1
+        },
+        {
+          "text": "Feed spacer",
+          "at": [
+            0.2764191,
+            0.4423317
+          ],
+          "side": "left",
+          "level": 0.36
+        },
+        {
+          "text": "Membrane",
+          "at": [
+            0.660228,
+            0.6154057
+          ],
+          "side": "right",
+          "level": 0.57
+        },
+        {
+          "text": "Porous support",
+          "at": [
+            0.2059212,
+            0.6681353
+          ],
+          "side": "left",
+          "level": 0.74
+        },
+        {
+          "text": "Drainage plate",
+          "at": [
+            0.6732081,
+            0.9099655
+          ],
+          "side": "right",
+          "level": 0.88
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          5.763707160949707,
+          -18.251739501953125,
+          11.145757675170898
+        ],
+        "center": [
+          -0.23629280924797058,
+          0.748260498046875,
+          1.645758032798767
+        ],
+        "width": 8.429077699577997,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Channel lid",
+          "b": "Fitting 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Fitting 1",
+          "b": "Connector 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Support",
+          "b": "Membrane",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.6624999046325684
+        },
+        {
+          "frame": 1,
+          "a": "Membrane",
+          "b": "Spacer",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.6354999542236328
+        },
+        {
+          "frame": 1,
+          "a": "Cross strand",
+          "b": "Channel lid",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.5690000057220459
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Feed port",
+          "at": [
+            0.2155669,
+            0.1382612
+          ],
+          "expected": [
+            "Connector 0"
+          ],
+          "first_hit": "Connector 0",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Retentate port",
+          "at": [
+            0.7608542,
+            0.2346897
+          ],
+          "expected": [
+            "Connector 1"
+          ],
+          "first_hit": "Connector 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Feed spacer",
+          "at": [
+            0.2764191,
+            0.4423317
+          ],
+          "expected": [
+            "Spacer",
+            "Cross strand.005",
+            "Cross strand.004"
+          ],
+          "first_hit": "Spacer",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Membrane",
+          "at": [
+            0.660228,
+            0.6154057
+          ],
+          "expected": [
+            "Membrane"
+          ],
+          "first_hit": "Membrane",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Porous support",
+          "at": [
+            0.2059212,
+            0.6681353
+          ],
+          "expected": [
+            "Support"
+          ],
+          "first_hit": "Support",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Drainage plate",
+          "at": [
+            0.6732081,
+            0.9099655
+          ],
+          "expected": [
+            "Permeate plenum"
+          ],
+          "first_hit": "Permeate plenum",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Every drainage rib is supported by the base"
+      ]
+    },
+    "membrane-deadend": {
+      "sha256": "145c9461c50bb3d7cefdbb1009f380b158fe10b747cd2eef3e6af25bc01f7234",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.3305828,
+            0.2061665
+          ],
+          "end": [
+            0.3305828,
+            0.4141059
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.5405443,
+            0.2061665
+          ],
+          "end": [
+            0.5405443,
+            0.4141059
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.6723132,
+            0.2061665
+          ],
+          "end": [
+            0.6723132,
+            0.4141059
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.3247908,
+            0.546269
+          ],
+          "end": [
+            0.3247908,
+            0.8657395
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.6752092,
+            0.546269
+          ],
+          "end": [
+            0.6752092,
+            0.8657395
+          ],
+          "color": "teal",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -20.634544372558594,
+          6.084787845611572
+        ],
+        "center": [
+          0.0,
+          0.36545658111572266,
+          1.784787654876709
+        ],
+        "width": 6.9060299167633055,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Filter",
+          "b": "Fluid above",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Filtrate",
+          "b": "Filter",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Tracer fits through a throat. Retained particles are wider."
+      ]
+    },
+    "membrane-crossflow": {
+      "sha256": "df9ad3f0eda07743016899d19326720c945466e4138b8525c6f36235de79e433",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.1090373,
+            0.2590966
+          ],
+          "end": [
+            0.8967547,
+            0.2590966
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.3247908,
+            0.546269
+          ],
+          "end": [
+            0.3247908,
+            0.8657395
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.6752092,
+            0.546269
+          ],
+          "end": [
+            0.6752092,
+            0.8657395
+          ],
+          "color": "teal",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -20.634544372558594,
+          6.084787845611572
+        ],
+        "center": [
+          0.0,
+          0.36545658111572266,
+          1.784787654876709
+        ],
+        "width": 6.9060299167633055,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Filter",
+          "b": "Fluid above",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Filtrate",
+          "b": "Filter",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Tracer fits through a throat. Retained particles are wider."
+      ]
+    },
+    "aquifer-well": {
+      "sha256": "52877bae70adab23dd4872d4e5f840f3145e9b2ac6dcc18e734b72ea99ba9c34",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Water table",
+          "at": [
+            0.3061538,
+            0.4783406
+          ],
+          "side": "left",
+          "level": 0.476
+        },
+        {
+          "text": "Unsaturated zone",
+          "at": [
+            0.2265525,
+            0.3610224
+          ],
+          "side": "left",
+          "level": 0.197
+        },
+        {
+          "text": "Saturated zone",
+          "at": [
+            0.194508,
+            0.6046275
+          ],
+          "side": "left",
+          "level": 0.731
+        },
+        {
+          "text": "Well casing",
+          "at": [
+            0.4859124,
+            0.359256
+          ],
+          "side": "right",
+          "level": 0.138
+        },
+        {
+          "text": "Well screen",
+          "at": [
+            0.4859124,
+            0.6862836
+          ],
+          "side": "right",
+          "level": 0.627
+        },
+        {
+          "text": "Aquitard",
+          "at": [
+            0.6992084,
+            0.8550541
+          ],
+          "side": "right",
+          "level": 0.87
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          6.75616979598999,
+          -21.258676528930664,
+          11.00177001953125
+        ],
+        "center": [
+          -0.24383002519607544,
+          0.7413232922554016,
+          2.001770257949829
+        ],
+        "width": 9.516030397891997,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Aquitard",
+          "b": "Aquifer west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Vadose west",
+          "b": "Soil west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Soil west",
+          "b": "Grass west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Aquitard",
+          "b": "Aquifer east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Vadose east",
+          "b": "Soil east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Soil east",
+          "b": "Grass east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Water table",
+          "at": [
+            0.3061538,
+            0.4783406
+          ],
+          "expected": [
+            "Water table west"
+          ],
+          "first_hit": "Water table west",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Unsaturated zone",
+          "at": [
+            0.2265525,
+            0.3610224
+          ],
+          "expected": [
+            "Vadose west",
+            "Unsaturated grains"
+          ],
+          "first_hit": "Vadose west",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Saturated zone",
+          "at": [
+            0.194508,
+            0.6046275
+          ],
+          "expected": [
+            "Aquifer west",
+            "Saturated grains"
+          ],
+          "first_hit": "Aquifer west",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Well casing",
+          "at": [
+            0.4859124,
+            0.359256
+          ],
+          "expected": [
+            "Casing.001"
+          ],
+          "first_hit": "Casing.001",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Well screen",
+          "at": [
+            0.4859124,
+            0.6862836
+          ],
+          "expected": [
+            "Well screen.001"
+          ],
+          "first_hit": "Well screen.001",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Aquitard",
+          "at": [
+            0.6992084,
+            0.8550541
+          ],
+          "expected": [
+            "Aquitard"
+          ],
+          "first_hit": "Aquitard",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "The full screen stays below the water table",
+        "Pumping view has drawdown toward well"
+      ]
+    },
+    "aquifer-static": {
+      "sha256": "575c28069eef7545492f4148a735bd8c845e803e83e20ce615ed85a6d200bc68",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          0.0,
+          -22.431243896484375,
+          7.616279602050781
+        ],
+        "center": [
+          0.0,
+          0.5687565803527832,
+          2.6162796020507812
+        ],
+        "width": 9.14272474861145,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Aquitard",
+          "b": "Aquifer west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Vadose west",
+          "b": "Soil west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Soil west",
+          "b": "Grass west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Aquitard",
+          "b": "Aquifer east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Vadose east",
+          "b": "Soil east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Soil east",
+          "b": "Grass east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "The full screen stays below the water table",
+        "Pumping view has drawdown toward well"
+      ]
+    },
+    "aquifer-pumping": {
+      "sha256": "e210c34e39aadb66c58afc5d1c0ae943f03359157fe7e35d0cb331b2cc518b7d",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.5,
+            0.7547819
+          ],
+          "end": [
+            0.5,
+            0.3115529
+          ],
+          "color": "ink",
+          "head": true
+        },
+        {
+          "start": [
+            0.5382818,
+            0.0735779
+          ],
+          "end": [
+            0.7034404,
+            0.0735779
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.224371,
+            0.6816122
+          ],
+          "end": [
+            0.4584369,
+            0.7516857
+          ],
+          "color": "white",
+          "head": true
+        },
+        {
+          "start": [
+            0.775629,
+            0.6816122
+          ],
+          "end": [
+            0.5415631,
+            0.7516857
+          ],
+          "color": "white",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -22.431243896484375,
+          7.616279602050781
+        ],
+        "center": [
+          0.0,
+          0.5687565803527832,
+          2.6162796020507812
+        ],
+        "width": 9.14272474861145,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Aquitard",
+          "b": "Aquifer west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Vadose west",
+          "b": "Soil west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Soil west",
+          "b": "Grass west",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Aquitard",
+          "b": "Aquifer east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Vadose east",
+          "b": "Soil east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Soil east",
+          "b": "Grass east",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "The full screen stays below the water table",
+        "Pumping view has drawdown toward well"
+      ]
+    },
+    "laminate-expanded": {
+      "sha256": "41cdad50f4899b12d4abab4adfd53f1ac3206d905c5acd4a872212a658fa0101",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "0° ply",
+          "at": [
+            0.2940151,
+            0.8385527
+          ],
+          "side": "left",
+          "level": 0.9
+        },
+        {
+          "text": "+45° ply",
+          "at": [
+            0.550859,
+            0.7310311
+          ],
+          "side": "right",
+          "level": 0.652
+        },
+        {
+          "text": "−45° ply",
+          "at": [
+            0.2940151,
+            0.487624
+          ],
+          "side": "left",
+          "level": 0.392
+        },
+        {
+          "text": "90° ply",
+          "at": [
+            0.550859,
+            0.3801024
+          ],
+          "side": "right",
+          "level": 0.105
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          7.663883686065674,
+          -16.28575325012207,
+          10.647903442382812
+        ],
+        "center": [
+          -0.3361164629459381,
+          0.7142472863197327,
+          1.6479032039642334
+        ],
+        "width": 8.560484426808735,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Ply 0",
+          "b": "Ply 1",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1179999709129333
+        },
+        {
+          "frame": 1,
+          "a": "Ply 1",
+          "b": "Ply 2",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1180000305175781
+        },
+        {
+          "frame": 1,
+          "a": "Ply 2",
+          "b": "Ply 3",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.117999792098999
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "0° ply",
+          "at": [
+            0.2940151,
+            0.8385527
+          ],
+          "expected": [
+            "Ply 0"
+          ],
+          "first_hit": "Ply 0",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "+45° ply",
+          "at": [
+            0.550859,
+            0.7310311
+          ],
+          "expected": [
+            "Ply 1"
+          ],
+          "first_hit": "Ply 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "−45° ply",
+          "at": [
+            0.2940151,
+            0.487624
+          ],
+          "expected": [
+            "Ply 2"
+          ],
+          "first_hit": "Ply 2",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "90° ply",
+          "at": [
+            0.550859,
+            0.3801024
+          ],
+          "expected": [
+            "Ply 3"
+          ],
+          "first_hit": "Ply 3",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Ply 0 fibers stay within the layer",
+        "Ply 1 fibers stay within the layer",
+        "Ply 2 fibers stay within the layer",
+        "Ply 3 fibers stay within the layer",
+        "All plies use the same reference axes"
+      ]
+    },
+    "laminate-cross": {
+      "sha256": "cf514197f05053356c42b586268b7f57a5903f877c0ae76adc5ba099fd715444",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          7.646522521972656,
+          -16.24886131286621,
+          13.299765586853027
+        ],
+        "center": [
+          -0.3534772992134094,
+          0.7511391639709473,
+          1.2997655868530273
+        ],
+        "width": 8.792534276167553,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Ply 0",
+          "b": "Ply 1",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.9879999756813049
+        },
+        {
+          "frame": 1,
+          "a": "Ply 1",
+          "b": "Ply 2",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.9880000352859497
+        },
+        {
+          "frame": 1,
+          "a": "Ply 2",
+          "b": "Ply 3",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.987999677658081
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Ply 0 fibers stay within the layer",
+        "Ply 1 fibers stay within the layer",
+        "Ply 2 fibers stay within the layer",
+        "Ply 3 fibers stay within the layer",
+        "All plies use the same reference axes"
+      ]
+    },
+    "laminate-angle": {
+      "sha256": "373d05fc2ef11df11a0741c4cdac9d3741152f5521cc746f70bc97c47ef0feaf",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          7.646522521972656,
+          -16.24886131286621,
+          13.299765586853027
+        ],
+        "center": [
+          -0.3534772992134094,
+          0.7511391639709473,
+          1.2997655868530273
+        ],
+        "width": 8.792534276167553,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Ply 0",
+          "b": "Ply 1",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.9879999756813049
+        },
+        {
+          "frame": 1,
+          "a": "Ply 1",
+          "b": "Ply 2",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.9880000352859497
+        },
+        {
+          "frame": 1,
+          "a": "Ply 2",
+          "b": "Ply 3",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.987999677658081
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Ply 0 fibers stay within the layer",
+        "Ply 1 fibers stay within the layer",
+        "Ply 2 fibers stay within the layer",
+        "Ply 3 fibers stay within the layer",
+        "All plies use the same reference axes"
+      ]
+    },
+    "lattice-sites": {
+      "sha256": "28d66af230cff0917725614d30ad45b6a38b9afb162ba06d978d0621e1668491",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Corner site",
+          "at": [
+            0.2058779,
+            0.2609972
+          ],
+          "side": "left",
+          "level": 0.12
+        },
+        {
+          "text": "Cell edge",
+          "at": [
+            0.2058779,
+            0.6637325
+          ],
+          "side": "left",
+          "level": 0.69
+        },
+        {
+          "text": "Face center",
+          "at": [
+            0.7285742,
+            0.5234933
+          ],
+          "side": "right",
+          "level": 0.32
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          5.829999923706055,
+          -20.329999923706055,
+          6.059999942779541
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "width": 6.77076232813275,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Corner site",
+          "at": [
+            0.2058779,
+            0.2609972
+          ],
+          "expected": [
+            "Corner sites"
+          ],
+          "first_hit": "Corner sites",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Cell edge",
+          "at": [
+            0.2058779,
+            0.6637325
+          ],
+          "expected": [
+            "Boundary",
+            "Boundary.001",
+            "Boundary.002"
+          ],
+          "first_hit": "Boundary",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Face center",
+          "at": [
+            0.7285742,
+            0.5234933
+          ],
+          "expected": [
+            "Face sites"
+          ],
+          "first_hit": "Face sites",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Conventional FCC cell contains four lattice points",
+        "Lattice markers do not overlap"
+      ]
+    },
+    "lattice-bcc": {
+      "sha256": "fd67fec5315c95e0710f6954f8354a364d01762335490baf9d294878aca5d3d6",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          5.829999923706055,
+          -20.329999923706055,
+          6.059999942779541
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "width": 6.935902872721353,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [],
+      "landmarks": [],
+      "conditions": [
+        "Conventional BCC cell contains two lattice points",
+        "Lattice markers do not overlap"
+      ]
+    },
+    "lattice-fcc": {
+      "sha256": "b02ed579b654a3127112c5ebc308d5bbf921f1dad701f697952872edb4dc9ebc",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          5.829999923706055,
+          -20.329999923706055,
+          6.059999942779541
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "width": 6.935902872721353,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [],
+      "landmarks": [],
+      "conditions": [
+        "Conventional FCC cell contains four lattice points",
+        "Lattice markers do not overlap"
+      ]
+    },
+    "eye-anatomy": {
+      "sha256": "1633c460f39af2010000f6eb5a1b8ac9af89d15578b3d079349fc4386116841a",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Cornea",
+          "at": [
+            0.0527277,
+            0.4804042
+          ],
+          "side": "left",
+          "level": 0.46
+        },
+        {
+          "text": "Iris",
+          "at": [
+            0.1819584,
+            0.6637473
+          ],
+          "side": "left",
+          "level": 0.81
+        },
+        {
+          "text": "Lens",
+          "at": [
+            0.2655201,
+            0.4702242
+          ],
+          "side": "left",
+          "level": 0.24
+        },
+        {
+          "text": "Retina",
+          "at": [
+            0.6151287,
+            0.2337896
+          ],
+          "side": "right",
+          "level": 0.18
+        },
+        {
+          "text": "Vitreous body",
+          "at": [
+            0.4937091,
+            0.515126
+          ],
+          "side": "right",
+          "level": 0.48
+        },
+        {
+          "text": "Optic nerve",
+          "at": [
+            0.8663865,
+            0.7051306
+          ],
+          "side": "right",
+          "level": 0.84
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          3.4569077491760254,
+          -23.942840576171875,
+          6.000187397003174
+        ],
+        "center": [
+          0.456907719373703,
+          0.05716032534837723,
+          0.00018743332475423813
+        ],
+        "width": 7.145657393652295,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Lens",
+          "b": "Optic nerve",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 3.1382840871810913
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Cornea",
+          "at": [
+            0.0527277,
+            0.4804042
+          ],
+          "expected": [
+            "Cornea"
+          ],
+          "first_hit": "Cornea",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Iris",
+          "at": [
+            0.1819584,
+            0.6637473
+          ],
+          "expected": [
+            "Iris",
+            "Iris.001"
+          ],
+          "first_hit": "Iris",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Lens",
+          "at": [
+            0.2655201,
+            0.4702242
+          ],
+          "expected": [
+            "Lens"
+          ],
+          "first_hit": "Lens",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Retina",
+          "at": [
+            0.6151287,
+            0.2337896
+          ],
+          "expected": [
+            "Retina"
+          ],
+          "first_hit": "Retina",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Vitreous body",
+          "at": [
+            0.4937091,
+            0.515126
+          ],
+          "expected": [
+            "Vitreous"
+          ],
+          "first_hit": "Vitreous",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Optic nerve",
+          "at": [
+            0.8663865,
+            0.7051306
+          ],
+          "expected": [
+            "Optic nerve"
+          ],
+          "first_hit": "Optic nerve",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Anterior surface is clear of the lens"
+      ]
+    },
+    "eye-far": {
+      "sha256": "aba03dd13d8ea263e81cc09236736eee9f82130cf4a1bd32c2e9eb23f9b694e1",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.0417049,
+            0.5497256
+          ],
+          "end": [
+            0.1729092,
+            0.5497256
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.1729092,
+            0.5497256
+          ],
+          "end": [
+            0.3657434,
+            0.5433095
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.3657434,
+            0.5433095
+          ],
+          "end": [
+            0.752134,
+            0.5000007
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.0417049,
+            0.4502757
+          ],
+          "end": [
+            0.1729092,
+            0.4502757
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.1729092,
+            0.4502757
+          ],
+          "end": [
+            0.3657434,
+            0.4566918
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.3657434,
+            0.4566918
+          ],
+          "end": [
+            0.752134,
+            0.5000007
+          ],
+          "color": "copper",
+          "head": false
+        }
+      ],
+      "projection": {
+        "eye": [
+          -0.07264208048582077,
+          -25.0,
+          0.0
+        ],
+        "center": [
+          -0.07264208048582077,
+          0.0,
+          0.0
+        ],
+        "width": 8.307656254291533,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Lens",
+          "b": "Optic nerve",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 3.1382840871810913
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Anterior surface is clear of the lens"
+      ]
+    },
+    "eye-near": {
+      "sha256": "f7a3b1650d090edbe8b84cd36cfcea55e32ad99cbaec24d89914111074b88d2e",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.0417049,
+            0.5157202
+          ],
+          "end": [
+            0.1729092,
+            0.5497256
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.1729092,
+            0.5497256
+          ],
+          "end": [
+            0.3657434,
+            0.5640015
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.3657434,
+            0.5640015
+          ],
+          "end": [
+            0.752134,
+            0.5000007
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.0417049,
+            0.4842811
+          ],
+          "end": [
+            0.1729092,
+            0.4502757
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.1729092,
+            0.4502757
+          ],
+          "end": [
+            0.3657434,
+            0.4359998
+          ],
+          "color": "copper",
+          "head": false
+        },
+        {
+          "start": [
+            0.3657434,
+            0.4359998
+          ],
+          "end": [
+            0.752134,
+            0.5000007
+          ],
+          "color": "copper",
+          "head": false
+        }
+      ],
+      "projection": {
+        "eye": [
+          -0.07264208048582077,
+          -25.0,
+          0.0
+        ],
+        "center": [
+          -0.07264208048582077,
+          0.0,
+          0.0
+        ],
+        "width": 8.307656254291533,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Lens",
+          "b": "Optic nerve",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 2.980284094810486
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Anterior surface is clear of the lens"
+      ]
+    },
+    "ultrasound-probe": {
+      "sha256": "26231298f6d32bf83d313444bf68426a8b18b8094acf1b33bda3f3d2dd98346d",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Backing",
+          "at": [
+            0.2725496,
+            0.3242605
+          ],
+          "side": "left",
+          "level": 0.149
+        },
+        {
+          "text": "Flex circuit",
+          "at": [
+            0.586128,
+            0.5063929
+          ],
+          "side": "right",
+          "level": 0.239
+        },
+        {
+          "text": "Piezoelectric array",
+          "at": [
+            0.3111469,
+            0.5691204
+          ],
+          "side": "left",
+          "level": 0.472
+        },
+        {
+          "text": "Matching layer",
+          "at": [
+            0.6597649,
+            0.7748342
+          ],
+          "side": "right",
+          "level": 0.67
+        },
+        {
+          "text": "Acoustic lens",
+          "at": [
+            0.3314723,
+            0.8717437
+          ],
+          "side": "left",
+          "level": 0.85
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          5.6495747566223145,
+          -17.89031982421875,
+          12.318648338317871
+        ],
+        "center": [
+          -0.3504253029823303,
+          1.1096806526184082,
+          2.318648338317871
+        ],
+        "width": 7.674449560576961,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Acoustic lens",
+          "b": "Matching layer",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.5200001001358032
+        },
+        {
+          "frame": 1,
+          "a": "Matching layer",
+          "b": "Element 4",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.36500000953674316
+        },
+        {
+          "frame": 1,
+          "a": "Flex circuit",
+          "b": "Backing",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.2930002212524414
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Backing",
+          "at": [
+            0.2725496,
+            0.3242605
+          ],
+          "expected": [
+            "Backing"
+          ],
+          "first_hit": "Backing",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Flex circuit",
+          "at": [
+            0.586128,
+            0.5063929
+          ],
+          "expected": [
+            "Flex circuit"
+          ],
+          "first_hit": "Flex circuit",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Piezoelectric array",
+          "at": [
+            0.3111469,
+            0.5691204
+          ],
+          "expected": [
+            "Element 4"
+          ],
+          "first_hit": "Element 4",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Matching layer",
+          "at": [
+            0.6597649,
+            0.7748342
+          ],
+          "expected": [
+            "Matching layer"
+          ],
+          "first_hit": "Matching layer",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Acoustic lens",
+          "at": [
+            0.3314723,
+            0.8717437
+          ],
+          "expected": [
+            "Acoustic lens"
+          ],
+          "first_hit": "Acoustic lens",
+          "issues": []
+        }
+      ],
+      "conditions": []
+    },
+    "ultrasound-send": {
+      "sha256": "a5ef3a688c56f44a212c4557e2ee0e06ed71d5e92fd4cc9628b9517152d9b1ea",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.4380084,
+            0.3089063
+          ],
+          "end": [
+            0.4380084,
+            0.7987962
+          ],
+          "color": "teal",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -20.703479766845703,
+          5.075639724731445
+        ],
+        "center": [
+          0.0,
+          0.2965198755264282,
+          2.0756397247314453
+        ],
+        "width": 6.775110041618347,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Tissue B",
+          "b": "Tissue A",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Tissue A",
+          "b": "Gel",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Gel",
+          "b": "Probe",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "ultrasound-echo": {
+      "sha256": "b681a1e490bbf6f7d862342d9265fbd65c0e18150cf758b64209727043627e38",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.5619916,
+            0.8007434
+          ],
+          "end": [
+            0.5619916,
+            0.3098798
+          ],
+          "color": "copper",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -20.703479766845703,
+          5.075639724731445
+        ],
+        "center": [
+          0.0,
+          0.2965198755264282,
+          2.0756397247314453
+        ],
+        "width": 6.775110041618347,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Tissue B",
+          "b": "Tissue A",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Tissue A",
+          "b": "Gel",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Gel",
+          "b": "Probe",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "droplets-chip": {
+      "sha256": "137516c10a8e0149b39bafd7142fbe432af9b77944a2bc02ad33faea27298e1a",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Inner fluid",
+          "at": [
+            0.2433691,
+            0.3881375
+          ],
+          "side": "left",
+          "level": 0.37
+        },
+        {
+          "text": "Upper inlet",
+          "at": [
+            0.5020436,
+            0.3298801
+          ],
+          "side": "left",
+          "level": 0.08
+        },
+        {
+          "text": "Lower inlet",
+          "at": [
+            0.3991868,
+            0.643237
+          ],
+          "side": "left",
+          "level": 0.77
+        },
+        {
+          "text": "Neck",
+          "at": [
+            0.5084296,
+            0.497297
+          ],
+          "side": "right",
+          "level": 0.23
+        },
+        {
+          "text": "Droplet",
+          "at": [
+            0.7528846,
+            0.5774111
+          ],
+          "side": "right",
+          "level": 0.48
+        },
+        {
+          "text": "Outlet wall",
+          "at": [
+            0.6961772,
+            0.7042621
+          ],
+          "side": "right",
+          "level": 0.88
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          3.943484306335449,
+          -10.84458065032959,
+          19.101877212524414
+        ],
+        "center": [
+          -0.05651576444506645,
+          0.15541908144950867,
+          0.10187754034996033
+        ],
+        "width": 10.033993618488312,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Channel floor",
+          "b": "Inlet wall",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 3.1680303891334916e-07
+        },
+        {
+          "frame": 1,
+          "a": "Backing",
+          "b": "Channel floor",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.9802322387695312e-08,
+          "witness_distance": 2.9802322387695312e-08
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Inner fluid",
+          "at": [
+            0.2433691,
+            0.3881375
+          ],
+          "expected": [
+            "Dispersed stream"
+          ],
+          "first_hit": "Dispersed stream",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Upper inlet",
+          "at": [
+            0.5020436,
+            0.3298801
+          ],
+          "expected": [
+            "Channel floor"
+          ],
+          "first_hit": "Channel floor",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Lower inlet",
+          "at": [
+            0.3991868,
+            0.643237
+          ],
+          "expected": [
+            "Channel floor"
+          ],
+          "first_hit": "Channel floor",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Neck",
+          "at": [
+            0.5084296,
+            0.497297
+          ],
+          "expected": [
+            "Dispersed stream"
+          ],
+          "first_hit": "Dispersed stream",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Droplet",
+          "at": [
+            0.7528846,
+            0.5774111
+          ],
+          "expected": [
+            "Droplets"
+          ],
+          "first_hit": "Droplets",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Outlet wall",
+          "at": [
+            0.6961772,
+            0.7042621
+          ],
+          "expected": [
+            "Outlet wall"
+          ],
+          "first_hit": "Outlet wall",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Narrow drop clears the orifice"
+      ]
+    },
+    "droplets-tee": {
+      "sha256": "c6e712123af8afb61a73343d8d38db94091c05d514450abfbc6c1f8e9a4675f0",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.386572,
+            0.1530499
+          ],
+          "end": [
+            0.386572,
+            0.3546129
+          ],
+          "color": "copper",
+          "head": true
+        },
+        {
+          "start": [
+            0.0795143,
+            0.4924763
+          ],
+          "end": [
+            0.2777269,
+            0.4924763
+          ],
+          "color": "teal",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -3.9506449699401855,
+          23.008583068847656
+        ],
+        "center": [
+          0.0,
+          0.04935508221387863,
+          0.008583500981330872
+        ],
+        "width": 8.728002080917358,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Channel floor",
+          "b": "Lower wall",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.9802322387695312e-08,
+          "witness": "crossing support edges",
+          "witness_distance": 2.9802322387695312e-08
+        },
+        {
+          "frame": 1,
+          "a": "Backing",
+          "b": "Channel floor",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.9802322387695312e-08,
+          "witness_distance": 2.9802322387695312e-08
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "droplets-focus": {
+      "sha256": "76962346166444ac8f17c521dd5e18e05c6cbdc43258dd3ab9fcc771475b0e4c",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.4392759,
+            0.8305293
+          ],
+          "end": [
+            0.4392759,
+            0.6139242
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.4392759,
+            0.1596553
+          ],
+          "end": [
+            0.4392759,
+            0.3762604
+          ],
+          "color": "teal",
+          "head": true
+        },
+        {
+          "start": [
+            0.0795143,
+            0.4924763
+          ],
+          "end": [
+            0.2777269,
+            0.4924763
+          ],
+          "color": "copper",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          0.0,
+          -3.9506449699401855,
+          23.008583068847656
+        ],
+        "center": [
+          0.0,
+          0.04935508221387863,
+          0.008583500981330872
+        ],
+        "width": 8.728002080917358,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Channel floor",
+          "b": "Inlet wall",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 3.1680303891334916e-07
+        },
+        {
+          "frame": 1,
+          "a": "Backing",
+          "b": "Channel floor",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.9802322387695312e-08,
+          "witness_distance": 2.9802322387695312e-08
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Narrow drop clears the orifice"
+      ]
+    },
+    "mosfet-structure": {
+      "sha256": "e7e10db411978d81d487f6fa80ced89cd72b440dec8b15c1f89ed0f2a364b96f",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Gate",
+          "at": [
+            0.4780141,
+            0.3561383
+          ],
+          "side": "right",
+          "level": 0.072
+        },
+        {
+          "text": "Source contact",
+          "at": [
+            0.2298257,
+            0.3424565
+          ],
+          "side": "left",
+          "level": 0.154
+        },
+        {
+          "text": "Drain contact",
+          "at": [
+            0.7301543,
+            0.4209667
+          ],
+          "side": "right",
+          "level": 0.336
+        },
+        {
+          "text": "Gate oxide",
+          "at": [
+            0.3620741,
+            0.4919561
+          ],
+          "side": "left",
+          "level": 0.409
+        },
+        {
+          "text": "n+ source",
+          "at": [
+            0.182626,
+            0.5223062
+          ],
+          "side": "left",
+          "level": 0.68
+        },
+        {
+          "text": "n+ drain",
+          "at": [
+            0.6780008,
+            0.6185894
+          ],
+          "side": "right",
+          "level": 0.694
+        },
+        {
+          "text": "p-type body",
+          "at": [
+            0.4598132,
+            0.6913721
+          ],
+          "side": "right",
+          "level": 0.909
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          6.862906455993652,
+          -19.60830307006836,
+          10.879358291625977
+        ],
+        "center": [
+          -0.13709375262260437,
+          0.39169666171073914,
+          0.8793586492538452
+        ],
+        "width": 8.478770088672638,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Source region",
+          "b": "Contact 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Drain region",
+          "b": "Contact 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gate oxide",
+          "b": "Gate",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Channel region",
+          "b": "Gate oxide",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Source region",
+          "b": "Channel region",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Contact 0",
+          "b": "Gate oxide",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.17400002479553223
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Gate",
+          "at": [
+            0.4780141,
+            0.3561383
+          ],
+          "expected": [
+            "Gate"
+          ],
+          "first_hit": "Gate",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Source contact",
+          "at": [
+            0.2298257,
+            0.3424565
+          ],
+          "expected": [
+            "Contact 0"
+          ],
+          "first_hit": "Contact 0",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Drain contact",
+          "at": [
+            0.7301543,
+            0.4209667
+          ],
+          "expected": [
+            "Contact 1"
+          ],
+          "first_hit": "Contact 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Gate oxide",
+          "at": [
+            0.3620741,
+            0.4919561
+          ],
+          "expected": [
+            "Gate oxide"
+          ],
+          "first_hit": "Gate oxide",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "n+ source",
+          "at": [
+            0.182626,
+            0.5223062
+          ],
+          "expected": [
+            "Source region"
+          ],
+          "first_hit": "Source region",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "n+ drain",
+          "at": [
+            0.6780008,
+            0.6185894
+          ],
+          "expected": [
+            "Drain region"
+          ],
+          "first_hit": "Drain region",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "p-type body",
+          "at": [
+            0.4598132,
+            0.6913721
+          ],
+          "expected": [
+            "Body"
+          ],
+          "first_hit": "Body",
+          "issues": []
+        }
+      ],
+      "conditions": []
+    },
+    "mosfet-off": {
+      "sha256": "580b942acd9d7112c47e13beb8b226d8dafb1aa59f41035bb5e563057c5984bb",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          0.0,
+          -19.81686782836914,
+          4.220880031585693
+        ],
+        "center": [
+          0.0,
+          0.18313205242156982,
+          1.2208800315856934
+        ],
+        "width": 7.724279396533966,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Source region",
+          "b": "Contact 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Drain region",
+          "b": "Contact 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gate oxide",
+          "b": "Gate",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Channel region",
+          "b": "Gate oxide",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Source region",
+          "b": "Channel region",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Contact 0",
+          "b": "Gate oxide",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.17400002479553223
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "mosfet-on": {
+      "sha256": "207492432a9dd3c2232c5b4116295583fa5772fceac215e676c516127c0fc99d",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          0.0,
+          -19.81686782836914,
+          4.220880031585693
+        ],
+        "center": [
+          0.0,
+          0.18313205242156982,
+          1.2208800315856934
+        ],
+        "width": 7.724279396533966,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Source region",
+          "b": "Contact 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Drain region",
+          "b": "Contact 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gate oxide",
+          "b": "Gate",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Channel region",
+          "b": "Gate oxide",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Source region",
+          "b": "Channel region",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Contact 0",
+          "b": "Gate oxide",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.17400002479553223
+        }
+      ],
+      "landmarks": [],
+      "conditions": []
+    },
+    "arm-arm": {
+      "sha256": "8079033ebef5ba89977163d5b4aad008613fd4ea75ef55a2e47c9ac260e8ca9e",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "J1  Base",
+          "at": [
+            0.3162406,
+            0.8316863
+          ],
+          "side": "left",
+          "level": 0.899
+        },
+        {
+          "text": "J2  Shoulder",
+          "at": [
+            0.3042286,
+            0.6714986
+          ],
+          "side": "left",
+          "level": 0.636
+        },
+        {
+          "text": "J3  Elbow",
+          "at": [
+            0.2356692,
+            0.2316528
+          ],
+          "side": "left",
+          "level": 0.146
+        },
+        {
+          "text": "J4  Forearm roll",
+          "at": [
+            0.4114101,
+            0.2957049
+          ],
+          "side": "right",
+          "level": 0.079
+        },
+        {
+          "text": "J5  Wrist pitch",
+          "at": [
+            0.7067162,
+            0.5149693
+          ],
+          "side": "right",
+          "level": 0.307
+        },
+        {
+          "text": "J6  Tool flange",
+          "at": [
+            0.7120549,
+            0.6226449
+          ],
+          "side": "right",
+          "level": 0.48
+        },
+        {
+          "text": "Parallel jaw",
+          "at": [
+            0.7909508,
+            0.8355627
+          ],
+          "side": "right",
+          "level": 0.742
+        },
+        {
+          "text": "Workpiece",
+          "at": [
+            0.711749,
+            0.8759381
+          ],
+          "side": "right",
+          "level": 0.93
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          8.325506210327148,
+          -21.646472930908203,
+          10.121796607971191
+        ],
+        "center": [
+          1.3255060911178589,
+          1.3535268306732178,
+          3.1217966079711914
+        ],
+        "width": 10.471391855808477,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Mount",
+          "b": "Pedestal",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Shoulder bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -8.940696716308594e-08,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Turntable",
+          "b": "Upper link",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.12200355529785156
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow housing",
+          "rule": "gap",
+          "issues": [],
+          "axis": "y",
+          "gap": 0.12900006771087646
+        },
+        {
+          "frame": 1,
+          "a": "Mounting shoe",
+          "b": "Adapter",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gripper",
+          "b": "Mounting shoe",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rail",
+          "b": "Gripper",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Face",
+          "b": "Rail",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.3950001001358032
+        },
+        {
+          "frame": 1,
+          "a": "Pad 1",
+          "b": "Finger 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Pad 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Guide 0",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Guide 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Guide 1",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Finger 1",
+          "b": "Guide 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Pad 0",
+          "b": "Workpiece",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.25799989700317383
+        },
+        {
+          "frame": 1,
+          "a": "Workpiece",
+          "b": "Pad 1",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.25800037384033203
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Workpiece",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 8.940696716308594e-08,
+          "witness_distance": 8.940696716308594e-08
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Pad 0",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.22400012612342834
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "J1  Base",
+          "at": [
+            0.3162406,
+            0.8316863
+          ],
+          "expected": [
+            "Base joint"
+          ],
+          "first_hit": "Base joint",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "J2  Shoulder",
+          "at": [
+            0.3042286,
+            0.6714986
+          ],
+          "expected": [
+            "Shoulder spindle"
+          ],
+          "first_hit": "Shoulder spindle",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "J3  Elbow",
+          "at": [
+            0.2356692,
+            0.2316528
+          ],
+          "expected": [
+            "Elbow spindle"
+          ],
+          "first_hit": "Elbow spindle",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "J4  Forearm roll",
+          "at": [
+            0.4114101,
+            0.2957049
+          ],
+          "expected": [
+            "Forearm roll"
+          ],
+          "first_hit": "Forearm roll",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "J5  Wrist pitch",
+          "at": [
+            0.7067162,
+            0.5149693
+          ],
+          "expected": [
+            "Wrist spindle"
+          ],
+          "first_hit": "Wrist spindle",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "J6  Tool flange",
+          "at": [
+            0.7120549,
+            0.6226449
+          ],
+          "expected": [
+            "Tool flange"
+          ],
+          "first_hit": "Tool flange",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Parallel jaw",
+          "at": [
+            0.7909508,
+            0.8355627
+          ],
+          "expected": [
+            "Finger 1"
+          ],
+          "first_hit": "Finger 1",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Workpiece",
+          "at": [
+            0.711749,
+            0.8759381
+          ],
+          "expected": [
+            "Workpiece"
+          ],
+          "first_hit": "Workpiece",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Constant center distances across the sampled poses",
+        "Both carriages stay on the guide",
+        "Pads sit within the workpiece height"
+      ]
+    },
+    "arm-approach": {
+      "sha256": "12b3d4b5c85fa2f1e9adaa4c78fc951147ab3d4aa1e81585193f0fede8a9cc6b",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          6.768823623657227,
+          -22.82552146911621,
+          9.223896026611328
+        ],
+        "center": [
+          1.7688233852386475,
+          1.1744791269302368,
+          3.22389554977417
+        ],
+        "width": 10.554928042252858,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Mount",
+          "b": "Pedestal",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Shoulder bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -8.940696716308594e-08,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Turntable",
+          "b": "Upper link",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.12200355529785156
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow housing",
+          "rule": "gap",
+          "issues": [],
+          "axis": "y",
+          "gap": 0.12900006771087646
+        },
+        {
+          "frame": 1,
+          "a": "Mounting shoe",
+          "b": "Adapter",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gripper",
+          "b": "Mounting shoe",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rail",
+          "b": "Gripper",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Face",
+          "b": "Rail",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.3950001001358032
+        },
+        {
+          "frame": 1,
+          "a": "Pad 1",
+          "b": "Finger 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Pad 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Guide 0",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Guide 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Guide 1",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Finger 1",
+          "b": "Guide 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Pad 0",
+          "b": "Workpiece",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.25799989700317383
+        },
+        {
+          "frame": 1,
+          "a": "Workpiece",
+          "b": "Pad 1",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.25800037384033203
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Workpiece",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 8.940696716308594e-08,
+          "witness_distance": 8.940696716308594e-08
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Pad 0",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.22400012612342834
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Constant center distances across the sampled poses",
+        "Both carriages stay on the guide",
+        "Pads sit within the workpiece height"
+      ]
+    },
+    "arm-grasp": {
+      "sha256": "4b676e82dffedf6ef19bf0dc78967f5330ec220c3a366bfdfa19cb5cb59fa7b9",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          6.768823623657227,
+          -22.82552146911621,
+          9.223896026611328
+        ],
+        "center": [
+          1.7688233852386475,
+          1.1744791269302368,
+          3.22389554977417
+        ],
+        "width": 10.554928042252858,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Mount",
+          "b": "Pedestal",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Shoulder bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -8.940696716308594e-08,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Turntable",
+          "b": "Upper link",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.12200355529785156
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow housing",
+          "rule": "gap",
+          "issues": [],
+          "axis": "y",
+          "gap": 0.12900006771087646
+        },
+        {
+          "frame": 1,
+          "a": "Mounting shoe",
+          "b": "Adapter",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gripper",
+          "b": "Mounting shoe",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rail",
+          "b": "Gripper",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Face",
+          "b": "Rail",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.3950001001358032
+        },
+        {
+          "frame": 1,
+          "a": "Pad 1",
+          "b": "Finger 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Pad 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Guide 0",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Guide 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Guide 1",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Finger 1",
+          "b": "Guide 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Pad 0",
+          "b": "Workpiece",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": -2.384185791015625e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Workpiece",
+          "b": "Pad 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 4.76837158203125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 4.76837158203125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Workpiece",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 8.940696716308594e-08,
+          "witness_distance": 8.940696716308594e-08
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Pad 0",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.22400012612342834
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Constant center distances across the sampled poses",
+        "Both carriages stay on the guide",
+        "Pads sit within the workpiece height"
+      ]
+    },
+    "arm-transfer": {
+      "sha256": "ae4e2e1b6918137a195fecdd700ea8410aae8d57d9329ca09ddd0696b45c8b8f",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          6.768823623657227,
+          -22.82552146911621,
+          9.223896026611328
+        ],
+        "center": [
+          1.7688233852386475,
+          1.1744791269302368,
+          3.22389554977417
+        ],
+        "width": 10.554928042252858,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Mount",
+          "b": "Pedestal",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Shoulder bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -1.1920928955078125e-07,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow bearing race",
+          "rule": "touch",
+          "issues": [],
+          "axis": "y",
+          "gap": -8.940696716308594e-08,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Turntable",
+          "b": "Upper link",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.12206041812896729
+        },
+        {
+          "frame": 1,
+          "a": "Upper link",
+          "b": "Elbow housing",
+          "rule": "gap",
+          "issues": [],
+          "axis": "y",
+          "gap": 0.1290000081062317
+        },
+        {
+          "frame": 1,
+          "a": "Mounting shoe",
+          "b": "Adapter",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Gripper",
+          "b": "Mounting shoe",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rail",
+          "b": "Gripper",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Face",
+          "b": "Rail",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.39499998092651367
+        },
+        {
+          "frame": 1,
+          "a": "Pad 1",
+          "b": "Finger 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Pad 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Guide 0",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Finger 0",
+          "b": "Guide 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Guide 1",
+          "b": "Rail",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Finger 1",
+          "b": "Guide 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Pad 0",
+          "b": "Workpiece",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 4.76837158203125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 4.76837158203125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Workpiece",
+          "b": "Pad 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 4.76837158203125e-07,
+          "witness": "crossing support edges",
+          "witness_distance": 4.76837158203125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Workpiece",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.349999874830246
+        },
+        {
+          "frame": 1,
+          "a": "Fixture",
+          "b": "Pad 0",
+          "rule": "gap",
+          "issues": [],
+          "axis": "z",
+          "gap": 1.5739998519420624
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Constant center distances across the sampled poses",
+        "Both carriages stay on the guide",
+        "Pads sit within the workpiece height"
+      ]
+    },
+    "heatpipe-section": {
+      "sha256": "cc137e1e1d8d48fcaa1a0be9539260883e97472749d7b4bdff97c525a50dcdd4",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Heater",
+          "at": [
+            0.1313677,
+            0.6110907
+          ],
+          "side": "left",
+          "level": 0.784
+        },
+        {
+          "text": "Evaporator",
+          "at": [
+            0.1306922,
+            0.4668615
+          ],
+          "side": "left",
+          "level": 0.41
+        },
+        {
+          "text": "Wick",
+          "at": [
+            0.3404225,
+            0.3469577
+          ],
+          "side": "left",
+          "level": 0.123
+        },
+        {
+          "text": "Cooling fins",
+          "at": [
+            0.8062871,
+            0.4388596
+          ],
+          "side": "right",
+          "level": 0.173
+        },
+        {
+          "text": "Condenser",
+          "at": [
+            0.8963934,
+            0.5126441
+          ],
+          "side": "right",
+          "level": 0.587
+        },
+        {
+          "text": "Copper shell",
+          "at": [
+            0.5883838,
+            0.6083799
+          ],
+          "side": "right",
+          "level": 0.855
+        }
+      ],
+      "arrows": [
+        {
+          "start": [
+            0.2956733,
+            0.3740161
+          ],
+          "end": [
+            0.7043265,
+            0.4635753
+          ],
+          "color": "copper",
+          "head": true
+        },
+        {
+          "start": [
+            0.7306694,
+            0.5264444
+          ],
+          "end": [
+            0.3253935,
+            0.4376253
+          ],
+          "color": "blue",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          8.027607917785645,
+          -20.069019317626953,
+          9.839876174926758
+        ],
+        "center": [
+          0.027607562020421028,
+          -0.06901887059211731,
+          -0.1601237952709198
+        ],
+        "width": 10.996677491188048,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Heater",
+          "b": "Evaporator",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness": "crossing support edges",
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Evaporator",
+          "b": "Cut shell",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Cut shell",
+          "b": "Condenser",
+          "rule": "touch",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Fin 0",
+          "b": "Fin 1",
+          "rule": "gap",
+          "issues": [],
+          "axis": "x",
+          "gap": 0.19900012016296387
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Heater",
+          "at": [
+            0.1313677,
+            0.6110907
+          ],
+          "expected": [
+            "Heater"
+          ],
+          "first_hit": "Heater",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Evaporator",
+          "at": [
+            0.1306922,
+            0.4668615
+          ],
+          "expected": [
+            "Evaporator"
+          ],
+          "first_hit": "Evaporator",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Wick",
+          "at": [
+            0.3404225,
+            0.3469577
+          ],
+          "expected": [
+            "Wick",
+            "Wick texture"
+          ],
+          "first_hit": "Wick",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Cooling fins",
+          "at": [
+            0.8062871,
+            0.4388596
+          ],
+          "expected": [
+            "Fin 2",
+            "Fin 3",
+            "Fin 4"
+          ],
+          "first_hit": "Fin 2",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Condenser",
+          "at": [
+            0.8963934,
+            0.5126441
+          ],
+          "expected": [
+            "Condenser cap"
+          ],
+          "first_hit": "Condenser cap",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Copper shell",
+          "at": [
+            0.5883838,
+            0.6083799
+          ],
+          "expected": [
+            "Cut shell"
+          ],
+          "first_hit": "Cut shell",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Vapor space remains open"
+      ]
+    },
+    "heatpipe-grooves": {
+      "sha256": "7e960c5bd3e14eda12f7f6fff94898748fa849b971573bd10082ce3d745d31ac",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          18.000019073486328,
+          -15.999974250793457,
+          10.000008583068848
+        ],
+        "center": [
+          1.841255470935721e-05,
+          2.6218898710794747e-05,
+          8.807643098407425e-06
+        ],
+        "width": 5.198026474952697,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [],
+      "landmarks": [],
+      "conditions": [
+        "Channels alternate with ribs"
+      ]
+    },
+    "heatpipe-porous": {
+      "sha256": "6b90f2855e3f45e56fd43ddfc0c62d89243fd54fbb999a80c825ba70668fc485",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          18.000019073486328,
+          -15.999974250793457,
+          10.000008583068848
+        ],
+        "center": [
+          1.841255470935721e-05,
+          2.6218898710794747e-05,
+          8.807643098407425e-06
+        ],
+        "width": 5.198026474952697,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [],
+      "landmarks": [],
+      "conditions": [
+        "Vapor space remains open"
+      ]
+    },
+    "bearing-section": {
+      "sha256": "578c68d9255e82bb9e911944f931af9c904e75863789dfb242d119ea9e3a7bd4",
+      "size": [
+        1443,
+        1109
+      ],
+      "labels": [
+        {
+          "text": "Upper plate",
+          "at": [
+            0.5606881,
+            0.273271
+          ],
+          "side": "right",
+          "level": 0.11
+        },
+        {
+          "text": "Fastener",
+          "at": [
+            0.1682393,
+            0.2101599
+          ],
+          "side": "left",
+          "level": 0.115
+        },
+        {
+          "text": "Elastomer",
+          "at": [
+            0.2730778,
+            0.5099212
+          ],
+          "side": "left",
+          "level": 0.43
+        },
+        {
+          "text": "Steel shim",
+          "at": [
+            0.5025288,
+            0.6049008
+          ],
+          "side": "right",
+          "level": 0.568
+        },
+        {
+          "text": "Lower plate",
+          "at": [
+            0.2688802,
+            0.8287525
+          ],
+          "side": "left",
+          "level": 0.855
+        }
+      ],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          8.669857025146484,
+          -17.33971405029297,
+          9.85705280303955
+        ],
+        "center": [
+          -0.3301427364349365,
+          0.6602855920791626,
+          1.8570526838302612
+        ],
+        "width": 8.842881489492598,
+        "size": [
+          1312,
+          1008
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Base plate",
+          "b": "Rubber 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 0",
+          "b": "Shim 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 5.960464477539063e-08,
+          "witness_distance": 5.960464477539063e-08
+        },
+        {
+          "frame": 1,
+          "a": "Shim 0",
+          "b": "Rubber 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 1",
+          "b": "Shim 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 1",
+          "b": "Rubber 2",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 2",
+          "b": "Shim 2",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 2",
+          "b": "Rubber 3",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 3",
+          "b": "Shim 3",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 3",
+          "b": "Rubber 4",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 4",
+          "b": "Shim 4",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 4",
+          "b": "Rubber 5",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 5",
+          "b": "Top plate",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 2.384185791015625e-07,
+          "witness_distance": 2.6656007889869215e-07
+        }
+      ],
+      "landmarks": [
+        {
+          "frame": 1,
+          "name": "Upper plate",
+          "at": [
+            0.5606881,
+            0.273271
+          ],
+          "expected": [
+            "Top plate"
+          ],
+          "first_hit": "Top plate",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Fastener",
+          "at": [
+            0.1682393,
+            0.2101599
+          ],
+          "expected": [
+            "Fastener.004"
+          ],
+          "first_hit": "Fastener.004",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Elastomer",
+          "at": [
+            0.2730778,
+            0.5099212
+          ],
+          "expected": [
+            "Rubber 3"
+          ],
+          "first_hit": "Rubber 3",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Steel shim",
+          "at": [
+            0.5025288,
+            0.6049008
+          ],
+          "expected": [
+            "Shim 2"
+          ],
+          "first_hit": "Shim 2",
+          "issues": []
+        },
+        {
+          "frame": 1,
+          "name": "Lower plate",
+          "at": [
+            0.2688802,
+            0.8287525
+          ],
+          "expected": [
+            "Base plate"
+          ],
+          "first_hit": "Base plate",
+          "issues": []
+        }
+      ],
+      "conditions": [
+        "Bearing elevation equals stack height",
+        "Lower fasteners stay outside the rubber block"
+      ]
+    },
+    "bearing-aligned": {
+      "sha256": "b5b2abcffdeed4f19b700c2f69267ebd6d1085d5f3cd609448462e5811684dad",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [],
+      "projection": {
+        "eye": [
+          4.497023582458496,
+          -21.351131439208984,
+          8.047839164733887
+        ],
+        "center": [
+          0.49702370166778564,
+          0.6488692164421082,
+          2.0478391647338867
+        ],
+        "width": 8.073544727802277,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Base plate",
+          "b": "Rubber 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 0",
+          "b": "Shim 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 5.960464477539063e-08,
+          "witness_distance": 5.960464477539063e-08
+        },
+        {
+          "frame": 1,
+          "a": "Shim 0",
+          "b": "Rubber 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 1",
+          "b": "Shim 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 1",
+          "b": "Rubber 2",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 2",
+          "b": "Shim 2",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 2",
+          "b": "Rubber 3",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 3",
+          "b": "Shim 3",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 3",
+          "b": "Rubber 4",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 4",
+          "b": "Shim 4",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 4",
+          "b": "Rubber 5",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 5",
+          "b": "Top plate",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 2.384185791015625e-07,
+          "witness_distance": 2.6656007889869215e-07
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Bearing elevation equals stack height",
+        "Lower fasteners stay outside the rubber block"
+      ]
+    },
+    "bearing-shear": {
+      "sha256": "dc65d361a4144a4b0a7bafae3b9c363ea8d3ca244278f6fed4bda1a3201dd826",
+      "size": [
+        1170,
+        878
+      ],
+      "labels": [],
+      "arrows": [
+        {
+          "start": [
+            0.3434055,
+            0.0445711
+          ],
+          "end": [
+            0.70534,
+            0.0672973
+          ],
+          "color": "copper",
+          "head": true
+        }
+      ],
+      "projection": {
+        "eye": [
+          4.497023582458496,
+          -21.351131439208984,
+          8.047839164733887
+        ],
+        "center": [
+          0.49702370166778564,
+          0.6488692164421082,
+          2.0478391647338867
+        ],
+        "width": 8.073544727802277,
+        "size": [
+          1064,
+          798
+        ]
+      },
+      "pairs": [
+        {
+          "frame": 1,
+          "a": "Base plate",
+          "b": "Rubber 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 1.1920928955078125e-07
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 0",
+          "b": "Shim 0",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 5.960464477539063e-08,
+          "witness_distance": 5.960464477539063e-08
+        },
+        {
+          "frame": 1,
+          "a": "Shim 0",
+          "b": "Rubber 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 1",
+          "b": "Shim 1",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 1",
+          "b": "Rubber 2",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 2",
+          "b": "Shim 2",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 2",
+          "b": "Rubber 3",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 3",
+          "b": "Shim 3",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 3",
+          "b": "Rubber 4",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 4",
+          "b": "Shim 4",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 0.0,
+          "witness_distance": 0.0
+        },
+        {
+          "frame": 1,
+          "a": "Shim 4",
+          "b": "Rubber 5",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": -2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        },
+        {
+          "frame": 1,
+          "a": "Rubber 5",
+          "b": "Top plate",
+          "rule": "touch",
+          "issues": [],
+          "axis": "z",
+          "gap": 2.384185791015625e-07,
+          "witness_distance": 2.384185791015625e-07
+        }
+      ],
+      "landmarks": [],
+      "conditions": [
+        "Bearing elevation equals stack height",
+        "Lower fasteners stay outside the rubber block"
+      ]
+    }
+  },
+  "deck_sha256": "7f1a9cba0080f1ce6101e811dd1a3a99a0c7e0c728f458a7587fa403dd692eb9"
+}

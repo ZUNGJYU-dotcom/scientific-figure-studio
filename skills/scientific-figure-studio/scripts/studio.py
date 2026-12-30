@@ -21,7 +21,7 @@ from guards import project_for_check
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "assets" / "templates"
 EXAMPLE = ROOT / "assets" / "example" / "project.json"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 
 def serial(obj):
@@ -141,8 +141,12 @@ def run_office(file, folder, width, skip_pdf):
            "-OutputFolder", str(folder.resolve()), "-Width", str(width)]
     if skip_pdf:
         cmd.append("-SkipPdf")
-    task = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=sys.stderr,
-                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    try:
+        task = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=sys.stderr,timeout=600,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except subprocess.TimeoutExpired as exc:
+        raise Invalid("Office proof timed out. Inspect PowerPoint for dialogs. "
+                      "Do not use partial output as a proof.") from exc
     if task.returncode or not (folder/"metrics.json").is_file():
         raise Invalid("PowerPoint did not finish the proof. Review the error and use a fresh folder.")
 
@@ -154,8 +158,15 @@ def verify(args):
     figures = None
     if args.project:
         plan = read_json(args.project)
-        project_config(plan)
-        figures = project_for_check(file, plan)
+        if isinstance(plan, dict) and "kind" in plan:
+            from paper import render, check_demo_marks
+            from paper_check import specification
+            page, _, _, _ = render(plan, args.project.resolve().parent)
+            check_demo_marks(plan)
+            figures = [specification(plan, page)]
+        else:
+            project_config(plan)
+            figures = project_for_check(file, plan)
     if live:
         run_office(file, args.out, args.width, args.skip_pdf)
     metric_file = args.out/"metrics.json" if live else args.metrics
@@ -211,7 +222,7 @@ def parser():
         cmd = sub.add_parser(name, help=help_text)
         cmd.add_argument("file", type=Path)
         cmd.add_argument("--padding", type=float, default=3.)
-        cmd.add_argument("--project", type=Path, help="Check protected regions against the matching plan")
+        cmd.add_argument("--project", type=Path, help="Check callouts, protected regions and matching project.json or figure.json")
         cmd.add_argument("--require-notes", action="store_true")
         cmd.add_argument("--silhouettes", action="store_true", help="Check named marks on PNG alpha with Pillow")
         if name == "check":

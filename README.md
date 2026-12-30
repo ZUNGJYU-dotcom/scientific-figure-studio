@@ -1,18 +1,30 @@
 # Scientific Figure Studio
 
-[English](README.en.md) · [下载 Skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-figure-studio-v1.2.0.zip) · [可编辑 PPTX](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-schematics.pptx) · [PDF 预览](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-schematics.pdf)
+[English](README.en.md) · [30 张科研图](docs/studies.md) · [可编辑 PPTX 图集](skills/scientific-figure-studio/assets/studies/research-figures.pptx) · [取得 v1.3.0](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.3.0.zip) · [老用户升级](skills/scientific-figure-studio/references/agent-guide.md#更新旧版)
 
-给写毕设、硕博学位论文和期刊论文的同学。**在你平时用的 Agent 里发中文需求，拿到一张可以继续改的英文示意图。** 附自己的装置图、草稿或实验步骤，说明要讲清哪个关系。Skill 会指导 Agent 组织材料、绘制、检查并另存修订版。
+在你平时使用的 Agent 里做论文和答辩示意图。可以从自己的实验步骤、装置照片、草图开始，也可以先拆开一个示例。**图内使用英文，标注、引线和箭头是 PowerPoint 对象。** 三维视图可替换，修改零件时用附带的 Blender 脚本重建。
 
-[第一次使用](skills/scientific-figure-studio/START_HERE.md) · [按 Agent 安装](skills/scientific-figure-studio/references/agent-guide.md) · [12 条示例指令](skills/scientific-figure-studio/references/student-prompts.md) · [验证范围](docs/VERIFICATION.md)
+| [太极双状态总览](skills/scientific-figure-studio/assets/optics/taiji.pptx) | [六轴机械臂与平行夹爪](docs/fields/25-arm-structure.png) |
+|:---:|:---:|
+| [![初始和压入状态位于太极圆心](docs/student/taiji.png)](skills/scientific-figure-studio/assets/optics/taiji.pptx) | [![白色工业机械臂的六个转动关节](docs/fields/25-arm-structure.png)](docs/fields/25-arm-structure.png) |
 
-[![悬臂梁加载装置，标出固定端、应变片、加载端和砝码](docs/student/device.png)](skills/scientific-figure-studio/assets/teaching/device.pptx)
+## 先选一张图
 
-图里的悬臂梁由 Blender 建模。下载[装置图 PPTX](skills/scientific-figure-studio/assets/teaching/device.pptx)，直接点选一条引线、圆点或英文标签就能改。渲染图可以整张替换。改三维结构时，用[建模脚本](skills/scientific-figure-studio/scripts/student_models.py)重建。
+[完整图集](docs/studies.md)收录 15 个主题。每个主题包含一张结构图和一张过程或对照图。点击下方图片可以放大。进入图集可查阅对应文献。
+
+| 生物 | 化学 | 环境 |
+|:---:|:---:|:---:|
+| [![保卫细胞](docs/fields/01-stomata-structure.png)](docs/fields/01-stomata-structure.png) | [![铂催化表面](docs/fields/07-catalysis-structure.png)](docs/fields/07-catalysis-structure.png) | [![井水位与潜水面](docs/fields/12-aquifer-comparison.png)](docs/fields/12-aquifer-comparison.png) |
+| **材料** | **医学** | **工程** |
+| [![复合材料铺层](docs/fields/13-laminate-structure.png)](docs/fields/13-laminate-structure.png) | [![眼球调节光路](docs/fields/18-eye-comparison.png)](docs/fields/18-eye-comparison.png) | [![机械臂等倍率比较](docs/fields/26-arm-comparison.png)](docs/fields/26-arm-comparison.png) |
+
+> 使用 scientific-figure-studio，提取第 25、26 页的六轴机械臂。保留整机、夹爪接触的放大视图和图源，给我能继续修改的 PPTX、SVG 与中英文图注。说明哪些检查实际完成了。
+
+[第一次使用](skills/scientific-figure-studio/START_HERE.md) · [16 条示例指令](skills/scientific-figure-studio/references/student-prompts.md) · [按主题提取](skills/scientific-figure-studio/references/field-guide.md) · [验证范围](docs/VERIFICATION.md)
 
 ## 只安装一个 Skill
 
-1. [下载完整 ZIP](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.2.0/scientific-figure-studio-v1.2.0.zip)，解压并保留整个 `scientific-figure-studio` 文件夹。里面应直接看到 `SKILL.md`。也可从仓库复制包含 [SKILL.md](skills/scientific-figure-studio/SKILL.md) 的同名文件夹。
+1. [下载仓库的 v1.3.0 快照](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.3.0.zip)，或在 GitHub 仓库页面用 **Code → Download ZIP** 获取当前主分支。解压后只将 `skills/scientific-figure-studio` 这个文件夹安装到项目中。检查里面有 `SKILL.md`、`scripts`、`references` 和 `assets`。旧的独立 v1.2.0 包仍可单独使用，不会自动取得新图。
 2. 在[安装指南](skills/scientific-figure-studio/references/agent-guide.md)中找到你的工具，把文件夹放入项目技能目录。列有 Codex、Claude Code、Gemini CLI、Cursor、OpenCode、VS Code 中的 GitHub Copilot、Qwen Code、TRAE、Qoder CLI、OpenClaw 的目录及官方文档。支持直接让 Agent 检查并复制到指定项目。
 3. 按宿主说明刷新或开启新会话。附上你有权使用的素材。第一次可以只发一段方法描述，看看输出是否能在自己的编辑器里继续修改。
 
@@ -22,10 +34,12 @@
 
 **使用条件**　基础出图需要 Agent 能读写项目文件、运行 Python 3.10+，仅聊天的环境可以提供构图方案。Skill 的基础脚本只使用标准库，执行时无需联网。宿主、账号和模型权限由使用者自备。不同版本的技能发现方式可能不同。十种目录均在独立项目内试装并运行过脚本，客户端登录和自动触发没有逐一实测。完整 Skill 和示例可在本仓库免费获取。
 
-## 四种常用任务
+## 六种可调整的单图版式
 
 | 类型 | 交给 Agent 的材料 | 打开示例 |
 | --- | --- | --- |
+| 太极式八卦图 | 两种状态、三个内环分组、六个外区，每区一至两幅图 | [PPTX](skills/scientific-figure-studio/assets/optics/taiji.pptx) · [85 mm 单栏](docs/student/taiji-85mm.png) |
+| 单中心环图 | 一幅主图、外围两至四类，每类一至两幅图 | [PPTX](skills/scientific-figure-studio/assets/optics/orbit.pptx) · [预览](docs/student/orbit.png) |
 | 装置标注 | 一张自有图片、1 至 12 个可辨认的位置及名称 | [PPTX](skills/scientific-figure-studio/assets/teaching/device.pptx) · [预览](docs/student/device.png) |
 | 技术路线 | 按顺序给出 2 至 8 步可复核的操作，可逐步配图 | [PPTX](skills/scientific-figure-studio/assets/teaching/route.pptx) · [预览](docs/student/route.png) |
 | 双状态对照 | 两幅保持视角和比例的图片，说明什么发生了改变 | [PPTX](skills/scientific-figure-studio/assets/teaching/pair.pptx) · [预览](docs/student/pair.png) |
@@ -39,7 +53,7 @@
 <summary>在 Codex 中通过安装器获取固定版本</summary>
 
 ```text
-$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.2.0/skills/scientific-figure-studio 安装该 Skill。
+$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.3.0/skills/scientific-figure-studio 安装该 Skill。
 ```
 
 安装后开启新会话。若已有旧版本，先备份改过的文件，避免同一项目出现多个版本。
@@ -81,7 +95,8 @@ $skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-stud
 
 ```sh
 cd skills/scientific-figure-studio
-python scripts/agent_setup.py
+python scripts/agent_setup.py --self-test
+python scripts/gallery.py list
 python scripts/paper.py demo --out student-examples
 python scripts/studio.py demo --out demo-files --collection
 python scripts/studio.py check demo-files/collection.pptx --strict --require-notes --project assets/example/project.json
@@ -119,4 +134,17 @@ python scripts/studio.py proof demo-files/collection.pptx --project assets/examp
 
 ## 许可
 
-原创代码、文档和自制资源采用 [MIT 许可证](LICENSE)，复用或改编时请保留版权和许可文本。两种参考文献版式的署名保存在模板备注中。涉及第三方素材的部分继续适用各自的原许可，详见[来源清单](docs/CREDITS.md)。
+原创代码、文档和自制资源采用 [MIT 许可证](LICENSE)，复用或改编时请保留版权和许可文本。参考版式和逐图文献的署名保存在演讲者备注中。涉及第三方素材的部分继续适用各自的原许可，详见[来源清单](docs/CREDITS.md)。
+
+## 改图与升级
+
+用 `paper.py revise` 另存一版，PPTX、SVG 和工程使用同一份新标签。遇到外部手改的文件时，程序先报告差异。收到一份 PPTX 和匹配工程后，用 `studio.py check --project` 核对标签、引线与圆点的连接、题图来源、分区和方向。校样时仍需对照实际零件和参考资料。
+
+```sh
+python scripts/paper.py init taiji --portable --out draft-plan
+python scripts/paper.py build draft-plan/figure.json --out first
+python scripts/paper.py revise first --width-mm 85 --rename Indented Loaded --out revised
+python scripts/studio.py check revised/figure.pptx --project revised/figure.json --strict --require-notes
+```
+
+旧版项目可先在新下载的技能目录中运行 `python scripts/agent_setup.py --agent claude --project "path/to/thesis" --upgrade` 查看目标。按实际情况选择[宿主代号](skills/scientific-figure-studio/references/agent-guide.md)，确认后添加 `--apply --self-test`，保留旧目录并测试新版。

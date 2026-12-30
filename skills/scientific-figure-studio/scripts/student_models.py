@@ -14,7 +14,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from spring_scene import paint, box, rod, post, sleeve, wire, aim, finish
+from spring_scene import paint, box, rod, post, wire, aim, finish
 from mesh_check import Geometry, inspect
 
 VIEWS = ("beam", "beam_rest", "capacitor", "compressed", "electrode", "pillars", "sandwich", "sensor")
@@ -186,15 +186,8 @@ def capacitor(view, m):
     return marks, (6.43, -18.66, 8.29), (0, 0, 1.17 if stage==5 else .77), 8.15, (1620, 980)
 
 
-def setup(view, args):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    m = paints()
-    if view in ("beam", "beam_rest"):
-        marks, eye, center, frame, size = beam(view=="beam", m)
-    else:
-        marks, eye, center, frame, size = capacitor(view, m)
-        if view == "compressed":
-            eye = (6.43, -18.66, 8.29)
+def studio_camera(args, eye, center, frame, size):
+    """Set a shared orthographic camera and three soft lights for the teaching models."""
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.render.film_transparent = True
@@ -240,6 +233,19 @@ def setup(view, args):
     cam.location = eye
     aim(cam, center)
     bpy.context.view_layer.update()
+    return sc, cam
+
+
+def setup(view, args):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    m = paints()
+    if view in ("beam", "beam_rest"):
+        marks, eye, center, frame, size = beam(view=="beam", m)
+    else:
+        marks, eye, center, frame, size = capacitor(view, m)
+        if view == "compressed":
+            eye = (6.43, -18.66, 8.29)
+    sc, cam = studio_camera(args, eye, center, frame, size)
     anchors=[]
     for name,(xyz,parts) in marks.items():
         pt = world_to_camera_view(sc, cam, Vector(xyz))

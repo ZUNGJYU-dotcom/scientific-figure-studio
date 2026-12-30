@@ -391,7 +391,8 @@ def audit(path, padding=3., metrics=None, require_notes=False, silhouettes=False
         raise Invalid("No slides found")
     if figures is not None and len(figures) != len(order):
         raise Invalid("The project selection must match the slide count")
-    total, zones = 0, 0
+    from callouts import trace
+    total, zones, trios, registered, placements, paths = 0, 0, 0, 0, 0, 0
     notes_count = 0
     for i, ref in enumerate(order, 1):
         typ, part, outside = rels[ref.get(q("r:id"))]
@@ -423,6 +424,15 @@ def audit(path, padding=3., metrics=None, require_notes=False, silhouettes=False
             protected = protected_regions(f)
             zones += len(protected)
             problems.extend(check_regions(tree, objects, i, protected))
+            if "artwork" in f:
+                from paper_check import compare
+                placements += len(f["regions"])
+                paths += len(f["paths"])
+                problems.extend(compare(f, data, part, tree, objects, i, width, height))
+        extra, count, matches = trace(tree, objects, i, figures[i-1] if figures else None)
+        problems.extend(extra)
+        trios += count
+        registered += matches
         if silhouettes:
             from silhouette import test_art
             failures, extra = test_art(data, part, tree, objects, i, issue, ink)
@@ -438,6 +448,9 @@ def audit(path, padding=3., metrics=None, require_notes=False, silhouettes=False
     return dict(file=Path(path).name, ok=not issues, slides=len(order), notes=notes_count,
                 text_metrics=measurement,
                 labels=len(expected), measured=len(expected & measured.keys()), silhouettes=ink,
+                callouts={"inspected": trios, "matched_landmarks": registered if figures is not None else None},
+                sector_checks=placements if figures is not None else None,
+                path_checks=paths if figures is not None else None,
                 protected_zones=zones if figures is not None else None,
                 objects=total, padding_px=padding, issue_count=len(issues),
                 issues=issues[:MAX_FINDINGS], review=sorted(warnings)[:MAX_FINDINGS])

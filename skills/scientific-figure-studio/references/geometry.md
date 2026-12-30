@@ -96,6 +96,31 @@ The static check reserves one third of an em beyond the end of a right-aligned t
 
 The default checker transforms rectangles through nested groups, rotation and flips. It tests line segments, approximates curves and compares reserved text, image and graphic-frame extents. Transparent whitespace makes some checks conservative. Preset edges and complex shapes are approximations. Filled interiors, invisible overlaps in raster images, arrowhead outlines, text embedded in photos, masters and every Office effect are outside full coverage. Check the `review` list, visible output and the counts. A successful structural check does not verify a citation or the identity of the part a leader touches.
 
+### Check a revised single figure
+
+```sh
+python scripts/studio.py check draft/figure.pptx --project draft/figure.json --strict --require-notes
+```
+
+Both `check` and `proof` accept a `paper.py` single-figure plan, or a `studio.py` project. Supply the matching source and associated image files. Without a plan the checker can still follow visible Studio sets named `Leader label 1-1`, `Leader 1-1`, `Anchor 1-1` and `Picture 1`. It cannot infer a missing set if all three parts were deleted, or confirm the scientific meaning of unlabeled pixels.
+
+| Finding | What to inspect |
+| --- | --- |
+| `incomplete-callout`, `invalid-callout` | A named part was hidden, removed, renamed or duplicated. Restore the complete set. |
+| `disconnected-anchor`, `broken-leader`, `disconnected-label` | Check the leader endpoints against the dot center and the matching text row. |
+| `overlapping-anchors`, `leader-through-anchor` | Separate adjacent targets without moving them away from their correct surfaces. |
+| `anchor-drift`, `landmark-cropped` | Recheck the target in the uncropped image. A drift above 0.75 slide pixels is reported. |
+| `callout-text-mismatch`, `paper-text-mismatch` | Reconcile the edited wording with the source plan. |
+| `paper-size-mismatch`, `stretched-picture`, `paper-crop-changed` | Inspect the print width, aspect ratio and scale bars. |
+| `wrong-sector`, `picture-crosses-sector`, `missing-sector` | Recheck the center halves, the curved divider and the associated inset. Keep each illustration in its intended region. |
+| `paper-picture-count`, `paper-picture-mismatch` | Check for missing art, a replacement or Office recompression. With Pillow, small PNGs with identical RGBA pixels may pass even if the PNG encoding differs. |
+
+The `path_checks` count covers named image-local trajectories, including lines without arrowheads. A moved start or end is reported as `direction-drift`. A missing arrow produces `incomplete-path`. Inspect `disconnected-arrowhead` and `path-cropped` at print size. The plan defines the intended direction. The checker cannot validate the underlying scientific premise.
+
+For axial contact in Blender, a vertex against the opposite surface is one possible witness. If two flat strips cross without a vertex on the opposing face, the checker also compares their projected support edges and interpolated heights. Very complex meshes can exceed the edge comparison budget. Investigate any unresolved contact in the actual model.
+
+Counts in `callouts` describe inspected trios and planned landmark matches. Review all findings. The named checks do not certify an arbitrary presentation or establish physical contact in a flat photograph.
+
 ## 3. Real font and export proof
 
 On Windows with desktop PowerPoint, save a closed local copy with a unique name. The shortest path to a measured proof is this command.

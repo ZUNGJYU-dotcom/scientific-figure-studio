@@ -30,12 +30,25 @@
 可以把以下命令交给 Agent。以 Claude Code 为例，先查看目标，再复制到指定的项目。替换路径。安装器不会联网，遇到不同的同名技能会停止。避免在同一个项目里重复安装多个副本。
 
 ```sh
-python scripts/agent_setup.py
+python scripts/agent_setup.py --self-test
 python scripts/agent_setup.py --agent claude --project "path/to/thesis"
-python scripts/agent_setup.py --agent claude --project "path/to/thesis" --apply
+python scripts/agent_setup.py --agent claude --project "path/to/thesis" --apply --self-test
 ```
 
-如已在 Codex 安装旧版，先确认使用中的目录，备份本地修改后再更新。同名技能同时出现在项目和用户目录可能导致版本混用。开始新会话或用宿主的刷新操作。让 Agent 读出技能名和 `python scripts/paper.py --version` 的结果，然后出一张试图，确认它确实能写文件。
+`--self-test` 在临时文件夹里用标准库生成并检查一张太极图，结束后清理测试文件。安装时使用这一选项会从新项目中的那一份脚本运行。自检只验证出图能力，不能证明 Agent 已经自动加载 Skill，也不会启动 PowerPoint 或 Blender。
+
+## 更新旧版
+
+先下载完整新版，解压到已安装目录之外。用新版的安装器选择原来的宿主和项目。第一条只预览。核对目标后再运行第二条。把示例中的 `claude` 和项目路径换成实际值。
+
+```sh
+python scripts/agent_setup.py --agent claude --project "path/to/thesis" --upgrade
+python scripts/agent_setup.py --agent claude --project "path/to/thesis" --upgrade --apply --self-test
+```
+
+v1.3 可识别未经改动的 1.0.0、1.1.0 和 1.2.0 项目级安装。更新前将原目录完整移到项目内的 `.sfs-backups` 下，并给出实际路径。新副本只含发布清单中的文件。重复安装同版本不会产生多余备份。旧目录中若有改动、额外文件、链接或版本无法识别，会停止替换。先把论文和本地修改放到项目目录单独保存，核对后再处理。请勿公开包含个人资料的备份。
+
+如已在 Codex 安装旧版，先确认使用中的目录，备份本地修改后再更新。同名技能同时出现在项目和用户目录可能导致版本混用。开始新会话或用宿主的刷新操作。让 Agent 读出技能名和 `python scripts/paper.py --version` 的结果，然后出一张示例图，确认它确实能写文件。
 
 ## 第一条绘图消息
 

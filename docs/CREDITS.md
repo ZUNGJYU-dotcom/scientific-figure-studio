@@ -60,3 +60,9 @@ All sixteen components are original Blender schematics. These references identif
 | D2  Diffraction | [Qiu et al. (2025) A tactile perception method with flexible grating structural color](https://doi.org/10.1093/nsr/nwae413) |
 | D3  Mechanoluminescence | [Feng et al. (2026) A Soft Mechanoluminescent Skin for High-Resolution Optical Tactile Sensing in Human–Machine Interaction](https://doi.org/10.1002/advs.75507) |
 | D4  Guided light | [Zhao et al. (2016) Optoelectronically innervated soft prosthetic hand via stretchable optical waveguides](https://doi.org/10.1126/scirobotics.aai7529) |
+
+## 4. Original optical diagrams and research gallery
+
+The paired-center layout draws on [Wang et al., Fig. 1](https://doi.org/10.1007/s40820-023-01013-9). The arrangement with one central subject and peripheral views draws on [Hegde et al., Fig. 1](https://doi.org/10.1021/acsnano.3c04089). Both are © 2023 the respective authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The geometry, labeling, grouping, colors and new illustrations were constructed for this skill. The two optical examples contain no illustrations copied from the papers. The 14 teaching renders are reproducible with [fiber_models.py](../skills/scientific-figure-studio/scripts/fiber_models.py).
+
+The [research gallery](studies.md) records the sources for each topic. The original 47 views were modeled with [field_models.py](../skills/scientific-figure-studio/scripts/field_models.py) and its companion scene modules. These are schematic teaching models. They are not photographs, proprietary manufacturer geometry, patient images or measured results. The cited sources provide background. They do not imply sponsorship or certification. Keep the original credits, license and scientific limitations when adapting an example.

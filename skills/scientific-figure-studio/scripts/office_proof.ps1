@@ -60,11 +60,12 @@ try {
 } finally { $zip.Dispose() }
 
 $rows = [Collections.Generic.List[object]]::new()
+$alreadyRunning = @(Get-Process -Name POWERPNT -ErrorAction SilentlyContinue).Count -gt 0
 $office = New-Object -ComObject PowerPoint.Application
 $startedEmpty = $false
 $doc = $null
 try {
-    $startedEmpty = ($office.Presentations.Count -eq 0 -and $office.Windows.Count -eq 0 -and
+    $startedEmpty = (-not $alreadyRunning -and $office.Presentations.Count -eq 0 -and $office.Windows.Count -eq 0 -and
                      $office.ProtectedViewWindows.Count -eq 0)
     foreach ($presentation in $office.Presentations) {
         if ($presentation.Name -ieq $source.Name) {
@@ -72,7 +73,11 @@ try {
         }
     }
     [void][IO.Directory]::CreateDirectory($target)
-    $doc = $office.Presentations.Open($source.FullName, -1, 0, 0)
+    try {
+        $doc = $office.Presentations.Open($source.FullName, -1, 0, 0)
+    } catch {
+        throw "PowerPoint could not open the trusted copy. Check for dialogs or an incomplete prior session. Save your work before restarting PowerPoint. $($_.Exception.Message)"
+    }
     $n = [int]$doc.Slides.Count
     $height = [int][Math]::Round($Width * $doc.PageSetup.SlideHeight / $doc.PageSetup.SlideWidth)
     if ($height -lt 1 -or $height -gt 12000) { throw 'Check the aspect ratio and export width.' }

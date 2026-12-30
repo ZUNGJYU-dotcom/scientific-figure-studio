@@ -67,6 +67,48 @@ def separation(a, b):
     return max(a[0]-b[1], b[0]-a[1])
 
 
+def support_contact(first, second, axis, tolerance):
+    """Two narrow strips can cross face to face with no vertex over the other.
+
+    Test the actual edges of evaluated triangles at the opposing extrema. Only
+    count a projected crossing when the interpolated heights agree as well.
+    """
+    i,j = (axis+1)%3, (axis+2)%3
+    def edges_at(obj, side):
+        height = obj.box[axis][side]
+        seen = set()
+        for tri in obj.tris:
+            for a,b in zip(tri, tri[1:]+tri[:1]):
+                key=(min(a,b),max(a,b))
+                if key in seen:
+                    continue
+                seen.add(key)
+                a,b=obj.verts[a],obj.verts[b]
+                if max(abs(a[axis]-height),abs(b[axis]-height)) <= tolerance+1e-7:
+                    yield a,b
+    edges=list(edges_at(second,0))
+    candidates=0
+    for a,b in edges_at(first,1):
+        for c,d in edges:
+            candidates+=1
+            if candidates>1000000:
+                return None
+            if any(max(a[k],b[k])<min(c[k],d[k]) or max(c[k],d[k])<min(a[k],b[k]) for k in (i,j)):
+                continue
+            ab,cd,ac=b-a,d-c,c-a
+            div=ab[i]*cd[j]-ab[j]*cd[i]
+            if abs(div)<1e-12:
+                continue
+            u=(ac[i]*cd[j]-ac[j]*cd[i])/div
+            v=(ac[i]*ab[j]-ac[j]*ab[i])/div
+            if not (0<=u<=1 and 0<=v<=1):
+                continue
+            delta=abs(a[axis]+u*ab[axis]-c[axis]-v*cd[axis])
+            if delta<=tolerance+1e-6:
+                return delta
+    return None
+
+
 def check_pair(spec, cached, scene):
     rule = spec.get("rule")
     if rule not in ("gap", "touch", "clear"):
@@ -118,7 +160,12 @@ def check_pair(spec, cached, scene):
                     errors.extend(v.bvh().find_nearest(p)[3] for p in u.verts
                                   if abs(p[axis]-at) <= tol+1e-7)
                 if not errors or min(errors) > tol+1e-6:
-                    report["issues"].append("no verified vertex-to-face contact")
+                    edge_distance=support_contact(first,second,axis,tol)
+                    if edge_distance is None:
+                        report["issues"].append("no verified vertex-to-face contact")
+                    else:
+                        errors.append(edge_distance)
+                        report["witness"]="crossing support edges"
                 if errors:
                     report["witness_distance"] = min(errors)
     if "projection" in spec:

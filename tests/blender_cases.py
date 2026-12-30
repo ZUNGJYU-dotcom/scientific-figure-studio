@@ -46,6 +46,17 @@ class GeometryTests(unittest.TestCase):
         self.assertAlmostEqual(row["gap"], 0.)
         self.assertIn("no verified vertex-to-face contact", row["issues"])
 
+    def test_crossing_face_contact_without_a_vertex_witness(self):
+        self.base.scale=(4.,.4,1.)
+        self.tip.scale=(.4,4.,1.)
+        contact=self.check(rule="touch",axis="z")
+        self.assertFalse(contact["issues"])
+        self.assertEqual(contact["witness"],"crossing support edges")
+        self.tip.location.x=2.32
+        self.assertTrue(self.check(rule="touch",axis="z")["issues"])
+        self.tip.location=(0.,0.,.92)
+        self.assertTrue(self.check(rule="touch",axis="z")["issues"])
+
     def test_camera_overlap_with_positive_world_gap(self):
         self.tip.location.z = 2.
         self.assertFalse(self.check(rule="gap", axis="z", min=.25)["issues"])
