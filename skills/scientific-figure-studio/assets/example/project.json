@@ -1,0 +1,890 @@
+{
+  "version": 1,
+  "example": true,
+  "sources": {
+    "rig": {
+      "kind": "illustration",
+      "credit": "Original Blender illustration",
+      "locator": "spring_scene.py, matched views of a compression fixture"
+    },
+    "flow": {
+      "kind": "illustration",
+      "credit": "Original Blender illustration",
+      "locator": "flow_cell.py, gasketed flow cell. The rendering separates parts to show stacking order"
+    }
+  },
+  "figures": [
+    {
+      "id": "01-apparatus-map",
+      "layout": "wheel",
+      "title": "Spring testing",
+      "center": {
+        "path": "@template",
+        "source": "rig",
+        "alt": "A mechanical compression tester with two guide rods and an outboard dial indicator"
+      },
+      "sectors": [
+        {
+          "term": "Drive",
+          "label": "Lead screw",
+          "detail": "Moves the platen",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Lead screw"
+          }
+        },
+        {
+          "term": "Guide",
+          "label": "Guide rods",
+          "detail": "Align the carriage",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Guide rods"
+          }
+        },
+        {
+          "term": "Spring",
+          "label": "Specimen",
+          "detail": "Shortens under load",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Specimen"
+          }
+        },
+        {
+          "term": "Force",
+          "label": "Load cell",
+          "detail": "Senses the reaction",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Load cell"
+          }
+        },
+        {
+          "term": "Travel",
+          "label": "Dial indicator",
+          "detail": "Tracks motion",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Dial indicator"
+          }
+        },
+        {
+          "term": "Check",
+          "label": "Gauge blocks",
+          "detail": "Verify travel",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Gauge blocks"
+          }
+        }
+      ],
+      "credit": "Schematic assembly. The six sectors identify functions.",
+      "caption": "The lead screw drives a guided platen. A dial indicator follows the carriage while a load cell senses the reaction at the base.",
+      "note": "Gauge blocks provide a separate check of the travel scale. Equal sectors have no quantitative meaning."
+    },
+    {
+      "id": "02-compression",
+      "layout": "pair",
+      "title": "Spring compression",
+      "credit": "Schematic views at the same scale. The dial indicates displacement.",
+      "panels": [
+        {
+          "title": "Reference position",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "The probe ball rests on the contact land at the reference travel.",
+            "keep_clear": [
+              {
+                "name": "Dial face",
+                "box": [
+                  0.763,
+                  0.24,
+                  0.844,
+                  0.321
+                ]
+              }
+            ]
+          },
+          "labels": [
+            {
+              "text": "Spindle",
+              "at": [
+                0.45,
+                0.198
+              ],
+              "side": "left",
+              "level": 0.175
+            },
+            {
+              "text": "Dial gauge",
+              "at": [
+                0.855,
+                0.22
+              ],
+              "side": "right",
+              "level": 0.124
+            },
+            {
+              "text": "Guide rod",
+              "at": [
+                0.266728,
+                0.61951
+              ],
+              "side": "left",
+              "level": 0.621
+            },
+            {
+              "text": "Load cell",
+              "at": [
+                0.507,
+                0.824
+              ],
+              "side": "right",
+              "level": 0.81
+            }
+          ]
+        },
+        {
+          "title": "Under compression",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "The upper platen moves down and the spring pitch decreases.",
+            "keep_clear": [
+              {
+                "name": "Dial face",
+                "box": [
+                  0.763,
+                  0.24,
+                  0.844,
+                  0.321
+                ]
+              }
+            ]
+          },
+          "labels": [
+            {
+              "text": "Carriage",
+              "at": [
+                0.323195,
+                0.47881
+              ],
+              "side": "left",
+              "level": 0.368
+            },
+            {
+              "text": "Dial gauge",
+              "at": [
+                0.855,
+                0.22
+              ],
+              "side": "right",
+              "level": 0.124
+            },
+            {
+              "text": "Coil",
+              "at": [
+                0.383,
+                0.666
+              ],
+              "side": "left",
+              "level": 0.761
+            },
+            {
+              "text": "Platen",
+              "at": [
+                0.504,
+                0.518
+              ],
+              "side": "right",
+              "level": 0.637
+            }
+          ],
+          "motion": {
+            "start": [
+              0.446,
+              0.001
+            ],
+            "end": [
+              0.446,
+              0.118
+            ]
+          }
+        }
+      ],
+      "caption": "The fixed bracket holds the indicator outside the crosshead. The probe contacts the moving target in both views. The transducer beneath the spring carries force.",
+      "note": "The arrow indicates loading direction. These are matched illustrations with an uncalibrated dial."
+    },
+    {
+      "id": "03-exploded-cell",
+      "layout": "assembly",
+      "title": "Gasketed flow cell",
+      "image": {
+        "path": "@template",
+        "source": "flow",
+        "alt": "An exploded flow cell with inlet, outlet, clear cover, gasket and lower plate",
+        "keep_clear": [
+          {
+            "name": "Rear screw head",
+            "box": [
+              0.256,
+              0.114,
+              0.296,
+              0.146
+            ]
+          }
+        ]
+      },
+      "guides": [
+        [
+          [
+            0.236153,
+            0.852988
+          ],
+          [
+            0.236153,
+            0.679228
+          ]
+        ],
+        [
+          [
+            0.236153,
+            0.637146
+          ],
+          [
+            0.236153,
+            0.471283
+          ]
+        ],
+        [
+          [
+            0.236153,
+            0.41715399999999997
+          ],
+          [
+            0.236153,
+            0.296669
+          ]
+        ],
+        [
+          [
+            0.278981,
+            0.791934
+          ],
+          [
+            0.278981,
+            0.618174
+          ]
+        ],
+        [
+          [
+            0.278981,
+            0.5760919999999999
+          ],
+          [
+            0.278981,
+            0.410229
+          ]
+        ],
+        [
+          [
+            0.278981,
+            0.35609999999999997
+          ],
+          [
+            0.278981,
+            0.23561500000000002
+          ]
+        ],
+        [
+          [
+            0.721019,
+            0.876116
+          ],
+          [
+            0.721019,
+            0.702356
+          ]
+        ],
+        [
+          [
+            0.721019,
+            0.660274
+          ],
+          [
+            0.721019,
+            0.494412
+          ]
+        ],
+        [
+          [
+            0.721019,
+            0.440282
+          ],
+          [
+            0.721019,
+            0.319797
+          ]
+        ],
+        [
+          [
+            0.763847,
+            0.815062
+          ],
+          [
+            0.763847,
+            0.641302
+          ]
+        ],
+        [
+          [
+            0.763847,
+            0.59922
+          ],
+          [
+            0.763847,
+            0.433358
+          ]
+        ],
+        [
+          [
+            0.763847,
+            0.379228
+          ],
+          [
+            0.763847,
+            0.258743
+          ]
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Inlet fitting",
+          "at": [
+            0.334884,
+            0.119738
+          ],
+          "side": "left",
+          "level": 0.003
+        },
+        {
+          "text": "Cap screw",
+          "at": [
+            0.236153,
+            0.187738
+          ],
+          "side": "left",
+          "level": 0.19
+        },
+        {
+          "text": "Flow channel",
+          "at": [
+            0.333344,
+            0.636515
+          ],
+          "side": "left",
+          "level": 0.566
+        },
+        {
+          "text": "Mounting hole",
+          "at": [
+            0.236153,
+            0.867523
+          ],
+          "side": "left",
+          "level": 0.848
+        },
+        {
+          "text": "Outlet fitting",
+          "at": [
+            0.665117,
+            0.13549
+          ],
+          "side": "right",
+          "level": 0.038
+        },
+        {
+          "text": "Clear cover",
+          "at": [
+            0.773889,
+            0.464272
+          ],
+          "side": "right",
+          "level": 0.38
+        },
+        {
+          "text": "Gasket",
+          "at": [
+            0.774353,
+            0.670964
+          ],
+          "side": "right",
+          "level": 0.668
+        },
+        {
+          "text": "Base plate",
+          "at": [
+            0.682728,
+            0.926867
+          ],
+          "side": "right",
+          "level": 0.968
+        }
+      ],
+      "caption": "The opening in the gasket forms the channel between two ports. Four screws hold the plates together.",
+      "note": "Dashed guides mark the fastener axes. The illustration exaggerates the spacing to show assembly order.",
+      "credit": "Exploded view with the layers separated for clarity."
+    },
+    {
+      "id": "04-assembly-route",
+      "layout": "route",
+      "title": "Flow cell assembly",
+      "steps": [
+        {
+          "title": "Base plate",
+          "detail": "Locate the four holes",
+          "image": {
+            "path": "@template",
+            "source": "flow",
+            "alt": "Bare plate with four bores"
+          }
+        },
+        {
+          "title": "Gasket",
+          "detail": "Align the channel",
+          "image": {
+            "path": "@template",
+            "source": "flow",
+            "alt": "A seal with a central opening on the base plate"
+          }
+        },
+        {
+          "title": "Clear cover",
+          "detail": "Register both ports",
+          "image": {
+            "path": "@template",
+            "source": "flow",
+            "alt": "Two ports in the cover align with the exposed channel"
+          }
+        },
+        {
+          "title": "Fittings",
+          "detail": "Secure the assembly",
+          "image": {
+            "path": "@template",
+            "source": "flow",
+            "alt": "Two hollow fittings and four screws on the finished housing"
+          }
+        }
+      ],
+      "caption": "The base stays fixed while the gasket, cover and fittings are added in sequence.",
+      "note": "The arrows indicate assembly order. Fluid would enter one port and leave through the other.",
+      "credit": "Assembly sequence with matched camera position and scale."
+    },
+    {
+      "id": "05-mechanical-path",
+      "layout": "atlas",
+      "title": "Spring fixture",
+      "processes": [
+        "Loading",
+        "Sensing",
+        "Inspection"
+      ],
+      "domains": [
+        "Support",
+        "Actuation",
+        "Contact",
+        "Readout",
+        "Calibration",
+        "Positions"
+      ],
+      "center": {
+        "path": "@template",
+        "source": "rig",
+        "alt": "Load train and independent displacement indicator"
+      },
+      "items": [
+        {
+          "label": "Base",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Base"
+          }
+        },
+        {
+          "label": "Guide rods",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Guide rods"
+          }
+        },
+        {
+          "label": "Screw",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Screw"
+          }
+        },
+        {
+          "label": "Carriage",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Carriage"
+          }
+        },
+        {
+          "label": "Spring",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Spring"
+          }
+        },
+        {
+          "label": "Platens",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Platens"
+          }
+        },
+        {
+          "label": "Load cell",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Load cell"
+          }
+        },
+        {
+          "label": "Indicator",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Indicator"
+          }
+        },
+        {
+          "label": "Probe ball",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Probe ball"
+          }
+        },
+        {
+          "label": "Blocks",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Blocks"
+          }
+        },
+        {
+          "label": "Loaded",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Loaded"
+          }
+        },
+        {
+          "label": "Reference",
+          "image": {
+            "path": "@template",
+            "source": "rig",
+            "alt": "Reference"
+          }
+        }
+      ],
+      "credit": "The inner arcs identify functions. The outer ring groups components and operating states.",
+      "caption": "A screw and two guides move the carriage. The specimen transfers force to the base, while a dial tracks displacement. Gauge blocks provide a separate travel check."
+    },
+    {
+      "id": "06-components",
+      "layout": "catalog",
+      "title": "Components in two bench assemblies",
+      "families": [
+        {
+          "title": "Motion control",
+          "items": [
+            {
+              "name": "Screw",
+              "role": "Set position",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Screw"
+              }
+            },
+            {
+              "name": "Guide rods",
+              "role": "Constrain motion",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Guide rods"
+              }
+            },
+            {
+              "name": "Carriage",
+              "role": "Move the platen",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Carriage"
+              }
+            },
+            {
+              "name": "Platens",
+              "role": "Support contact",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Platens"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Load and travel",
+          "items": [
+            {
+              "name": "Spring",
+              "role": "Test specimen",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Spring"
+              }
+            },
+            {
+              "name": "Load cell",
+              "role": "Axial reaction",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Load cell"
+              }
+            },
+            {
+              "name": "Indicator",
+              "role": "Displacement",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Indicator"
+              }
+            },
+            {
+              "name": "Gauge blocks",
+              "role": "Travel reference",
+              "image": {
+                "path": "@template",
+                "source": "rig",
+                "alt": "Gauge blocks"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Cell hardware",
+          "items": [
+            {
+              "name": "Gasket",
+              "role": "Channel boundary",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Gasket"
+              }
+            },
+            {
+              "name": "Cover",
+              "role": "Optical access",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Cover"
+              }
+            },
+            {
+              "name": "Screws",
+              "role": "Clamping",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Screws"
+              }
+            },
+            {
+              "name": "Fittings",
+              "role": "Inlet and outlet",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Fittings"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Assembly order",
+          "items": [
+            {
+              "name": "Base",
+              "role": "Check the bores",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Base"
+              }
+            },
+            {
+              "name": "Seal",
+              "role": "Align the cavity",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Seal"
+              }
+            },
+            {
+              "name": "Window",
+              "role": "Place the cover",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Window"
+              }
+            },
+            {
+              "name": "Housing",
+              "role": "Fit the hardware",
+              "image": {
+                "path": "@template",
+                "source": "flow",
+                "alt": "Housing"
+              }
+            }
+          ]
+        }
+      ],
+      "caption": "Rows a and b describe a spring tester. Rows c and d describe the parts of a gasketed flow cell and how they fit together.",
+      "credit": "Component views use independent scales. The final row preserves the viewing angle."
+    },
+    {
+      "id": "07-design-factors",
+      "layout": "taxonomy",
+      "title": "Spring testing",
+      "classes": [
+        "Test conditions",
+        "Readout checks"
+      ],
+      "topics": [
+        {
+          "title": "Loading path",
+          "terms": [
+            "Force",
+            "Travel",
+            "Ramp rate",
+            "Dwell time",
+            "Unloading",
+            "Cycles"
+          ]
+        },
+        {
+          "title": "Specimen",
+          "terms": [
+            "Wire diameter",
+            "Coil diameter",
+            "End turns",
+            "Pitch",
+            "Material",
+            "Free length"
+          ]
+        },
+        {
+          "title": "Fixture",
+          "terms": [
+            "Alignment",
+            "Tilt",
+            "Guidance",
+            "Parallelism",
+            "Seat finish",
+            "Contact area"
+          ]
+        },
+        {
+          "title": "Environment",
+          "terms": [
+            "Temperature",
+            "Vibration",
+            "Airflow",
+            "Humidity",
+            "Warm-up",
+            "Drift"
+          ]
+        },
+        {
+          "title": "Force readout",
+          "terms": [
+            "Zero offset",
+            "Span",
+            "Noise floor",
+            "Repeatability",
+            "Overload",
+            "Creep"
+          ]
+        },
+        {
+          "title": "Travel readout",
+          "terms": [
+            "Tip contact",
+            "Backlash",
+            "Scale factor",
+            "Resolution",
+            "Probe force",
+            "Reference"
+          ]
+        }
+      ],
+      "key_heading": "Independent checks on the fixture",
+      "key": [
+        {
+          "title": "Gauge blocks",
+          "detail": "Indicator travel"
+        },
+        {
+          "title": "Reference load",
+          "detail": "Load-cell response"
+        },
+        {
+          "title": "Square",
+          "detail": "Platen alignment"
+        },
+        {
+          "title": "Thermometer",
+          "detail": "Ambient temperature"
+        }
+      ],
+      "caption": "This conceptual taxonomy separates test conditions from checks on the force and travel sensors. Group positions carry no numerical weighting.",
+      "refs": {
+        "Terminology": "rig"
+      },
+      "credit": "Design considerations for a schematic compression test."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "pairs": [
+    {
+      "a": "Crosshead",
+      "b": "Dial",
+      "rule": "gap",
+      "axis": "x",
+      "min": 0.2,
+      "projection": {
+        "axis": "x",
+        "min": 0.01
+      }
+    },
+    {
+      "a": "Dial",
+      "b": "Fixed support",
+      "rule": "gap",
+      "axis": "y",
+      "min": 0.08
+    },
+    {
+      "a": "Contact land",
+      "b": "Stem collar",
+      "rule": "gap",
+      "axis": "z",
+      "min": 0.05
+    },
+    {
+      "a": "Nut rim",
+      "b": "Grip",
+      "rule": "gap",
+      "axis": "z",
+      "min": 0.075
+    },
+    {
+      "a": "Dial",
+      "b": "Rear mounting boss",
+      "rule": "touch",
+      "axis": "y"
+    },
+    {
+      "a": "Rear mounting boss",
+      "b": "Fixed support",
+      "rule": "touch",
+      "axis": "y"
+    },
+    {
+      "a": "Contact land",
+      "b": "Probe ball",
+      "rule": "touch",
+      "axis": "z"
+    },
+    {
+      "a": "Guide rod",
+      "b": "Dial",
+      "rule": "clear"
+    }
+  ]
+}

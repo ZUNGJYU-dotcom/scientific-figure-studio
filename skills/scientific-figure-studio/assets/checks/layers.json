@@ -1,0 +1,30 @@
+{
+  "pairs": [
+    {
+      "a": "Base",
+      "b": "Gasket",
+      "rule": "gap",
+      "axis": "z",
+      "min": 0.35
+    },
+    {
+      "a": "Gasket",
+      "b": "Window",
+      "rule": "gap",
+      "axis": "z",
+      "min": 0.35
+    },
+    {
+      "a": "Window",
+      "b": "Shank",
+      "rule": "gap",
+      "axis": "z",
+      "min": 0.3
+    },
+    {
+      "a": "Inlet",
+      "b": "Outlet",
+      "rule": "clear"
+    }
+  ]
+}
