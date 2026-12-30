@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Open a teaching topic as standalone, revisable paper.py figures. Works offline."""
+"""Open a teaching topic as standalone, revisable paper.py figures. Uses local gallery assets once available."""
+
+import sys
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    from start import forward_if_delivery
+
+    forward_if_delivery(__file__)
 
 import argparse
 import hashlib
 from pathlib import Path
-import sys
 import zipfile
 from xml.etree import ElementTree as ET
 
@@ -195,14 +202,18 @@ def compose(directory, subjects, catalog, media, combo, save_index=False):
 def installed(directory, subjects, combo):
     spec = read_json(LIBRARY / "views.json")
     src = LIBRARY / ATLAS
-    if spec["version"] != VERSION or spec["deck_sha256"] != fingerprint(src):
-        raise Invalid("The gallery and its index differ. Check the complete installation.")
-    stored = read_zip(src)
-    files = {}
-    for key in subjects:
-        for name in view_names(key):
-            sha = spec["views"][key + "-" + name]["sha256"]
-            files[sha] = stored["ppt/media/" + sha[:32] + ".png"]
+    if spec["version"] != VERSION:
+        raise Invalid("Check the version of the gallery index.")
+    needed = {spec["views"][key + "-" + name]["sha256"] for key in subjects for name in view_names(key)}
+    if src.is_file():
+        if spec["deck_sha256"] != fingerprint(src):
+            raise Invalid("The gallery and its index differ. Check the complete installation.")
+        stored = read_zip(src)
+        files = {sha: stored["ppt/media/" + sha[:32] + ".png"] for sha in needed}
+    else:
+        from topic_media import media
+
+        files = media(ROOT, VERSION, spec["deck_sha256"], needed)
     return compose(directory, subjects, spec["views"], files, combo)
 
 

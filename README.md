@@ -1,6 +1,14 @@
 # Scientific Figure Studio
 
-[English](README.en.md) · [30 张科研图](docs/studies.md) · [可编辑 PPTX 图集](skills/scientific-figure-studio/assets/studies/research-figures.pptx) · [取得 v1.3.0](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.3.0.zip) · [老用户升级](skills/scientific-figure-studio/references/agent-guide.md#更新旧版)
+**[下载发给 Agent 的 ZIP](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/raw/refs/heads/main/delivery/scientific-figure-studio.zip)**　·　[查看最新正式版](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/latest)　·　[更新和离线使用](skills/scientific-figure-studio/references/updates.md)
+
+把 `scientific-figure-studio.zip` 和想画的内容一起发给能读文件、运行 Python 的 Agent。可以直接这样说
+
+> 用附件里的 Skill，把样品制备、标定、加载和误差分析画成一张英文技术路线图。请给我能在 PowerPoint 里改字和箭头的文件。
+
+这个入口会在安装或画图时核对 GitHub 正式版，下载并运行校验通过的版本。安装到项目后，后续照常提绘图需求。**v1.2 和 v1.3 的老用户只需换用这个入口一次**。断网时可使用本地版本和已缓存的素材。只打开附件不会运行脚本。
+
+[English](README.en.md) · [30 张科研图](docs/studies.md) · [可编辑 PPTX 图集](skills/scientific-figure-studio/assets/studies/research-figures.pptx) · [取得 v1.4.0](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.4.0.zip) · [老用户升级](skills/scientific-figure-studio/references/agent-guide.md#更新旧版)
 
 在你平时使用的 Agent 里做论文和答辩示意图。可以从自己的实验步骤、装置照片、草图开始，也可以先拆开一个示例。**图内使用英文，标注、引线和箭头是 PowerPoint 对象。** 三维视图可替换，修改零件时用附带的 Blender 脚本重建。
 
@@ -22,9 +30,11 @@
 
 [第一次使用](skills/scientific-figure-studio/START_HERE.md) · [16 条示例指令](skills/scientific-figure-studio/references/student-prompts.md) · [按主题提取](skills/scientific-figure-studio/references/field-guide.md) · [验证范围](docs/VERIFICATION.md)
 
-## 只安装一个 Skill
+## 选择安装方式
 
-1. [下载仓库的 v1.3.0 快照](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.3.0.zip)，或在 GitHub 仓库页面用 **Code → Download ZIP** 获取当前主分支。解压后只将 `skills/scientific-figure-studio` 这个文件夹安装到项目中。检查里面有 `SKILL.md`、`scripts`、`references` 和 `assets`。旧的独立 v1.2.0 包仍可单独使用，不会自动取得新图。
+希望持续更新时，使用页首的交付包和[一次安装说明](skills/scientific-figure-studio/references/agent-guide.md#把交付包交给-agent)。如果课题组要求固定版本或全程离线使用，可以按以下方式安装完整快照。
+
+1. [下载仓库的 v1.4.0 快照](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.4.0.zip)，或在 GitHub 仓库页面用 **Code → Download ZIP** 获取当前主分支。解压后只将 `skills/scientific-figure-studio` 这个文件夹安装到项目中。检查里面有 `SKILL.md`、`scripts`、`references` 和 `assets`。快照内的完整 Skill 自带 30 页图集，保留下载时的版本。
 2. 在[安装指南](skills/scientific-figure-studio/references/agent-guide.md)中找到你的工具，把文件夹放入项目技能目录。列有 Codex、Claude Code、Gemini CLI、Cursor、OpenCode、VS Code 中的 GitHub Copilot、Qwen Code、TRAE、Qoder CLI、OpenClaw 的目录及官方文档。支持直接让 Agent 检查并复制到指定项目。
 3. 按宿主说明刷新或开启新会话。附上你有权使用的素材。第一次可以只发一段方法描述，看看输出是否能在自己的编辑器里继续修改。
 
@@ -32,7 +42,7 @@
 
 > 导师要求改为 85 mm 单栏。第二步改成 Force calibration，保留其他步骤和顺序。按最终尺寸重排，字号至少 8 pt。保留原稿并同步导出新版本。
 
-**使用条件**　基础出图需要 Agent 能读写项目文件、运行 Python 3.10+，仅聊天的环境可以提供构图方案。Skill 的基础脚本只使用标准库，执行时无需联网。宿主、账号和模型权限由使用者自备。不同版本的技能发现方式可能不同。十种目录均在独立项目内试装并运行过脚本，客户端登录和自动触发没有逐一实测。完整 Skill 和示例可在本仓库免费获取。
+**使用条件**　基础出图需要 Agent 能读写项目文件、运行 Python 3.10+，仅聊天的环境可以提供构图方案。基础脚本只使用标准库。用交付包获取新版和未缓存的图片需要访问 GitHub。宿主、账号和模型权限由使用者自备。不同版本的技能发现方式可能不同。十种目录均在独立项目内试装并运行过脚本，客户端登录和自动触发没有逐一实测。完整 Skill 和示例可在本仓库免费获取。
 
 ## 六种可调整的单图版式
 
@@ -53,7 +63,7 @@
 <summary>在 Codex 中通过安装器获取固定版本</summary>
 
 ```text
-$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.3.0/skills/scientific-figure-studio 安装该 Skill。
+$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.4.0/skills/scientific-figure-studio 安装该 Skill。
 ```
 
 安装后开启新会话。若已有旧版本，先备份改过的文件，避免同一项目出现多个版本。

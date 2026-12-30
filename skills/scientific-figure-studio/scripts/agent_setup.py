@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect or copy this complete skill into one chosen project. No global changes."""
+"""Inspect or copy this skill into one chosen project. No global changes."""
 
 import argparse
 import hashlib
@@ -36,6 +36,7 @@ PREVIOUS = {
     "1.0.0": "68e56c30d4af455cf94fa0bdfa5e49e226ab383ea867736f5303818417b8ba6e",
     "1.1.0": "10cd010ea30dcd3c85fb20d3cff2b80bbfcf5fc7dd58849d45dc38ea7646c6cd",
     "1.2.0": "af18139471c7957a0a1cc91432430e3651306560e808fa222c4de74fb673ad39",
+    "1.3.0": "8a78a9e43c37272aab57bea8ecb236d1f95d89e93b4a0fd31b6f6219c514a5d4",
 }
 
 
@@ -92,6 +93,8 @@ def release_paths():
         "scripts/" + key + ".py"
         for key in (
             "agent_setup",
+            "start",
+            "topic_media",
             "paper",
             "paper_shapes",
             "studio",
@@ -122,6 +125,7 @@ def release_paths():
         "references/" + key + ".md"
         for key in (
             "agent-guide",
+            "updates",
             "paper-guide",
             "student-prompts",
             "composition",
@@ -182,6 +186,7 @@ def release_paths():
         "scripts/gallery.py",
         "assets/studies/research-figures.pptx",
         "assets/studies/views.json",
+        "assets/studies/segments.json",
     ]
     paths += [
         "scripts/studies/" + key + ".py"
@@ -192,6 +197,15 @@ def release_paths():
 
 def payload(folder=None):
     folder = (SOURCE if folder is None else folder).absolute()
+    from start import MARKER, local_version, starter
+
+    if (folder / MARKER).exists() or (folder / MARKER).is_symlink():
+        seed = starter(folder)
+        if seed.index.version != local_version(folder) or set(seed.index.files) != {
+            key.as_posix() for key in release_paths()
+        }:
+            raise ValueError("Delivery and manifest do not match.")
+        return {**{Path(k): seed.index.files[k][1] for k in seed.paths}, Path(MARKER): seed.index.sha}
     entries = {}
     missing = []
     for key in release_paths():
@@ -237,6 +251,12 @@ def setup(host, project, apply=False, upgrade=False):
             )
         stamp = bundle_id(previous)
         version = next((k for k, v in PREVIOUS.items() if v == stamp), None)
+        if not version and Path("CHANNEL.json") in reference:
+            from start import MARKER, read_index
+
+            release = read_index(SOURCE / MARKER)
+            if previous == {Path(k): v[1] for k, v in release.files.items()}:
+                version = release.version
         if not version:
             raise ValueError(
                 "Local changes, extra files or an unknown version. No files replaced. "
@@ -297,6 +317,14 @@ def setup(host, project, apply=False, upgrade=False):
     finally:
         if tmp.is_dir() and not tmp.is_symlink() and tmp.resolve() == tmp:
             shutil.rmtree(tmp)
+    if backup is not None and Path("CHANNEL.json") in reference:
+        from start import EXPECTED, reason, reuse_gallery
+
+        try:
+            if reuse_gallery(destination, backup):
+                print("Reused the verified gallery from the previous installation.")
+        except EXPECTED as exc:
+            print("Existing gallery is still in the backup.", reason(exc), file=sys.stderr)
     print("Copied and checked", len(reference), "files. Reload skills and verify discovery in your agent.")
     return destination
 
@@ -313,6 +341,7 @@ def self_test(folder):
             result = subprocess.run(
                 [sys.executable, "-B", "-S", str(p / tool), *args],
                 cwd=work,
+                env=dict(os.environ, SFS_OFFLINE="1"),
                 capture_output=True,
                 encoding="utf-8",
                 errors="replace",
@@ -354,16 +383,33 @@ def main(argv=None):
     parser.add_argument(
         "--self-test", action="store_true", help="Build a temporary paper figure and verify it"
     )
+    parser.add_argument(
+        "--activate",
+        action="store_true",
+        help="Install a delivery entry or back up and migrate a known project copy",
+    )
+    parser.add_argument("--offline", action="store_true", help="Do not check GitHub during installation")
     a = parser.parse_args(argv)
     try:
         if sys.version_info < (3, 10):
             raise ValueError("Install Python 3.10 or newer to run bundled helpers.")
+        from start import MARKER, resolve
+
         doctor()
         selected = SOURCE
+        if a.activate:
+            if not (SOURCE / MARKER).is_file() or not a.agent or not a.project or a.apply or a.upgrade:
+                raise ValueError("Use --activate with a delivery ZIP, --agent and --project only.")
+            a.apply = True
+            a.upgrade = (a.project / PROJECTS[a.agent] / NAME).exists()
         if a.agent or a.project or a.apply or a.upgrade:
             if not a.agent or not a.project:
                 raise ValueError("Use --agent and --project together.")
             selected = setup(a.agent, a.project, a.apply, a.upgrade)
+        if a.apply and selected and (selected / MARKER).is_file():
+            choice = resolve(selected, offline=a.offline)
+            print("Active release:", json.dumps(choice, ensure_ascii=True))
+            selected = Path(choice["skill_root"])
         if a.self_test:
             if selected is None:
                 print("Preview only. The self-test will run on this source folder.")
@@ -375,4 +421,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     raise SystemExit(main())

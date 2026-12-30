@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """Rename one unambiguous English text run without rebuilding the artwork."""
+
+import sys
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    from start import forward_if_delivery
+
+    forward_if_delivery(__file__)
+
 import argparse
 from pathlib import Path
-import sys
 import tempfile
 import zipfile
 from xml.etree import ElementTree as ET

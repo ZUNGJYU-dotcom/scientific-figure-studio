@@ -18,3 +18,4 @@ local/
 *.bib
 *.ris
 *.zip
+!delivery/scientific-figure-studio.zip

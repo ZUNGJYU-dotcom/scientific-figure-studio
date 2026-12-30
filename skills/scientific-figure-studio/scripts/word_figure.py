@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """Place a checked single figure and editable captions in a new Word document."""
+
+import sys
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    from start import forward_if_delivery
+
+    forward_if_delivery(__file__)
+
 import argparse
 from pathlib import Path
-import sys
 import zipfile
 from xml.sax.saxutils import escape, quoteattr
 from xml.etree import ElementTree as ET

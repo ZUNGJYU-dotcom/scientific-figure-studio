@@ -1,0 +1,411 @@
+{
+  "files": {
+    "LICENSE": [
+      1071,
+      "63fd6628434cb23eb1a7c445980e3e5d909c7f584e96854d07e360396ea71364"
+    ],
+    "SKILL.md": [
+      9240,
+      "858a721e8604f016a896ccacc1a5b46029d81fd61bd2f0bbf923f28614632711"
+    ],
+    "START_HERE.md": [
+      6019,
+      "2e7bc619ed1cc0ee7aafaad46429d0e9ed387d7796e5d9bbdbb36d07fb2d25a0"
+    ],
+    "agents/openai.yaml": [
+      373,
+      "9c70e34387be5138451e3a61733c3f3e1762812e34b6da2e4becafe963d48e3d"
+    ],
+    "assets/checks/gauge.json": [
+      965,
+      "ced5844ac1502eefe0888489a049e29a6d893e4bb81b35dda7358c0ae8e0e80c"
+    ],
+    "assets/checks/layers.json": [
+      431,
+      "e23b79a5658ad8ac6d4911c15b92a9b72838f76b9099c18b0dace23487c781a4"
+    ],
+    "assets/checks/targets-compressed.json": [
+      595,
+      "03846c5987337245a1c75beb59694da4df83397430f586573d3a3274305ef639"
+    ],
+    "assets/checks/targets-exploded.json": [
+      1174,
+      "af6bdd18f42ecb8939ad4791fe2a4eaa85cb45aba32d0e1ef8708fef0433ad89"
+    ],
+    "assets/checks/targets-reference.json": [
+      621,
+      "8cdccd696c109fbf4d2b2be975fc0753d114fda2cecd6ba00111702703d9ffd4"
+    ],
+    "assets/example/project.json": [
+      21700,
+      "59c23c0271dfa0a1ca974351c957cf10b01434a6bd0a97a85e423a8f9aeca870"
+    ],
+    "assets/optics/amplifier.png": [
+      254661,
+      "e514acd441340f3d18380edf60b7657dfd9e0b5eb487dfbea80058c77d79a12a"
+    ],
+    "assets/optics/backing.png": [
+      187360,
+      "15ab88f2560d623264466e7c06f5100216883b1cfa0adee0a5c779d682986edf"
+    ],
+    "assets/optics/diode.png": [
+      251604,
+      "392ada2c46d00cf7f337fbfb4e42e234f0a6f31204326ed0973d0be545046ca1"
+    ],
+    "assets/optics/flat_tip.png": [
+      230285,
+      "11d11f54d51eb2cbf20c28fbbb80feaa175f49fa26ebd2daa0052c4876a1ca95"
+    ],
+    "assets/optics/hairpin.png": [
+      206263,
+      "cae224fa8ba0a1a108f7665026455a4d535bd52541f91e4bb4591b549ac02be5"
+    ],
+    "assets/optics/led.png": [
+      206663,
+      "8ab79aeeab23e981f5d0217536d83889ae0042fa363241d110e10ba81b20d181"
+    ],
+    "assets/optics/lens.png": [
+      283017,
+      "cc94cd378e2a8a3a2695d8ee8dff4e7908a4fbf0d249e8951c46e9947c4e7b8c"
+    ],
+    "assets/optics/one_core.png": [
+      264479,
+      "129014707bad7cccf21419b2f20518294b918401667bb885da858736002a125f"
+    ],
+    "assets/optics/orbit.pptx": [
+      2273144,
+      "e2fe112572e34ac336d8538f813f525d6c18e4836cbbef70ce7c2f94ea28fdbb"
+    ],
+    "assets/optics/pad_pressed.png": [
+      433311,
+      "60448b9ff5fc17d988e0ea9d9309b873bfb6c5b0232c93038a8151310c221e38"
+    ],
+    "assets/optics/pad_rest.png": [
+      452785,
+      "58217e66bbe9e21f76ddf5b2c6727a7ba85695d53a7096593f4caac0cee12a06"
+    ],
+    "assets/optics/rails.png": [
+      179244,
+      "bfe15515e07b0bedaf5ef22c2559a51e708430352c534f86fad72c4e4703d6b9"
+    ],
+    "assets/optics/round_tip.png": [
+      190296,
+      "748f0447043d682bdbf156d9522d64459a5348d44f3c7a5bc0868d8727381d90"
+    ],
+    "assets/optics/straight.png": [
+      197730,
+      "e3e44a45aca18e08a93e6e13465c14c21b4bfcccef2cc2d6545d353fbddc07d2"
+    ],
+    "assets/optics/taiji.pptx": [
+      3626557,
+      "dd09402afef245bc2fbbd04e7d31e9f5e4a327308551b0b8c840227bf1b6a4ff"
+    ],
+    "assets/optics/two_cores.png": [
+      268611,
+      "c4bb77a519b22ee73a50c871b83f1ca7247dfd509b19130015817e105b64d240"
+    ],
+    "assets/studies/research-figures.pptx": [
+      46257567,
+      "7f1a9cba0080f1ce6101e811dd1a3a99a0c7e0c728f458a7587fa403dd692eb9"
+    ],
+    "assets/studies/segments.json": [
+      14327,
+      "23b67332c9d482124a2e9846a3b0033a4fb3586638b1719d21c294cf9bb2e36f"
+    ],
+    "assets/studies/views.json": [
+      133039,
+      "c4fe33e20368326bd962457bcd97a2102e0d7dacd3742039551aaaf97cfa78c8"
+    ],
+    "assets/teaching/beam.hit.json": [
+      20984,
+      "6cb0b1ab967a3ce5528626e057fb993552fa7c346b4c3ac30acdcd4c65d92e6f"
+    ],
+    "assets/teaching/beam.png": [
+      154342,
+      "4a8fb2b39ff15505cfa3d777eaf04b74bdc78f79c716bfe3d0665d218426f110"
+    ],
+    "assets/teaching/beam_rest.hit.json": [
+      17478,
+      "2adc00d424038aceb7a05d04493eedbe70d1828c14be9923d14688f2204d18e3"
+    ],
+    "assets/teaching/beam_rest.png": [
+      142583,
+      "e37fd3cd2f54cea232fbf9875da43dc7203d2c6fe538aaef45fe7bb62c89dfad"
+    ],
+    "assets/teaching/capacitor.hit.json": [
+      15897,
+      "3ee5fcafe0487ca465a6f65e0c2e9604727853a477bd00c7369aba178b4f78cf"
+    ],
+    "assets/teaching/capacitor.png": [
+      138785,
+      "bc9183a647cefea1d613b708ec33b48c875d7572446a9641b959a95f399ecba1"
+    ],
+    "assets/teaching/compressed.hit.json": [
+      14950,
+      "2526c0f2ffa86f93248228a49ece23cf938ebfbd718015daacdef32ac6591517"
+    ],
+    "assets/teaching/compressed.png": [
+      126409,
+      "0285f51e1851e643f93a869e2f888ca1003aa2eee4cc5618f0a88f5b57ee5462"
+    ],
+    "assets/teaching/device.pptx": [
+      173324,
+      "09fb580e2f57b3632519eca19b81308a2dba28fc504508a80a2139f1a58ab2cc"
+    ],
+    "assets/teaching/electrode.png": [
+      187739,
+      "e8292526f0c0c7ad8fa7eea2d54887ffc1f2b9dbe330d2986980ebed7bb20a8d"
+    ],
+    "assets/teaching/library.json": [
+      5433,
+      "ccbb0549ef5c8a1b4a0af56ef225f6a61ecf34063050fc8ef8148265e8df3cbe"
+    ],
+    "assets/teaching/pair.pptx": [
+      281772,
+      "9876046d9f0a07d2073d0b42fdbe17fde7620b6a3aeacdce8ab4160d9851db0b"
+    ],
+    "assets/teaching/pillars.png": [
+      188027,
+      "96531b4ba3104656fbf119aec95579f8806331915682d8acc8c5c76ef0d04fd5"
+    ],
+    "assets/teaching/plate.pptx": [
+      672499,
+      "946d5c5af5f1e5ccd1c35ad7494bd61e4e06c4712839d7d7ee8b56958e495e0b"
+    ],
+    "assets/teaching/route.pptx": [
+      673047,
+      "f4e85ace5d638276e286196f754e9c601de40f5873ae6c66de91832c5dc19c0c"
+    ],
+    "assets/teaching/sandwich.png": [
+      142257,
+      "4fc6923fe170bb91a7024bdf0611f3f634f43425aec030eff6b4bb5974e3491b"
+    ],
+    "assets/teaching/sensor.png": [
+      141185,
+      "3e41000a7763c53bf8f4b0c131b8117a659317e0fa683b1a744983bf7363b1d4"
+    ],
+    "assets/templates/assembly.pptx": [
+      300818,
+      "86bdca54bb004a4003269976abe92ca5ad9f3e347aa2addd916338c9daebe64c"
+    ],
+    "assets/templates/atlas.pptx": [
+      1332248,
+      "72ed6cda09a8e7b687950fe5ed1673ba6717a85db11f2f2520e6e443b208e762"
+    ],
+    "assets/templates/catalog.pptx": [
+      1173281,
+      "c588b7daa5f764e7c9a21061efd3759c4e607a8b69a595a95cf3bcd20c1fcd94"
+    ],
+    "assets/templates/pair.pptx": [
+      459683,
+      "bbf7d5627a09bed2fc38750c6aa0afbb5d26198be8673dda50438f2421a04d22"
+    ],
+    "assets/templates/route.pptx": [
+      409641,
+      "bb380230c99df17b4299a0e0cc18bcedb321ac8f0bc810bbd445ba28550ec93c"
+    ],
+    "assets/templates/taxonomy.pptx": [
+      28975,
+      "8a1f625402d67ffab0d084e689d67f173bce19b180a20a3c0e78bca11e53cdba"
+    ],
+    "assets/templates/wheel.pptx": [
+      559813,
+      "9afee15be99b7132c41b860155862b3d0c55ef6afc51c4a2e73529ae282f3504"
+    ],
+    "references/agent-guide.md": [
+      6292,
+      "521ab31c3cb9c92a9d6418bc5bf8de92db998ecb62f2edbeb090caf5656026ce"
+    ],
+    "references/composition.md": [
+      7486,
+      "54e78c279459e9af04844527d18445147820fb2c2f0a11d6269e603858082b7d"
+    ],
+    "references/field-guide.md": [
+      5541,
+      "7e01e73e6a28d78089a6b45fda83edcba3b27b4ac7615c0a6b199904a441cb14"
+    ],
+    "references/geometry.md": [
+      15211,
+      "03f99a94e2d3d1d763c066a787149b8750724f3d4142a3aea69bcdd707e6c0a8"
+    ],
+    "references/paper-guide.md": [
+      12755,
+      "07c58c308894d8b407222651464545ef0f1ba8613c67de4814f5b95f6db55267"
+    ],
+    "references/project.md": [
+      9889,
+      "e271924426937a55af736227a45d1aaf673f0df84c0a13f4ceec07b17fb3b015"
+    ],
+    "references/provenance.md": [
+      4515,
+      "a80bc867472f1efbb09a1a31e6a850eef6b69850fa8db65fb87925b90be57a31"
+    ],
+    "references/radial-guide.md": [
+      5974,
+      "4a283b76c3e258331a3cbb932c84c8efdd7f38a6a0ae2f996bf66c72135312bf"
+    ],
+    "references/student-prompts.md": [
+      4718,
+      "59a3934845ef2780e29fd402aa89eb40fc14061843c418aa3aca624bf6fe5094"
+    ],
+    "references/updates.md": [
+      4992,
+      "3c99d2007717fbcd6c3346dbca4aa259329ec7fa011b86c607bc38e8f4bdabed"
+    ],
+    "scripts/agent_setup.py": [
+      15934,
+      "fa0f320ff92da69407ed0f49bb5476f63a0883d01aa781de0bf34d5e47974b51"
+    ],
+    "scripts/callouts.py": [
+      6336,
+      "9f332cc449355f2b0dcc0307e7cd544c14db352927a5ac4738883c2baf19dec3"
+    ],
+    "scripts/collection.py": [
+      4086,
+      "fc19599cf19716546fb0e619e154bd11ae73f0fc66dc89ecfb4820f4c140a5e2"
+    ],
+    "scripts/collisions.py": [
+      19374,
+      "6b56cf42f3251baf53d5206fcdf5fce63d20e46444ca437980b0deea2b73ad9f"
+    ],
+    "scripts/composer.py": [
+      14823,
+      "931636325aa499c3fc50802295ac9523297be41ae9a368133f9ae69dba48dcb6"
+    ],
+    "scripts/drawing.py": [
+      8893,
+      "269e14753d17852cd94448b88b9c5809358da422db9871668224ea1ee565fc5e"
+    ],
+    "scripts/evidence.py": [
+      6970,
+      "1dfca135c1614093fd7b5169a8a4011c9f0a91b4455cfaac9fd8153e402673e6"
+    ],
+    "scripts/fiber_models.py": [
+      17173,
+      "713357653b51f1d4e44065e62e03a106726a5a5fefc6f54534ae61516dc98223"
+    ],
+    "scripts/field_models.py": [
+      6132,
+      "ff3de948633ce9119da45864867454f43864d50da72421948b729268e2ba8e87"
+    ],
+    "scripts/flow_cell.py": [
+      11681,
+      "82d3a49ec69d96b278b7445c86136255b8ec5755ba3db0b33317d4d2b48ccdbf"
+    ],
+    "scripts/gallery.py": [
+      10526,
+      "49a836a62fae832592a8adeec2b5c3205143bcbe1393693866b599647273096a"
+    ],
+    "scripts/guards.py": [
+      3896,
+      "4ede1d9931c23599d3eb56124971f19e4f179a6683ab99df2ca0904f7a92d9ea"
+    ],
+    "scripts/mesh_check.py": [
+      13111,
+      "3df25fa3e47c6700f3ce63b13416f51abeca1470bf472957b5463b21f2af96bd"
+    ],
+    "scripts/office_proof.ps1": [
+      6432,
+      "c585f7994402318c23e8c24fa34f80dcf50239f6b642eccb03ee9773f2897176"
+    ],
+    "scripts/paper.py": [
+      43347,
+      "042df7409cd62afcff6fe775b90d5151af3da2f841784be591f4be11f3dd9326"
+    ],
+    "scripts/paper_check.py": [
+      10422,
+      "2d2c9e4252ce8f666338befd4485c097ad491c8bf3537e0981d672aabc063205"
+    ],
+    "scripts/paper_shapes.py": [
+      16383,
+      "0640d71a90854832b749049dd2c5c80fde7a073ba839b99f4b6f1367e84ceee5"
+    ],
+    "scripts/parts.py": [
+      5142,
+      "4a8d840dfe0676dbab4a8cabd0e53c5670dc8ede09cd10a32946a4b6f0fe98b7"
+    ],
+    "scripts/png_source.py": [
+      4312,
+      "e9f6c02f84e28ade615906595a1c4c8e110cf98a135cc1be95e5e97325b98839"
+    ],
+    "scripts/radial.py": [
+      22087,
+      "79dc7aed67a386f2e128182b1a356890a739a393ed6435733b79ce7c16cc4b90"
+    ],
+    "scripts/rename_label.py": [
+      3498,
+      "51125acad34ceabfa65ff8c2cc40d427cc72c809aff2ceb0b21244aca418e97b"
+    ],
+    "scripts/revisions.py": [
+      4586,
+      "c45bd910e775bcdc91c07d7e58d68628ca78b02e58b720afc44e1dea03d02f02"
+    ],
+    "scripts/silhouette.py": [
+      4908,
+      "39d6813a07a78f91b83e7aa2011c928dc7a24119fd0aed776e608634d7b80f22"
+    ],
+    "scripts/spring_scene.py": [
+      20221,
+      "9dc8cef90fc2b0e98aaa8a958cf29625b2ce9a50f73155aeb4b4417426ff1275"
+    ],
+    "scripts/start.py": [
+      20776,
+      "2c074f45e6816a2c111b73fb8439aa5613c83077b3505173ea0b062be9191548"
+    ],
+    "scripts/student_models.py": [
+      13725,
+      "1f97a87a139ea8daf296a9c888c14c6f0931ac75ca87003476beea77de40fe99"
+    ],
+    "scripts/studies/__init__.py": [
+      82,
+      "034775678b6707602f8ca32ff55a4a20e08737332b5e01195e227bf74a4fbedd"
+    ],
+    "scripts/studies/catalog.py": [
+      24282,
+      "a9f7a6603577028201bd650d5416d4dfaa1e6ee74dd57c9dc05f9ab87f824f47"
+    ],
+    "scripts/studies/common.py": [
+      6522,
+      "708890b920b1d4dcd5ca6bd7501c1b3ccf2c31146d0bf260d54138f3fcfaecf1"
+    ],
+    "scripts/studies/earth.py": [
+      5852,
+      "62e0922e7ab6f4948f667723378ce8964411dcc9a48090ab537a7552f0d2306b"
+    ],
+    "scripts/studies/life.py": [
+      13618,
+      "63f64dd7dcfdf5c18e9db875911ecd7e40eb09efa1beeba913a580305d83c543"
+    ],
+    "scripts/studies/materials.py": [
+      8050,
+      "e8558cd248abe51b308a3bec0b862c62aa9d6554524ba7cd10706f97b8723284"
+    ],
+    "scripts/studies/robot.py": [
+      14536,
+      "0a883d78e21582aeca6b724288998b3eafc517c75f4e430ea3d1a94f9c6fdc5f"
+    ],
+    "scripts/studies/transport.py": [
+      16324,
+      "c85ead6082fb49c0c35fff9d164ce2b2a4f89cacc3b18c539bb80a6769f49b90"
+    ],
+    "scripts/studio.py": [
+      12822,
+      "bff82610773010723b1841ac9ddff60f1ec8dc3bb9434590b6dc93eefe741845"
+    ],
+    "scripts/surface_map.py": [
+      2372,
+      "9d1e5feef38aea4233fb7219b3f60a169f516cf3571a4ebd193cc04c91bfc6b9"
+    ],
+    "scripts/topic_media.py": [
+      5786,
+      "f824a7fadf03de572189a2a121cc9a48d0d292459d48c95864394710cecfa0b4"
+    ],
+    "scripts/word_figure.py": [
+      6230,
+      "18f4a576e84d2bd9b7115300fc5f06f159f8695e5182425f50aba977f57f402d"
+    ]
+  },
+  "name": "scientific-figure-studio",
+  "schema": 1,
+  "version": "1.4.0"
+}

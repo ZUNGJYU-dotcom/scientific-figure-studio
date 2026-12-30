@@ -1,10 +1,16 @@
 # 给第一次用 Skill 画论文图的同学
 
+**把 `scientific-figure-studio.zip` 和你想画的内容一起发给 Agent。** 例如
+
+> 用附件里的 Skill，把样品制备、标定、加载、误差分析画成一张英文技术路线图。我要能在 PowerPoint 里改字和箭头。
+
+如果平台不支持读取压缩包，先解压整个文件夹交给 Agent。想长期使用，可以让它把此包安装到论文项目。带 `CHANNEL.json` 的入口在你请它画图时会先核对 [GitHub 最新正式版](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/latest)，按需下载并运行本仓库的新代码。无需每次要求升级。若不允许联网，选用[离线方式](references/updates.md)。图集首次使用需要下载，基础版式随包提供。
+
 **从你想做的图开始。** 想做带太极圆心的综述图，先打开[双状态八卦图](assets/optics/taiji.pptx)。只有一个主体时可以用[四区环形图](assets/optics/orbit.pptx)。打开 [悬臂梁装置图](assets/teaching/device.pptx)。点一下 `Strain gauge`，可以直接改字。引线、圆点和装置图各自独立。三维装置本身是透明底图，若要改零件，需要修改模型再渲染。
 
 ## 直接找自己的方向
 
-[30 页科研图集](assets/studies/research-figures.pptx)涵盖生物、化学、环境、材料、医学和工程。翻到第 25–26 页可以看到白色六轴机械臂和等倍率夹持放大图。只想改其中一个主题，请参考[按主题提取](references/field-guide.md)。
+[30 页科研图集](references/field-guide.md)涵盖生物、化学、环境、材料、医学和工程。翻到第 25–26 页可以看到白色六轴机械臂和等倍率夹持放大图。只想改其中一个主题，请参考[按主题提取](references/field-guide.md)。
 
 > 使用 scientific-figure-studio 提取图集里的膜分离。生成独立的结构图与两种流动方式对照图，保留英文标注、中英文图注和来源。先用示例讲清楚，再换成我的材料。不要把示意图当作实测结果。
 
@@ -39,8 +45,8 @@
 
 ## Quick start in English
 
-Keep this folder intact. Use the [host directory table](references/agent-guide.md) or ask a file-capable agent to inspect the folder and install it for your project. Reload skills or start a new conversation. Try the following request.
+Attach the delivery ZIP together with your drawing request. An entry with `CHANNEL.json` checks the [official stable release](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/latest) and can download and execute new code from this repository. Set `SFS_OFFLINE=1` to stay offline. Keep this folder intact. Use the [host directory table](references/agent-guide.md) or ask a file-capable agent to inspect the folder and install it for your project. Reload skills or start a new conversation. Try the following request.
 
 > Use scientific-figure-studio to draw a 150 mm workflow with four stages. Prepare the sample, calibrate the force sensor, apply the load and analyze the error. Keep the labels and arrows editable in PowerPoint. Deliver the SVG and caption separately. Save the source plan. Tell me which checks actually ran.
 
-[30 research figures](assets/studies/research-figures.pptx) · [Editable paired center](assets/optics/taiji.pptx) · [Single-center example](assets/optics/orbit.pptx) · [Skill instructions](SKILL.md) · [Agent workflow](references/paper-guide.md) · [Geometry checks](references/geometry.md) · [Source attribution](references/provenance.md)
+[30 research figures](references/field-guide.md) · [Editable paired center](assets/optics/taiji.pptx) · [Single-center example](assets/optics/orbit.pptx) · [Skill instructions](SKILL.md) · [Agent workflow](references/paper-guide.md) · [Geometry checks](references/geometry.md) · [Source attribution](references/provenance.md)

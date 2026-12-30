@@ -2,6 +2,16 @@
 
 一个文件夹就是一个 Skill。解压后应看到 `scientific-figure-studio/SKILL.md` 与同级的 `scripts`、`assets`、`references`。保留全部文件，使用自己的 Agent 和账号。
 
+## 把交付包交给 Agent
+
+有 `CHANNEL.json` 时，附上整个 ZIP 和想画的内容就可以试用。[交付包说明](updates.md)列出了联网、缓存、离线与隐私条件。只试画一张时，用解压出的入口运行 `python -B scripts/start.py`。要求安装时，保留入口，按下表选一个已授权的项目路径。以 Codex 为例
+
+```sh
+python -B scripts/agent_setup.py --agent codex --project "path/to/thesis" --activate --self-test
+```
+
+`--activate` 会首次安装，或在备份后迁移一份未改动的已知旧版。它会检查正式版并返回本次可用的 `skill_root`。旧版或当前完整快照中若已有与发布清单完全一致的教学图集，会复用本地 PPTX。遇到已有修改时停止，保留旧目录。只想离线安装可追加 `--offline`。以后让 Agent 正常使用项目里的原始入口即可。不要把下载缓存当作安装源，也不要重复添加同名 Skill。
+
 ## 让 Agent 帮你安装
 
 将解压后的完整文件夹交给能访问本机文件的 Agent，告诉它你的论文项目在哪个目录。下面这段话可以直接发给它。
@@ -27,7 +37,7 @@
 
 ## 可选的项目级复制助手
 
-可以把以下命令交给 Agent。以 Claude Code 为例，先查看目标，再复制到指定的项目。替换路径。安装器不会联网，遇到不同的同名技能会停止。避免在同一个项目里重复安装多个副本。
+可以把以下命令交给 Agent。以 Claude Code 为例，先查看目标，再复制到指定的项目。替换路径。预览和单独自检均在本地完成。安装带 `CHANNEL.json` 的交付入口会检查 GitHub 正式版，添加 `--offline` 可跳过。遇到不同的同名技能会停止。避免在同一个项目里重复安装多个副本。
 
 ```sh
 python scripts/agent_setup.py --self-test
@@ -46,9 +56,9 @@ python scripts/agent_setup.py --agent claude --project "path/to/thesis" --upgrad
 python scripts/agent_setup.py --agent claude --project "path/to/thesis" --upgrade --apply --self-test
 ```
 
-v1.3 可识别未经改动的 1.0.0、1.1.0 和 1.2.0 项目级安装。更新前将原目录完整移到项目内的 `.sfs-backups` 下，并给出实际路径。新副本只含发布清单中的文件。重复安装同版本不会产生多余备份。旧目录中若有改动、额外文件、链接或版本无法识别，会停止替换。先把论文和本地修改放到项目目录单独保存，核对后再处理。请勿公开包含个人资料的备份。
+v1.4 的安装器可识别未经改动的 1.0.0、1.1.0、1.2.0 和 1.3.0 项目级安装。更新前将原目录完整移到项目内的 `.sfs-backups` 下，并给出实际路径。新副本只含发布清单中的文件。重复安装同版本不会产生多余备份。旧目录中若有改动、额外文件、链接或版本无法识别，会停止替换。先把论文和本地修改放到项目目录单独保存，核对后再处理。请勿公开包含个人资料的备份。
 
-如已在 Codex 安装旧版，先确认使用中的目录，备份本地修改后再更新。同名技能同时出现在项目和用户目录可能导致版本混用。开始新会话或用宿主的刷新操作。让 Agent 读出技能名和 `python scripts/paper.py --version` 的结果，然后出一张示例图，确认它确实能写文件。
+如已在 Codex 安装旧版，先确认使用中的目录，备份本地修改后再更新。同名技能同时出现在项目和用户目录可能导致版本混用。开始新会话或用宿主的刷新操作。让 Agent 读出技能名和 `python -B scripts/start.py --status` 的结果，然后出一张示例图，确认它确实能写文件。
 
 ## 第一条绘图消息
 

@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Local-only CLI for editable, English-labelled scientific schematics."""
+"""CLI for editable, English-labelled scientific schematics."""
+
+import sys
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    from start import forward_if_delivery
+
+    forward_if_delivery(__file__)
 
 import argparse
 import json
 import os
 import shutil
 import subprocess
-import sys
 from uuid import uuid4
 import zipfile
 from pathlib import Path
@@ -21,7 +28,7 @@ from guards import project_for_check
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "assets" / "templates"
 EXAMPLE = ROOT / "assets" / "example" / "project.json"
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 
 def serial(obj):

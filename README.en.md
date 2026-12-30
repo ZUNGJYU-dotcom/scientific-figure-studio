@@ -1,6 +1,12 @@
 # Scientific Figure Studio
 
-[中文](README.md) · [30 research figures](docs/studies.md) · [Editable PowerPoint gallery](skills/scientific-figure-studio/assets/studies/research-figures.pptx) · [v1.3.0 repository snapshot](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.3.0.zip)
+**[Download the reusable Skill ZIP](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/raw/refs/heads/main/delivery/scientific-figure-studio.zip)** · [Latest stable release](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/latest) · [Update behavior and release notes for maintainers](docs/RELEASING.md)
+
+Give the ZIP and a drawing request to an agent that can read files and run Python. Try “Use the attached Skill to draw sample preparation, calibration, loading and error analysis as an editable PowerPoint workflow.”
+
+The delivery entry checks the official stable release on authorized use. It may download and run updated code. It keeps verified releases in a separate user cache. Install this entry once to continue using it in a project. Existing v1.2 and v1.3 users need the entry once. An offline session can use the local version and previously cached images. Opening an archive by itself does not start a job.
+
+[中文](README.md) · [30 research figures](docs/studies.md) · [Editable PowerPoint gallery](skills/scientific-figure-studio/assets/studies/research-figures.pptx) · [v1.4.0 repository snapshot](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.4.0.zip)
 
 **Create and revise English scientific schematics with your own agent.** Start from a method, a sketch, a photograph you can reuse or one of the included teaching figures. Labels, callout lines and arrows are native PowerPoint objects. The supplied 3D illustrations are replaceable bitmaps. Rebuild their geometry using the Blender sources.
 
@@ -12,9 +18,11 @@ The [gallery](docs/studies.md) covers biology, chemistry, environmental science,
 
 [Quick start](skills/scientific-figure-studio/START_HERE.md#quick-start-in-english) · [Host directories](skills/scientific-figure-studio/references/agent-guide.md) · [16 example requests in Chinese](skills/scientific-figure-studio/references/student-prompts.md) · [Verification](docs/VERIFICATION.md)
 
-## Install in your agent
+## Choose a project installation
 
-1. [Get the v1.3.0 snapshot](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.3.0.zip) or download the current branch from **Code → Download ZIP**. Take only `skills/scientific-figure-studio` from the extracted tree. Check that `SKILL.md` sits directly in that folder. Old standalone ZIPs do not auto-update.
+For release checks, install the entry above. From the extracted Skill directory, use `python -B scripts/agent_setup.py --agent codex --project "path/to/thesis" --activate --self-test` only in the intended project. Choose the relevant host below. The following steps are for a pinned offline installation with the complete gallery.
+
+1. [Get the v1.4.0 snapshot](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/archive/refs/tags/v1.4.0.zip) or download the current branch from **Code → Download ZIP**. Take only `skills/scientific-figure-studio` from the extracted tree. Check that `SKILL.md` sits directly in that folder. Old standalone ZIPs do not auto-update.
 2. Use the [directory table and vendor links](skills/scientific-figure-studio/references/agent-guide.md) to select one project location for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot in VS Code, Qwen Code, TRAE, Qoder CLI or OpenClaw. Copy the folder into that location. An agent with local file access can also run `python scripts/agent_setup.py --agent claude --project "path/to/project"` from the skill folder. Change the host and path. Inspect the preview before adding `--apply`.
 3. Refresh skills or start a new session as directed by the host. Supply materials you have permission to use.
 
@@ -43,7 +51,7 @@ File generation requires local read and write access, command execution and Pyth
 <summary>Use the Codex installer with a fixed version</summary>
 
 ```text
-$skill-installer Install https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.3.0/skills/scientific-figure-studio
+$skill-installer Install https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.4.0/skills/scientific-figure-studio
 ```
 
 Start a new conversation after installation. Back up local edits before updating any existing copy.

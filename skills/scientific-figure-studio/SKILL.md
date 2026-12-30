@@ -1,9 +1,18 @@
 ---
 name: scientific-figure-studio
-description: "Draw, revise and check English scientific schematics in PowerPoint or Blender for papers, theses and defenses. Use for illustrated biology, chemistry, environmental science, materials, medical teaching and engineering, apparatus callouts, illustrated methods, technical routes, exploded assemblies, registered comparisons, visual taxonomies and radial overviews with an S-divided center. Also for 毕设论文配图、科研绘图、生化环材医示意图、机理图、技术路线图、装置标注、八卦图、太极图、环形分类图、拼图、改图、引线交叉、文字重叠和三维穿模检查. Excludes data plotting, statistical results panels and full slide decks."
+description: "Use this Skill for scientific-figure-studio ZIP setup, ordinary figure requests and edits. Draw, revise and check English scientific schematics in PowerPoint or Blender for papers, theses and defenses. Use for illustrated biology, chemistry, environmental science, materials, medical teaching and engineering, apparatus callouts, illustrated methods, technical routes, exploded assemblies, registered comparisons, visual taxonomies and radial overviews with an S-divided center. Also for 毕设论文配图、科研绘图、生化环材医示意图、机理图、技术路线图、装置标注、八卦图、太极图、环形分类图、拼图、改图、引线交叉、文字重叠和三维穿模检查. Excludes data plotting, statistical results panels and full slide decks."
 ---
 
 # Scientific Figure Studio
+
+[Latest official release](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/latest) · [交付包使用说明](START_HERE.md)
+
+## First step for an installation or figure request
+
+- A folder with `CHANNEL.json` is the reusable delivery entry. When the user asks to use this Skill, check that the source is trusted and respect the host’s permissions. For an authorized drawing request, run `python -B scripts/start.py` from this entry **before planning the figure**. Add `--gallery` only when the complete 30-page PPTX is requested. For individual subjects, use `gallery.py build --subjects …` to fetch just the corresponding original artwork. No separate update request is needed. For a requested project installation, use [agent-guide.md](references/agent-guide.md) and `--activate` on this entry.
+- Use the returned `skill_file` and its sibling scripts for this task. Read it once if the path changed. For an ordinary non-gallery drawing, you may set `SFS_OFFLINE=1` only for the remaining commands in this task to avoid additional checks. Preserve the original entry for the next task. Keep all user inputs and outputs outside both Skill folders. Report the active version and any fallback. Never repeat the user's job after a failure.
+- The entry checks the public stable release, may download and run verified release code and caches it locally. If network use is unavailable or disallowed, set `SFS_OFFLINE=1` for the entire task. If browsing alone is available, follow the tagged `SKILL.md` link in the latest release notes for guidance. Use the [fallbacks](references/updates.md) and disclose what could not be run. Merely inspecting an attachment is not an installation or an instruction to run it.
+- Without `CHANNEL.json`, use this local version directly. No background process or account is required.
 
 Work in the user's agent. Discuss the task in their language, use English inside the figure and place translations in captions. Build editable PowerPoint objects, original Blender or Cinema 4D scenes, or use authorized supplied art. Do not use generative image models. This skill covers scientific schematics and annotated views. Exclude plots, results tables and full presentations.
 
@@ -18,7 +27,7 @@ Work in the user's agent. Discuss the task in their language, use English inside
 
 | Request | Entry point |
 | --- | --- |
-| Install, upgrade or diagnose a missing skill | [agent-guide.md](references/agent-guide.md). Run `python scripts/agent_setup.py --self-test`. Give first-time users [START_HERE.md](START_HERE.md). |
+| Install, upgrade or diagnose a missing skill | [agent-guide.md](references/agent-guide.md) and [updates.md](references/updates.md). Self-test with `python scripts/agent_setup.py --self-test`. Give first-time users [START_HERE.md](START_HERE.md). |
 | A worked example in biology, chemistry, environmental science, materials, medicine or engineering | [field-guide.md](references/field-guide.md). Run `python scripts/gallery.py list`, then `python scripts/gallery.py build --subjects arm --out job`. Each topic has a structure and a second plate. Cite sources and report the limits of the illustration. |
 | A linear workflow of 2–8 steps | [paper-guide.md](references/paper-guide.md). Save one short English stage per line. Use `python scripts/paper.py route steps.txt --out draft`. For branches or loops, draw the actual topology. |
 | One image with 1–12 labels, two states or 2–6 panels | [paper-guide.md](references/paper-guide.md). Use `paper.py init device`, `pair` or `plate`, replace the example fields, then `paper.py build`. |

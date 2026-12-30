@@ -1,6 +1,26 @@
-# Verification for v1.3.0
+# Verification
 
-## New illustrated material
+## v1.4.0 delivery entry
+
+[How versions are published](RELEASING.md) · [Student instructions](../skills/scientific-figure-studio/START_HERE.md)
+
+The tests in [test_delivery.py](../tests/test_delivery.py) use a local transport fixture. They run the actual drawing commands, unpack the delivery file, check version selection on the first figure and compare the gallery bytes. The higher patch version in the fixture is synthetic. No release or live customer account is needed to run this suite.
+
+| Check | What it establishes |
+| --- | --- |
+| Direct request | An ordinary route command in a starter with an older version produces a slide and a report containing the simulated newer version. The original entry stays in place. A failed drawing is attempted only once. |
+| Offline use | Environment opt-out, status, help, imports and unmarked repository copies leave the network unused. A missing gallery is reported. The last verified version can be used offline. |
+| Transfer checks | The loader rejects the wrong publisher, prereleases, unexpected redirects, invalid names and sizes, duplicate JSON fields, bad checksums, changed manifests for the same version, a downgrade, partial content at the wrong byte range and failed preflight. |
+| File safety | New release trees are staged separately. Tests cover modified files, unexpected code in the cache, redirected cache locations, existing project copies and backups. A matching gallery can be reused from an unmodified offline installation. |
+| Illustration data | The 47 lossless gallery pictures have independent byte ranges. The test extracts the arm images, then restores the whole PPTX and compares every byte with the original. Interrupted downloads reuse previously verified ranges. |
+
+In separate project trials, the new delivery entry migrated the original v1.2.0 ZIP and the v1.3.0 repository Skill, retaining all 62 and 97 prior files respectively. A repeated activation created no additional backup. The v1.3.0 gallery was reused to generate both robot-arm plates without a network connection. The entry also passed a project installation and self-test for all ten paths in the [host table](../skills/scientific-figure-studio/references/agent-guide.md).
+
+A separate offline trial used only the ZIP and a four-stage request. It produced a 150 mm wide PowerPoint workflow with 18 editable objects. Desktop PowerPoint measured all eight labels. The matching plan and measured file passed the strict check. This verifies that one trial file.
+
+Testing the scripts in isolated projects does not establish that every chat product accepts ZIP uploads, discovers a project Skill, allows network access or permits running code. A user with an old fixed installation must adopt the new entry once. See the [limitations](../skills/scientific-figure-studio/references/updates.md).
+
+## v1.3.0 illustrated material retained in v1.4.0
 
 The [30-page gallery](studies.md) has 15 structural views and 15 comparisons or process illustrations. The subject models are original Blender scenes, built for teaching. Each PowerPoint page carries bilingual captions and references in its speaker notes. The images and the sources describe idealized mechanisms. They cannot establish a measurement, fabrication tolerance, performance, clinical interpretation, or device safety.
 

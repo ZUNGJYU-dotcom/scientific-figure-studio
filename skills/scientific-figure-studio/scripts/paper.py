@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 """Make a single paper-ready schematic from an agent's plan or a list of steps.
 
-No GUI or network calls. Python 3.10+. Pillow is optional for JPEG and alpha checks.
+Core drawing stays local. A delivery copy checks its release before drawing.
+Python 3.10+. Pillow is optional for JPEG and alpha checks.
 """
+
+import sys
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    from start import forward_if_delivery
+
+    forward_if_delivery(__file__)
 
 import argparse
 import copy
@@ -11,7 +20,6 @@ import io
 import math
 from pathlib import Path
 import re
-import sys
 from xml.etree import ElementTree as ET
 import zipfile
 
