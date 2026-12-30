@@ -1,0 +1,46 @@
+{
+  "targets": [
+    {
+      "name": "Spindle",
+      "at": [
+        0.45,
+        0.198
+      ],
+      "objects": [
+        "Lead thread",
+        "Drive shaft"
+      ]
+    },
+    {
+      "name": "Dial gauge",
+      "at": [
+        0.855,
+        0.22
+      ],
+      "objects": [
+        "Dial",
+        "Dial.001"
+      ]
+    },
+    {
+      "name": "Guide rod",
+      "at": [
+        0.266728,
+        0.61951
+      ],
+      "objects": [
+        "Guide rod"
+      ]
+    },
+    {
+      "name": "Load cell",
+      "at": [
+        0.507,
+        0.824
+      ],
+      "objects": [
+        "Force cell"
+      ]
+    }
+  ]
+}

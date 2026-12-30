@@ -4,8 +4,9 @@
 import argparse
 import json
 import os
-import sys
 import shutil
+import subprocess
+import sys
 from uuid import uuid4
 import zipfile
 from pathlib import Path
@@ -20,7 +21,7 @@ from guards import project_for_check
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "assets" / "templates"
 EXAMPLE = ROOT / "assets" / "example" / "project.json"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def serial(obj):
@@ -86,7 +87,7 @@ def build(plan_path, out, layouts=None, bundle=False, padding=3., silhouettes=Fa
         files = []
         for figure in plan["figures"]:
             try:
-                data, info = build_figure(figure, plan, sources, directory, TEMPLATES)
+                data, info = build_figure(figure, plan, sources, directory, TEMPLATES, padding)
                 dst = tmp/(figure["id"]+".pptx")
                 if bundle and dst.name == "collection.pptx":
                     raise Invalid("The ID collection is reserved when using --collection")
@@ -113,6 +114,81 @@ def build(plan_path, out, layouts=None, bundle=False, padding=3., silhouettes=Fa
     return checked_output(out, generate)
 
 
+def run_office(file, folder, width, skip_pdf):
+    """Explicit, read-only PowerPoint proof. Never launched by build or check."""
+    untouched(folder)
+    if not 300 <= width <= 6000:
+        raise Invalid("Proof width must be between 300 and 6000 pixels")
+    if os.name != "nt":
+        raise Invalid("Use proof on Windows with desktop PowerPoint, or inspect in your editor.")
+    # Prefer PowerShell 7 from a configured absolute PATH entry, excluding
+    # the working directory. Respect each host's normal script policy.
+    candidates = []
+    for name in os.get_exec_path():
+        parent = Path(name)
+        if (parent.is_absolute() and not parent.drive.startswith("\\\\")
+                and parent != Path.cwd() and parent != ROOT/"scripts"):
+            candidates.append(parent/"pwsh.exe")
+    candidates.append(Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe")
+    shell = next((p for p in candidates if p.is_file()), None)
+    if shell is None:
+        raise Invalid("PowerShell is unavailable. Export a visual proof in your editor.")
+    source = file.resolve(strict=True)
+    if source.suffix.lower() != ".pptx" or not source.is_file():
+        raise Invalid("Choose a trusted, local .pptx presentation.")
+    cmd = [str(shell), "-NoProfile", "-NonInteractive", "-File",
+           str(ROOT/"scripts/office_proof.ps1"), "-InputFile", str(source),
+           "-OutputFolder", str(folder.resolve()), "-Width", str(width)]
+    if skip_pdf:
+        cmd.append("-SkipPdf")
+    task = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=sys.stderr,
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if task.returncode or not (folder/"metrics.json").is_file():
+        raise Invalid("PowerPoint did not finish the proof. Review the error and use a fresh folder.")
+
+
+def verify(args):
+    """Check a file with saved measurements, or export and check in one pass."""
+    live = args.command == "proof"
+    file = args.file
+    figures = None
+    if args.project:
+        plan = read_json(args.project)
+        project_config(plan)
+        figures = project_for_check(file, plan)
+    if live:
+        run_office(file, args.out, args.width, args.skip_pdf)
+    metric_file = args.out/"metrics.json" if live else args.metrics
+    output = args.out/"report.json" if live else args.out
+    report, metrics = None, None
+    if metric_file:
+        report = read_json(metric_file)
+        if report.get("unit") != "px96" or not isinstance(report.get("text"), list):
+            raise Invalid("Use the full slide pixel measurements from office_proof.ps1")
+        if report["sha256"].casefold() != fingerprint(file):
+            raise Invalid("Metrics belong to another version. Re-export them.")
+        metrics = report["text"]
+    result = audit(file, args.padding, metrics, args.require_notes, args.silhouettes, figures)
+    if report is not None:
+        if report.get("pages") != result["slides"]:
+            raise Invalid("Metrics do not cover this slide count")
+        if report["sha256"].casefold() != fingerprint(file):
+            raise Invalid("The input changed during inspection. Re-export the proof.")
+        result["sha256"] = report["sha256"].lower()
+    if live:
+        pages = [args.out/f"page-{idx:03d}.png" for idx in range(1, result["slides"]+1)]
+        if not args.skip_pdf:
+            pages.append(args.out/"proof.pdf")
+        if any(not p.is_file() or p.stat().st_size == 0 for p in pages):
+            raise Invalid("Missing proof output. Inspect the partial export and use a new folder.")
+    strict = live or args.strict
+    result["accepted"] = result["ok"] and not (strict and result["review"])
+    if output:
+        write_new(output, serial(result))
+    print(serial(result), end="")
+    return int(not result["accepted"])
+
+
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--version", action="version", version=VERSION)
@@ -129,15 +205,22 @@ def parser():
             cmd.add_argument("--collection", action="store_true", help="Also center all plates in one PPTX")
             cmd.add_argument("--padding", type=float, default=3, help="Minimum text gutter in slide pixels")
             cmd.add_argument("--silhouettes", action="store_true", help="Check anchors and motion against PNG alpha (Pillow)")
-    cmd = sub.add_parser("check", help="Check existing PPTX geometry without editing")
-    cmd.add_argument("file", type=Path)
-    cmd.add_argument("--padding", type=float, default=3.)
-    cmd.add_argument("--metrics", type=Path, help="Optional metrics.json from office_proof.ps1")
-    cmd.add_argument("--project", type=Path, help="Check protected regions against the corresponding project")
-    cmd.add_argument("--require-notes", action="store_true")
-    cmd.add_argument("--silhouettes", action="store_true", help="Check anchors and motion against PNG alpha (Pillow)")
-    cmd.add_argument("--out", type=Path, help="Also write a new JSON report")
-    cmd.add_argument("--strict", action="store_true", help="Also stop on unsupported geometry")
+    for name, help_text in [("check", "Check PPTX geometry without starting Office"),
+                            ("proof", "Export in Windows PowerPoint and strictly check measured text")]:
+        cmd = sub.add_parser(name, help=help_text)
+        cmd.add_argument("file", type=Path)
+        cmd.add_argument("--padding", type=float, default=3.)
+        cmd.add_argument("--project", type=Path, help="Check protected regions against the matching plan")
+        cmd.add_argument("--require-notes", action="store_true")
+        cmd.add_argument("--silhouettes", action="store_true", help="Check named marks on PNG alpha with Pillow")
+        if name == "check":
+            cmd.add_argument("--metrics", type=Path, help="Optional metrics.json from office_proof.ps1")
+            cmd.add_argument("--out", type=Path, help="Also write a new JSON report")
+            cmd.add_argument("--strict", action="store_true", help="Also stop on unsupported geometry")
+        else:
+            cmd.add_argument("--out", type=Path, required=True, help="New directory for proofs and reports")
+            cmd.add_argument("--width", type=int, default=1800, help="Export width in pixels")
+            cmd.add_argument("--skip-pdf", action="store_true", help="Export PNGs and reports only")
     cmd = sub.add_parser("sources", help="Index a local CSL JSON or Zotero JSON export by DOI")
     cmd.add_argument("file", type=Path)
     cmd.add_argument("--out", type=Path, required=True, help="New JSON file")
@@ -157,32 +240,13 @@ def main(argv=None):
             write_new(args.out, serial(result))
             print(f"{len(result['items'])} DOI records, {result['skipped']} skipped, "
                   f"{result['duplicates']} duplicates. Verify before citing.")
-        elif args.command == "check":
-            metrics = None
-            if args.metrics:
-                report = read_json(args.metrics)
-                if report.get("unit") != "px96":
-                    raise Invalid("Export slide pixel metrics with office_proof.ps1")
-                if report["sha256"].casefold() != fingerprint(args.file):
-                    raise Invalid("Metrics belong to another version. Re-export them.")
-                metrics = report["text"]
-            figures = None
-            if args.project:
-                plan = read_json(args.project)
-                project_config(plan)
-                figures = project_for_check(args.file, plan)
-            result = audit(args.file, args.padding, metrics, args.require_notes, args.silhouettes, figures)
-            if args.metrics and report.get("pages") != result["slides"]:
-                raise Invalid("Metrics do not cover this slide count")
-            if args.out:
-                write_new(args.out, serial(result))
-            print(serial(result), end="")
-            return int(not result["ok"] or (args.strict and bool(result["review"])))
+        elif args.command in ("check", "proof"):
+            return verify(args)
         else:
             path = EXAMPLE if args.command == "demo" else args.project
             result = build(path, args.out, args.layout, args.collection, args.padding, args.silhouettes)
             print(f"Built {len(result['figures'])} schematic(s) in {args.out}.")
-            print("Inspect the rendered figures and verify all leaders and source credits.")
+            print("Geometry checked. Measure in PowerPoint with proof, then inspect the rendered figures and credits.")
     except (ValueError, TypeError, KeyError, IndexError, OSError, AttributeError, OverflowError,
             ParseError, zipfile.BadZipFile) as exc:
         print("Studio stopped: "+str(exc), file=sys.stderr)

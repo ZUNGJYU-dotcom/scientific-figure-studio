@@ -1,6 +1,6 @@
 # Scientific Figure Studio
 
-[中文](README.md) · [Installable skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.0.0/scientific-figure-studio-v1.0.0.zip) · [Editable PowerPoint collection](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.0.0/scientific-schematics.pptx) · [PDF proof](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.0.0/scientific-schematics.pdf)
+[中文](README.md) · [Installable skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-figure-studio-v1.1.0.zip) · [Editable PowerPoint collection](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pptx) · [PDF proof](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pdf)
 
 A Codex skill and local toolkit for English scientific schematics in papers, posters and thesis defenses. Draw a physical mechanism, map a field, show an assembly or explain a technical route. Keep labels editable and the evidence for each panel close to the artwork.
 
@@ -18,7 +18,7 @@ These examples are shared as static illustrations. Several panels in the first f
 Ask Codex to install the versioned skill.
 
 ```text
-$skill-installer Install https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.0.0/skills/scientific-figure-studio
+$skill-installer Install https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.1.0/skills/scientific-figure-studio
 ```
 
 Alternatively, extract the release ZIP into `$CODEX_HOME/skills`, normally `~/.codex/skills`. Look for `scientific-figure-studio/SKILL.md`. On the next turn, attach your drawing or editable model and describe what the reader should understand.
@@ -64,11 +64,21 @@ python scripts/studio.py build work/project.json --out figures --collection
 
 Each build produces standalone figures and a local manifest. The optional collection keeps each page editable. Speaker notes carry captions and credits. Carry those credits to the manuscript or adjacent source list when sharing a standalone image.
 
+## Check a measured proof
+
+With desktop PowerPoint on Windows, use a trusted closed copy. Install Pillow for the optional PNG silhouette check.
+
+```sh
+python scripts/studio.py proof demo-files/collection.pptx --project assets/example/project.json --out proof --require-notes --silhouettes
+```
+
+Read `proof/report.json` and examine each rendered page. The `text_metrics` field distinguishes a geometry-only estimate from a complete or incomplete set of measured bounds. The `accepted` field gives the decision for the checks that ran.
+
 ## Quality checks
 
 - **PowerPoint geometry** includes transformed groups, text, pictures, boundary crossings and leaders. Define named `keep_clear` regions for a gauge face, lens or aperture.
-- **Transparent artwork** can be checked with Pillow and `--silhouettes`. It samples artwork under named callout markers and motion arrows in the pair and assembly layouts.
-- **Three-dimensional checks** use Blender evaluated meshes. Specify the relevant parts, intended contacts, minimum clearance, camera separation and sampled frames.
+- **Transparent artwork** can be checked with Pillow and `--silhouettes`. It tests the center of each named callout marker and samples the path of motion arrows in the pair and assembly layouts.
+- **Three-dimensional checks** use Blender evaluated meshes. Specify the relevant parts, intended contacts, minimum clearance, camera separation and sampled frames. A target plan also checks the first visible geometric surface under each named callout.
 - **Desktop proofing** uses Windows PowerPoint to export individual PNGs, a PDF and text measurements matched to the source file hash.
 
 Verify the actual components, callout targets, sources and final-size legibility yourself. The toolkit cannot infer full three-dimensional clearance from an image. It does not use generative image models, plot experimental data or create results dashboards.

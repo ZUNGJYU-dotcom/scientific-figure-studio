@@ -9,7 +9,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from drawing import width_estimate
+from drawing import right_end_allowance, width_estimate
 from evidence import Invalid, clean
 from parts import NS, internal, q, read_zip, relationships, xml
 
@@ -180,6 +180,35 @@ class Object:
         return f"{self.name} (id {self.uid})"
 
 
+def terminal_space(tbox):
+    """Estimate only the local right-side overhang of right-aligned text.
+
+    Prefer the last explicit size, then paragraph and local level defaults.
+    The allowance rotates/scales with the shape. Once PowerPoint has supplied
+    physical measurements, its bounds replace this estimate.
+    """
+    body = tbox.find("a:bodyPr", NS)
+    if body is not None and body.get("vert", "horz") != "horz":
+        return 0.
+    default = tbox.find("a:lstStyle/a:defPPr", NS)
+    extra = 0.
+    for para in tbox.findall("a:p", NS):
+        pp = para.find("a:pPr", NS)
+        level = int(pp.get("lvl", "0")) if pp is not None else 0
+        local = tbox.find(f"a:lstStyle/a:lvl{level+1}pPr", NS)
+        styles = [n for n in (pp, local, default) if n is not None]
+        align = next((n.get("algn") for n in styles if n.get("algn")), None)
+        if align != "r":
+            continue
+        marks = [para.find("a:endParaRPr", NS)]
+        marks.extend(run.find("a:rPr", NS) for run in reversed(list(para))
+                     if run.tag in (q("a:r"), q("a:fld")))
+        marks.extend(n.find("a:defRPr", NS) for n in styles)
+        pt = next((int(n.get("sz"))/100 for n in marks if n is not None and n.get("sz")), 0.)
+        extra = max(extra, right_end_allowance(pt))
+    return extra
+
+
 def collect(tree, parent, findings, warnings, page, measured, depth=0):
     if depth > 32:
         raise Invalid("Excessive group nesting")
@@ -231,7 +260,11 @@ def collect(tree, parent, findings, warnings, page, measured, depth=0):
                         findings.append(issue(page, "text-width", item))
                         break
             bound = measured.get((page, uid))
-            if bound:
+            if bound is None:
+                overhang = terminal_space(tbox)
+                if overhang:
+                    item.rect = rectangle(mat, w+overhang, h)
+            else:
                 left, top, right, bottom = bounds(rect)
                 x0, y0 = bound["left"], bound["top"]
                 x1, y1 = x0+bound["width"], y0+bound["height"]
@@ -400,7 +433,10 @@ def audit(path, padding=3., metrics=None, require_notes=False, silhouettes=False
     if metrics is not None and set(measured) != expected:
         issues.append(dict(page=0, code="incomplete-metrics", missing=len(expected-measured.keys()),
                            unmatched=len(measured.keys()-expected)))
+    measurement = "geometry-only" if metrics is None else (
+        "complete" if set(measured) == expected else "incomplete")
     return dict(file=Path(path).name, ok=not issues, slides=len(order), notes=notes_count,
+                text_metrics=measurement,
                 labels=len(expected), measured=len(expected & measured.keys()), silhouettes=ink,
                 protected_zones=zones if figures is not None else None,
                 objects=total, padding_px=padding, issue_count=len(issues),

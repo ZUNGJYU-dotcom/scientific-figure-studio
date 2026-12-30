@@ -76,6 +76,42 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual([r["frame"] for r in result["checks"] if r["issues"]], [8])
         self.assertEqual(self.scene.frame_current, 21)
 
+    def test_opaque_wrong_part_blocks_a_correct_anchor(self):
+        mark = {"name": "Base", "at": [.5, .5], "objects": ["Body"]}
+        result = inspect({"targets": [mark]})
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["targets"][0]["first_hit"], "Probe")
+        self.tip.location.x = 2.
+        self.assertTrue(inspect({"targets": [mark]})["ok"])
+        mark["at"] = [.04, .04]
+        miss = inspect({"targets": [mark]})["targets"][0]
+        self.assertIsNone(miss["first_hit"])
+        self.assertTrue(miss["issues"])
+
+    def test_target_coordinate_system_and_camera_types(self):
+        from bpy_extras.object_utils import world_to_camera_view
+        self.tip.location = (1.35, .64, 1.)
+        self.scene.camera.data.shift_x = .04
+        bpy.context.view_layer.update()
+        for camera in ("ORTHO", "PERSP"):
+            self.scene.camera.data.type = camera
+            bpy.context.view_layer.update()
+            point = world_to_camera_view(self.scene, self.scene.camera, self.tip.location)
+            data = {"name": "Tip", "at": [point.x, 1-point.y], "objects": ["Probe"]}
+            report = inspect({"targets": [data]})
+            self.assertTrue(report["ok"], report)
+            data["at"][1] = point.y
+            self.assertFalse(inspect({"targets": [data]})["ok"])
+
+    def test_invalid_target_plan(self):
+        record = {"name": "Tip", "at": [.5, .5], "objects": ["Probe"]}
+        for bad in [{"at": [1.3, .2]}, {"objects": []}, {"objects": ["Unknown"]}, {"name": ""}]:
+            with self.assertRaises(ValueError):
+                inspect({"targets": [{**record, **bad}]})
+        self.scene.render.use_border = True
+        with self.assertRaisesRegex(ValueError, "border"):
+            inspect({"targets": [record]})
+
     def test_invalid_pairs_stop(self):
         for plan in [{"pairs": []}, {"pairs": [{"a": "X", "b": "Probe", "rule": "clear"}]},
                      {"pairs": [{"a": "Body", "b": "Probe", "rule": "gap", "axis": "x", "min": -1}]}]:

@@ -105,8 +105,11 @@ def test_art(pkg, part, tree, objects, page, make_issue, totals):
             if match[1]:
                 center = tuple(sum(x)/4 for x in zip(*obj.rect))
                 radius = max(2., math.dist(obj.rect[0], obj.rect[1])/2+.5)
-                if not near(ink, center, radius):
-                    issues.append(make_issue(page, "anchor-off-object", obj, picture))
+                if not ink(*center):
+                    # A marker edge touching a spring does not imply that its center
+                    # is on the wire. Distinguish that miss from a floating label.
+                    code = "anchor-center-clear" if near(ink, center, radius) else "anchor-off-object"
+                    issues.append(make_issue(page, code, obj, picture))
                 totals["anchors"] += 1
             else:
                 if on_arrow(ink, obj):

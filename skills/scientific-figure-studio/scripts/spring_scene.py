@@ -100,6 +100,8 @@ def spring(bottom, height):
         phi = n*TAU-.38
         pts.append((radius*math.cos(phi), radius*math.sin(phi), bottom+gauge+z))
     wire('Spring', pts, gauge, copper)
+    # Select a real sample on a front-facing active turn in each state.
+    return pts[round(3.7/turns*(len(pts)-1))]
 
 
 def fastener(x, y, z):
@@ -267,12 +269,13 @@ def compose(key):
     ivory = paint('Scale', 'F5F0DD', .536, .013)
     travel = MAX_TRAVEL if key == 'compressed' else .41 if key == 'rig' else 0.
     z = TOP-travel
+    coil_point = None
     at, eye, frame = (.551, 0, 4.0), (8, -19.2, 9.57), 10.13
     if key in ('rig', 'reference', 'compressed'):
         base()
         guides()
         cell()
-        spring(1.299, z-1.299)
+        coil_point = spring(1.299, z-1.299)
         moving(z)
         screw(z+.6)
         indicator(z, travel)
@@ -314,8 +317,8 @@ def compose(key):
         blocks()
         at, eye, frame = (0, 0, .573), (7.371, -16, 12.65), 5.71
     points = dict(guide=(-1.85, -.056, 2.69), cell=(-.46, -.963, .879),
-                  coil=(.651, -.09, 1.299+(z-1.299)*.508),
-                  spindle=(.14, -.13, 6.989), pad=(.46, -1.056, z+.091),
+                  coil=coil_point, spindle=(0, -.196, (z+.808+6.2)/2),
+                  pad=(.46, -1.056, z+.091),
                   indicator=(DIAL_X+.458, DIAL_Y-.175, DIAL_Z+.571),
                   dial_pivot=(DIAL_X, DIAL_Y-.404, DIAL_Z), carriage=(-1.15, -.62, z+.413),
                   base=(1.91, -1.496, .458))
@@ -421,6 +424,17 @@ def draw(key, args, out):
             'landmarks': projected, 'coordinates': 'normalized, origin at top left'}
     if marks:
         info["gauge_checks"] = check_gauge(view)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from mesh_check import inspect
+        surfaces = {"guide": ["Guide rod"], "cell": ["Force cell"], "coil": ["Spring"],
+                    "spindle": ["Lead thread", "Drive shaft"], "pad": ["Moving platen"],
+                    "indicator": ["Dial", "Dial.001"], "dial_pivot": ["Pivot"],
+                    "carriage": ["Carriage"], "base": ["Ground base"]}
+        plan = {"targets": [dict(name=n, at=uv, objects=surfaces[n]) for n, uv in projected.items()]}
+        tested = inspect(plan)
+        if not tested["ok"]:
+            raise ValueError(f"Check fixture landmarks: {tested['targets']}")
+        info["target_checks"] = tested["targets"]
     (out / (key+'.json')).write_text(json.dumps(info, indent=2), encoding='utf-8')
     scene.render.filepath = str(out / (key+'.png'))
     scene['role'] = 'Illustration with exaggerated motion and an uncalibrated dial'

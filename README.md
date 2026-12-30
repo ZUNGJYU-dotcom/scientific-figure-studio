@@ -1,6 +1,6 @@
 # Scientific Figure Studio
 
-[English](README.en.md) · [下载 Skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.0.0/scientific-figure-studio-v1.0.0.zip) · [可编辑 PPTX](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.0.0/scientific-schematics.pptx) · [PDF 预览](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.0.0/scientific-schematics.pdf)
+[English](README.en.md) · [下载 Skill](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-figure-studio-v1.1.0.zip) · [可编辑 PPTX](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pptx) · [PDF 预览](https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/releases/download/v1.1.0/scientific-schematics.pdf)
 
 用于论文、海报和答辩的**英文科研示意图**制作工具。它把构图、建模、原生 PowerPoint 标注、来源记录和碰撞检查整理成一个 Codex Skill，也可以单独运行本地脚本。
 
@@ -20,7 +20,7 @@
 把下面一句话发给 Codex，或下载页面顶部的安装包，把解压后的 `scientific-figure-studio` 文件夹放进 `$CODEX_HOME/skills`。默认路径是 `~/.codex/skills`。文件夹内应直接包含 `SKILL.md`。
 
 ```text
-$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.0.0/skills/scientific-figure-studio 安装这个 Skill。
+$skill-installer 请从 https://github.com/ZUNGJYU-dotcom/scientific-figure-studio/tree/v1.1.0/skills/scientific-figure-studio 安装这个 Skill。
 ```
 
 安装后，在下一轮对话中附上结构草图、已有 PPT 或建模文件。可以这样提要求。
@@ -66,11 +66,21 @@ python scripts/studio.py build work/project.json --out figures --collection
 
 每个工程会输出单图 PPTX 和 `manifest.json`。`--collection` 还会按工程顺序生成一份合集。图注与来源保存在备注中，单独导出图片时要把署名一起带到图注或相邻的来源说明里。
 
+## 用 PowerPoint 实测
+
+Windows 桌面版 PowerPoint 可以一次导出逐页校样和文字边界，并检查遮挡。对已保存、已关闭的可信文件运行下面的命令。透明轮廓检查需安装 Pillow。
+
+```sh
+python scripts/studio.py proof demo-files/collection.pptx --project assets/example/project.json --out proof --require-notes --silhouettes
+```
+
+查看 `proof/report.json`。其中 `text_metrics` 为 `complete` 表示测量结果和文字对象完整对应，`accepted` 表示通过本次自动检查。常规布局预检标为 `geometry-only`。交付前仍要看一遍逐页校样。
+
 ## 碰撞检查能发现什么
 
 - **版面**　检查文字、图片、引线交叉、边界越界及旋转分组。为表盘、镜头、孔位等关键部件设置 `keep_clear`，让引线和标注点避开这些区域。
-- **渲染图**　安装 Pillow 后加 `--silhouettes`，根据透明 PNG 的轮廓检查标注点悬空和运动箭头遮挡。适用于保留原生对象名称的双状态图和装置图。
-- **三维装配**　Blender 脚本按指定零件对和帧检查间隙、接触、表面相交与相机投影。需要原模型。只有一张 PNG 时无法验证实体是否相交。
+- **渲染图**　安装 Pillow 后加 `--silhouettes`，检查圆点中心是否落在透明背景中，以及运动箭头是否挡住模型。适用于保留原生对象名称的双状态图和装置图。
+- **三维装配**　Blender 脚本按指定零件对和帧检查间隙、接触、表面相交与相机投影。另可按标注坐标追踪相机射线，判断首先碰到的是丝杆、旋钮还是其他零件。需要原模型和指定的零件名称。只有一张 PNG 时无法验证实体是否相交。
 - **最终校样**　Windows 桌面版 PowerPoint 可导出 PDF、逐页 PNG 和文字实测边界。脚本将边界与源文件指纹对应，避免误用上一版的测量结果。
 
 自动检查有明确范围。交付前仍需核对每条引线指向的零件、示意与实测的区别、实际印刷字号和每一项来源。本项目不使用图像生成模型，不提供实验数据绘图、统计图表或结果拼页。

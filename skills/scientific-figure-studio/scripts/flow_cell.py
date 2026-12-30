@@ -146,7 +146,7 @@ def assemble(view):
                  outlet=(PORTS[1]+.18, 0, ports+1.01),
                  screw=(-2.775, -1.34, head+.15),
                  window=(3.29, -.847, cover+.21),
-                 channel=(-1.82, -.479, gasket+.30),
+                 channel=(PORTS[0], .633, gasket+.15),
                  gasket=(3.275, -.736, gasket+.19),
                  bolt=(-2.775, -1.34, .602),
                  base=(2.43, -1.85, .213))
@@ -225,6 +225,18 @@ def draw(view, args):
         xy[tag] = [round(x, 6), round(1-y, 6)]
     data = dict(view=view, camera=camera, ortho_scale=scale, landmarks=xy,
                 coordinates="normalized, origin at top left", design_gaps=checks)
+    if marks:
+        from mesh_check import inspect
+        # Check named callouts on the back wall of the slot and other parts.
+        # Registration guides between separated layers intentionally cross air.
+        surfaces = {"inlet": "Inlet.005", "outlet": "Outlet.005", "screw": "Head",
+                    "window": "Window", "channel": "Gasket", "gasket": "Gasket",
+                    "bolt": "Base", "base": "Base"}
+        plan = {"targets": [dict(name=n, at=xy[n], objects=[v]) for n, v in surfaces.items()]}
+        tested = inspect(plan)
+        if not tested["ok"]:
+            raise ValueError(f"Check exploded view landmarks: {tested['targets']}")
+        data["target_checks"] = tested["targets"]
     (args.out / (view+".json")).write_text(json.dumps(data, indent=2), encoding="utf-8")
     sc.render.filepath = str(args.out/(view+".png"))
     if args.blend:

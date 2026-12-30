@@ -1,0 +1,84 @@
+{
+  "targets": [
+    {
+      "name": "Inlet fitting",
+      "at": [
+        0.334884,
+        0.119738
+      ],
+      "objects": [
+        "Inlet.005"
+      ]
+    },
+    {
+      "name": "Cap screw",
+      "at": [
+        0.236153,
+        0.187738
+      ],
+      "objects": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Flow channel",
+      "at": [
+        0.360725,
+        0.621679
+      ],
+      "objects": [
+        "Gasket"
+      ]
+    },
+    {
+      "name": "Mounting hole",
+      "at": [
+        0.236153,
+        0.867523
+      ],
+      "objects": [
+        "Base"
+      ]
+    },
+    {
+      "name": "Outlet fitting",
+      "at": [
+        0.665117,
+        0.13549
+      ],
+      "objects": [
+        "Outlet.005"
+      ]
+    },
+    {
+      "name": "Clear cover",
+      "at": [
+        0.773889,
+        0.464272
+      ],
+      "objects": [
+        "Window"
+      ]
+    },
+    {
+      "name": "Gasket",
+      "at": [
+        0.774353,
+        0.670964
+      ],
+      "objects": [
+        "Gasket"
+      ]
+    },
+    {
+      "name": "Base plate",
+      "at": [
+        0.682728,
+        0.926867
+      ],
+      "objects": [
+        "Base"
+      ]
+    }
+  ]
+}

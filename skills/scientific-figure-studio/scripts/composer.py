@@ -87,7 +87,7 @@ def project_config(plan):
     return records(plan["sources"])
 
 
-def build_figure(f, plan, sources, base, templates):
+def build_figure(f, plan, sources, base, templates, padding=3.):
     layout = f["layout"]
     pkg = read_zip(templates/(layout+".pptx"))
     page = xml(pkg[SLIDE])
@@ -135,7 +135,7 @@ def build_figure(f, plan, sources, base, templates):
             mark = marks[i] if i < len(marks) else None
             if i < len(marks) and not isinstance(mark, dict):
                 raise Invalid("Each supplied callout must be an object")
-            drop = leader(nodes, f"{j}-{i+1}", mark, box, origin)
+            drop = leader(nodes, f"{j}-{i+1}", mark, box, origin, padding)
             for node in drop:
                 parents[node].remove(node)
 

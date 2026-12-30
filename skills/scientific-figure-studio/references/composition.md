@@ -16,7 +16,7 @@ Choose a composition by the relationships that must survive reduction. A load pa
 
 Choose `pair` when the claim depends on a change visible at the same scale. Put the reference at left. Lock the camera, framing, light, fixed supports and component colors. Check corresponding fixed landmarks by comparing coordinates. If a view is cropped, apply the same physical crop to the other view. Use the same crop margins in normalized image coordinates on equally framed images.
 
-Draw a single arrow for the changed input. End its shaft in free space with a visible gap to the part. Use dot-ended lines for identity. A view of the same fixture can answer a different question from its partner. In the example, the left panel locates the sensor, and the right panel locates the parts that descend. Keep the functional change identifiable without a paragraph.
+Draw a single arrow for the changed input. End its shaft in free space with a visible gap to the part. Use dot-ended lines for identity. Position the center of the dot on a visible face of the part. For a thin coil or the edge of an opening, inspect the dot center after moving or cropping the picture. A view of the same fixture can answer a different question from its partner. In the example, the left panel locates the sensor, and the right panel locates the parts that descend. Keep the functional change identifiable without a paragraph.
 
 ### An exploded view or apparatus drawing
 
@@ -47,7 +47,7 @@ Use `catalog` to compare four families of four mechanisms. Set one explicit crit
 - Use real geometry where layer thickness, openings, clearance, optical paths or occlusion matter. A bevel should distinguish edges without changing a functional gap. Reduce reflections that resemble contacts or signal paths.
 - For an optical system, label illumination, interaction region, return or transmission path and actual detector. Distinguish an observed intensity, a wavelength change and an inferred load. Do not turn a contact location into a physical detector, or a conceptual mapping into a measured calibration.
 - In a multidisciplinary figure, define one referent for each arrow style. Put the input nearest its entry point. Reserve arrowheads for order, direction or flow and dots for part names. Where two signals share a path, distinguish them by labelled direction or different line styles.
-- Fit a coherent label rather than a sentence. Put qualifiers in the caption. If a label collides, first shorten it, then switch sides, stagger the rail or reframe the image. A name that fits on a monitor can disappear in print.
+- Fit a coherent label rather than a sentence. Put qualifiers in the caption. If a label collides, first shorten it, then switch sides, stagger the rail or reframe the image. A name that fits on a monitor can disappear in print. Measure the actual line start against the rendered text. For a right-aligned label, reserve about one third of an em past the nominal end, plus half the stroke, the reading gap and a small rounding margin.
 
 ## Judge size in the final medium
 

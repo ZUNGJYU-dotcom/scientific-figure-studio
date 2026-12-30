@@ -1,0 +1,45 @@
+{
+  "targets": [
+    {
+      "name": "Carriage",
+      "at": [
+        0.323195,
+        0.47881
+      ],
+      "objects": [
+        "Carriage"
+      ]
+    },
+    {
+      "name": "Dial gauge",
+      "at": [
+        0.855,
+        0.22
+      ],
+      "objects": [
+        "Dial",
+        "Dial.001"
+      ]
+    },
+    {
+      "name": "Coil",
+      "at": [
+        0.392788,
+        0.645565
+      ],
+      "objects": [
+        "Spring"
+      ]
+    },
+    {
+      "name": "Platen",
+      "at": [
+        0.504,
+        0.518
+      ],
+      "objects": [
+        "Moving platen"
+      ]
+    }
+  ]
+}

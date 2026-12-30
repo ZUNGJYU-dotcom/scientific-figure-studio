@@ -22,7 +22,7 @@ python scripts/studio.py build work/project.json --out figures --collection
 
 Between these commands, edit `work/project.json` and put approved PNGs under `work/art`. The starter has `"example": true`. This allows `"path": "@template"` for a quick preview. For an actual paper remove the example flag, supply every picture, update all words, arrows and landmarks, and replace the demonstration sources. The original figures stay in `assets/templates`. `build` reads the installed templates and the supplied project, so hand edits to a previous output are separate.
 
-Both `init` and `build` accept repeated `--layout` options and keep project order. Add `--silhouettes` for named callouts on transparent pictures. Use `--padding N` for the text clearance in slide pixels. The default is 3. A failed build leaves the requested destination unpublished. Change the project and rebuild.
+Both `init` and `build` accept repeated `--layout` options and keep project order. Add `--silhouettes` for named callouts on transparent pictures. Use `--padding N` for the text clearance in slide pixels. The default is 3. The callout offset adapts to the requested padding, stroke and font size. With more padding, a narrow slot may require a different side or a new label level. A failed build leaves the requested destination unpublished. Change the project and rebuild.
 
 ## Minimal project
 
@@ -117,6 +117,16 @@ In a `pair` or `assembly` image record, set `keep_clear` to a list of rectangles
 
 `build` checks protected features before publishing a figure. When checking an edited PPTX supply `--project work/project.json`. Retain Studio's picture names, slide names and order. Use the whole project for the full collection or the matching filename for a single figure. After a partial build make a plan with exactly the exported figures. Recheck regions whenever new artwork is substituted. The zone coordinates stay in the project file.
 
+## Measured proofs
+
+For a trusted file on Windows with desktop PowerPoint, use a new folder for each proof. Use a matched project when checking protected features.
+
+```sh
+python scripts/studio.py proof figures/collection.pptx --project work/project.json --require-notes --silhouettes --out proof
+```
+
+The command runs PowerPoint, exports one PNG per page and a PDF, measures text and runs a strict check. Add `--width 1440` to set PNG width or `--skip-pdf` to omit the PDF. The `metrics.json` file belongs to the exact source hash. The `report.json` file contains the checks and `accepted` decision. A finding leaves the proof and report available for inspection. The checked source stays unchanged.
+
 ## Outputs and return codes
 
-`check` returns 0 for no detected issues, 1 for issues or strict-mode review items, and 2 for an invalid input or invocation. A nonempty `review` still needs attention in normal mode. `build` and `demo` stop before publication on any detected geometry issue or unsupported feature. Use `--out report.json` with `check` for a new report file. See [geometry.md](geometry.md) for interpretation and desktop proof commands.
+`check` returns 0 for no detected issues, 1 for issues or strict-mode review items, and 2 for an invalid input or invocation. A nonempty `review` still needs attention in normal mode. `proof` uses the same exit codes and always uses strict mode. `text_metrics` is `geometry-only` until the report has actual PowerPoint measurements. A measured check reports `complete` or `incomplete` based on whether the complete set of shape IDs matches. Missing geometry remains in the review list. `build` and `demo` stop before publication on any detected geometry issue or unsupported feature. Use `--out report.json` with `check` for a new report file. See [geometry.md](geometry.md) for interpretation and desktop proof commands.

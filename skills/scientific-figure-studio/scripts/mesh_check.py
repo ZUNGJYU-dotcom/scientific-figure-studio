@@ -1,7 +1,7 @@
 """Audit named Blender mesh pairs in world and camera space, without editing a file.
 
 Use Blender in background with --disable-autoexec on a trusted scene.
-Pairs require either a directional gap, a specified contact or clear geometry.
+Check a directional gap, contact, clearance or visible object at a label point.
 """
 import argparse
 import json
@@ -11,6 +11,7 @@ from pathlib import Path
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 
@@ -133,26 +134,99 @@ def check_pair(spec, cached, scene):
     return report
 
 
+def camera_ray(scene, uv):
+    """Full uncropped camera frame. Coordinates are normalized from top left."""
+    if not isinstance(uv, list) or len(uv) != 2 or any(
+            type(t) not in (float, int) or not 0 <= t <= 1 for t in uv):
+        raise ValueError("A target needs an [x, y] pair in the range 0 to 1")
+    if scene.render.use_border:
+        raise ValueError("Disable the render border and use full-frame target coordinates")
+    if scene.camera is None:
+        raise ValueError("Set the active camera before checking targets")
+    camera = scene.camera.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    if camera.data.type not in ("ORTHO", "PERSP"):
+        raise ValueError("Targets require an orthographic or perspective camera")
+    frame = camera.data.view_frame(scene=scene)
+    (x0, x1), (y0, y1), _ = intervals(frame)
+    point = Vector((x0+(x1-x0)*uv[0], y1-(y1-y0)*uv[1], frame[0].z))
+    if camera.data.type == "ORTHO":
+        start, direction = Vector((point.x, point.y, 0)), Vector((0, 0, -1))
+    else:
+        start, direction = Vector((0, 0, 0)), point.normalized()
+    near, far = (z / -direction.z for z in (camera.data.clip_start, camera.data.clip_end))
+    pose = camera.matrix_world.normalized()
+    return pose @ (start+near*direction), (pose.to_3x3() @ direction).normalized(), far-near
+
+
+def check_targets(scene, targets, cache):
+    """Find the first renderable geometric surface along each labelled ray.
+
+    Treat transparent surfaces as physical surfaces. Instances, compositing and
+    shader visibility still need inspection in the rendered image.
+    """
+    rays = []
+    for mark in targets:
+        if not isinstance(mark, dict) or set(mark) != {"name", "at", "objects"}:
+            raise ValueError("Each target needs name, at and objects")
+        if not isinstance(mark["name"], str) or not mark["name"].strip():
+            raise ValueError("Provide a label for each target")
+        if not isinstance(mark["objects"], list) or not mark["objects"]:
+            raise ValueError("List one or more expected object names")
+        for key in mark["objects"]:
+            if not isinstance(key, str) or scene.objects.get(key) is None:
+                raise ValueError(f"Unknown expected object {key!r}")
+        origin, direction, depth = camera_ray(scene, mark["at"])
+        rays.append([origin, direction, depth, None])
+    if not rays:
+        return []
+    for obj in scene.objects:
+        if (obj.type not in ("MESH", "CURVE", "SURFACE", "FONT") or obj.hide_render
+                or not getattr(obj, "visible_camera", True)):
+            continue
+        # Reuse evaluated pair geometry. Release unregistered geometry as we go.
+        geom = cache.get(obj.name) or Geometry(scene, obj.name)
+        tree = geom.bvh()
+        for ray in rays:
+            loc, normal, face, depth = tree.ray_cast(ray[0], ray[1], ray[2])
+            if face is not None and depth < ray[2]:
+                ray[2:] = [depth, obj.name]
+    report = []
+    for mark, ray in zip(targets, rays):
+        hit = ray[3]
+        issues = []
+        if hit is None:
+            issues.append("anchor misses every evaluated surface")
+        elif hit not in mark["objects"]:
+            issues.append("another object is visible at the callout target")
+        report.append(dict(name=mark["name"], at=mark["at"], expected=mark["objects"],
+                           first_hit=hit, issues=issues))
+    return report
+
+
 def inspect(plan):
-    if set(plan) - {"pairs", "frames"} or not isinstance(plan.get("pairs"), list) or not plan["pairs"]:
-        raise ValueError("Supply a nonempty list of pairs and optional sampled frames")
+    if not isinstance(plan, dict) or set(plan) - {"pairs", "frames", "targets"}:
+        raise ValueError("Expected pairs, targets and optional frames")
+    pairs, targets = plan.get("pairs", []), plan.get("targets", [])
+    if not isinstance(pairs, list) or not isinstance(targets, list) or not (pairs or targets):
+        raise ValueError("Supply nonempty pairs or targets and optional sampled frames")
     scene = bpy.context.scene
     start, sub = scene.frame_current, scene.frame_subframe
     frames = plan.get("frames", [start])
     if not isinstance(frames, list) or not frames or not all(type(i) is int for i in frames):
         raise ValueError("frames must be a nonempty list of integer frame numbers")
-    records = []
+    records, marks = [], []
     try:
         for frame in frames:
             scene.frame_set(frame)
             bpy.context.view_layer.update()
             cache = {}
-            for pair in plan["pairs"]:
+            for pair in pairs:
                 row = check_pair(pair, cache, scene)
                 records.append(dict(frame=frame, **row))
+            marks.extend(dict(frame=frame, **row) for row in check_targets(scene, targets, cache))
     finally:
         scene.frame_set(start, subframe=sub)
-    return dict(ok=all(not r["issues"] for r in records), checks=records)
+    return dict(ok=all(not r["issues"] for r in records+marks), checks=records, targets=marks)
 
 
 def main(argv):
@@ -169,7 +243,7 @@ def main(argv):
             out.write(text+"\n")
     print(text)
     if not result["ok"]:
-        raise RuntimeError("Geometry review required. See the named mesh pairs above.")
+        raise RuntimeError("Geometry review required. See the named pairs and targets above.")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import io
 import json
 import math
 from pathlib import Path
+from unittest.mock import patch
 import struct
 import sys
 import tempfile
@@ -104,6 +105,15 @@ class BuildTests(Workspace):
         self.assertTrue(audit["ok"])
         self.assertFalse(audit["review"])
 
+    def test_target_plans_follow_embedded_images(self):
+        sample = read_json(studio.EXAMPLE)
+        source = {f["layout"]: f for f in sample["figures"]}
+        left, right = source["pair"]["panels"]
+        for key, panel in [("reference", left), ("compressed", right), ("exploded", source["assembly"])]:
+            plan = read_json(SKILL/"assets/checks"/("targets-"+key+".json"))
+            self.assertEqual([(row["name"], row["at"]) for row in plan["targets"]],
+                             [(row["text"], row["at"]) for row in panel["labels"]])
+
     def test_selection_and_manifest(self):
         command = self.command
         self.assertEqual(command("init", "--layout", "route", "--out", self.path/"new"), 0)
@@ -193,6 +203,65 @@ class BuildTests(Workspace):
             studio.build(self.file("results.json", plan), self.path/"failed")
 
 
+class ProofTests(Workspace):
+    def test_estimate_and_measured_reports_are_distinct(self):
+        file = studio.TEMPLATES/"pair.pptx"
+        out = self.path/"first.json"
+        self.assertEqual(self.command("check", file, "--out", out), 0)
+        self.assertEqual(read_json(out)["text_metrics"], "geometry-only")
+        self.assertEqual(checks.audit(file, metrics=[])["text_metrics"], "incomplete")
+        bad = self.file("empty.json", dict(sha256=fingerprint(file), unit="px96", pages=1, text=None))
+        self.assertEqual(self.command("check", file, "--metrics", bad), 2)
+
+    @staticmethod
+    def simulated_export(file, directory, width, skip_pdf, drop=False, missing_image=False):
+        """The CLI contract is tested without requiring a licensed Office install."""
+        page = pp.xml(pp.read_zip(file)[pp.SLIDE])
+        tree = page.find("p:cSld/p:spTree", pp.NS)
+        rows = []
+        for node in tree.findall(".//p:sp", pp.NS):
+            text = node.find("p:txBody", pp.NS)
+            if text is None or not "".join(text.itertext()).strip():
+                continue
+            uid = node.find(".//p:cNvPr", pp.NS).get("id")
+            x, y, w, h = area(node)
+            rows.append(dict(page=1, id=int(uid), left=x, top=y, width=w, height=h, rotation=0))
+        directory.mkdir()
+        if not missing_image:
+            (directory/"page-001.png").write_bytes(small_png())
+        data = dict(unit="px96", pages=1, sha256=fingerprint(file), text=rows[1:] if drop else rows)
+        (directory/"metrics.json").write_text(studio.serial(data), encoding="utf8")
+
+    def test_proof_saves_strict_report_with_file_hash(self):
+        file = studio.TEMPLATES/"pair.pptx"
+        with patch.object(studio, "run_office", self.simulated_export):
+            out = self.path/"proof"
+            self.assertEqual(self.command("proof", file, "--out", out, "--skip-pdf"), 0)
+        report = read_json(out/"report.json")
+        self.assertEqual(report["text_metrics"], "complete")
+        self.assertEqual(report["sha256"], fingerprint(file))
+        self.assertTrue(report["accepted"])
+        self.assertEqual(report["measured"], report["labels"])
+
+    def test_incomplete_office_export_is_rejected(self):
+        file = studio.TEMPLATES/"pair.pptx"
+        with patch.object(studio, "run_office",
+                          side_effect=lambda *args: self.simulated_export(*args, drop=True)):
+            out = self.path/"miss-text"
+            self.assertEqual(self.command("proof", file, "--out", out, "--skip-pdf"), 1)
+            self.assertFalse(read_json(out/"report.json")["accepted"])
+        with patch.object(studio, "run_office",
+                          side_effect=lambda *args: self.simulated_export(*args, missing_image=True)):
+            self.assertEqual(self.command("proof", file, "--out", self.path/"miss-png", "--skip-pdf"), 2)
+        with patch.object(studio, "run_office", self.simulated_export):
+            self.assertEqual(self.command("proof", file, "--out", self.path/"miss-pdf"), 2)
+
+    def test_proof_does_not_reuse_a_folder(self):
+        with patch.object(studio.subprocess, "run") as proc:
+            self.assertEqual(self.command("proof", studio.TEMPLATES/"pair.pptx", "--out", self.path), 2)
+            proc.assert_not_called()
+
+
 class CollisionTests(Workspace):
     def codes(self, path, **kwargs):
         return {x["code"] for x in checks.audit(path, **kwargs)["issues"]}
@@ -204,6 +273,52 @@ class CollisionTests(Workspace):
         bad = self.edit(overlap)
         self.assertTrue({"text-picture", "off-canvas"} <= self.codes(bad))
         self.assertEqual(self.command("check", bad, "--strict"), 1)
+
+    def test_right_aligned_terminal_space_before_measurement(self):
+        # At 13.5 pt the observed PowerPoint right bound extended 4.84 slide
+        # pixels beyond the nominal end. A line 8 px away violated the gutter.
+        from drawing import line_path, set_text
+        def make(offset, align):
+            def adjust(page):
+                lab = find(page, "Leader label 1-1")
+                set_text(lab, "Lead screw", align=align, pt=13.5, low=13.5)
+                x, y, w, h = area(lab)
+                line_path(find(page, "Leader 1-1"), [(x+w+offset, y+h/2), (225, y+h/2)])
+            return self.edit(adjust)
+        self.assertIn("line-text", self.codes(make(8, "r")))
+        self.assertNotIn("line-text", self.codes(make(14, "r")))
+        self.assertNotIn("line-text", self.codes(make(8, "l")))
+
+    def test_measured_bounds_replace_estimate(self):
+        shape = pp.xml(pp.read_zip(studio.TEMPLATES/"pair.pptx")[pp.SLIDE])
+        tree = shape.find("p:cSld/p:spTree", pp.NS)
+        lab = find(shape, "Leader label 1-1")
+        uid = lab.find(".//p:cNvPr", pp.NS).get("id")
+        x, y, w, h = area(lab)
+        def right(metrics):
+            objs = checks.collect(tree, checks.IDENTITY, [], set(), 1, metrics)
+            return checks.bounds(next(z.rect for z in objs if z.uid == uid))[2]
+        self.assertGreater(right({}), x+w+4)
+        measured = {(1, uid): dict(left=x, top=y, width=w+1, height=h, rotation=0)}
+        self.assertAlmostEqual(right(measured), x+w+1)
+
+    def test_spacing_tracks_font_stroke_and_padding(self):
+        from drawing import leader_offset
+        self.assertEqual(leader_offset(18., 2.), 14.)
+        self.assertGreater(leader_offset(28., 3.), 14.)
+        self.assertGreater(leader_offset(18., 2., 11.), 19.)
+        self.assertGreater(leader_offset(18., 9.), 14.)
+        with self.assertRaises(Invalid):
+            leader_offset(16., 2., -1)
+
+    def test_subtitle_and_picture_need_actual_separation(self):
+        def example(gap):
+            def set_gap(page):
+                x, y, w, h = area(find(page, "Picture 1"))
+                position(find(page, "Panel 1"), (x, y-48-gap, w, 48))
+            return self.edit(set_gap)
+        self.assertIn("text-picture", self.codes(example(2)))
+        self.assertNotIn("text-picture", self.codes(example(5)))
 
     def test_text_collision(self):
         def crowd(page):
@@ -294,6 +409,17 @@ class CollisionTests(Workspace):
             checks.audit(path, metrics=rows+[rows[-1]])
         report = self.file("proof.json", dict(pages=1, unit="px96", sha256="old", text=rows))
         self.assertEqual(self.command("check", path, "--metrics", report), 2)
+
+    @unittest.skipUnless(PIL, "optional Pillow dependency")
+    def test_marker_must_hit_at_its_center(self):
+        # Previous coordinates sat over transparent space. The marker edge
+        # still touched a solid pixel, so an edge-only check missed them.
+        for layout, name, x, y in [("pair", "Anchor 2-3", 998.73, 480.97),
+                                   ("assembly", "Anchor 1-3", 577.68, 724.71)]:
+            def shift_to_gap(page):
+                position(find(page, name), (x-5, y-5, 10, 10))
+            self.assertIn("anchor-center-clear", self.codes(self.edit(shift_to_gap, layout),
+                                                            silhouettes=True))
 
     @unittest.skipUnless(PIL, "optional Pillow dependency")
     def test_silhouettes_and_moved_arrow(self):

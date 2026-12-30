@@ -182,7 +182,23 @@ def line_path(shape, points):
         child(step, "a:pt", x=px(a-x0), y=px(b-y0))
 
 
-def leader(nodes, key, spec, box, pair_origin=None):
+def right_end_allowance(font_pt):
+    """A conservative fraction of an em for Office's terminal paragraph mark.
+
+    BoundWidth on right-aligned text sometimes extends past the box. The
+    estimate is used until a matching PowerPoint measurement is available.
+    """
+    return font_pt * (96 / 72) / 3
+
+
+def leader_offset(font_pt, line_width, padding=3.):
+    """Native slide pixels. Include the half-stroke, reading gap and rounding."""
+    if not math.isfinite(padding) or padding < 0:
+        raise Invalid("padding must be finite and nonnegative")
+    return max(14., math.ceil(right_end_allowance(font_pt) + line_width/2 + padding + 1.5))
+
+
+def leader(nodes, key, spec, box, pair_origin=None, padding=3.):
     label, trace, spot = [nodes[tag+" "+key] for tag in ("Leader label", "Leader", "Anchor")]
     if spec is None:
         return label, trace, spot
@@ -199,8 +215,10 @@ def leader(nodes, key, spec, box, pair_origin=None):
         cy, width, pt = 129+level*515, 122, 16.
     position(label, (cx, cy-30, width, 60))
     set_text(label, spec["text"], 2, "r" if before else "l", pt=pt, low=13.)
-    # Leave room for the end-of-paragraph glyph included by PowerPoint.
-    u = cx+width+14 if before else cx-14
+    stroke = trace.find("p:spPr/a:ln", NS)
+    stroke_px = int(stroke.get("w", "0"))/9525 if stroke is not None else 0.
+    gap = leader_offset(pt, stroke_px, padding)
+    u = cx+width+gap if before else cx-gap
     if (tx-u)*(1 if before else -1) < 7:
         raise Invalid(f"Move callout {key} to the other side or adjust its target.")
     bend = u+math.copysign(min(35, .42*abs(u-tx)), tx-u)

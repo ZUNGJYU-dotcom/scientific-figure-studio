@@ -1,4 +1,4 @@
-# Verification for v1.0.0
+# Verification for v1.1.0
 
 The example collection was built from [the included project](../skills/scientific-figure-studio/assets/example/project.json). It uses original renderings of a spring compression fixture and a gasketed flow cell. The three separate tactile sensing pictures in the README have their own [credit register](CREDITS.md).
 
@@ -16,20 +16,26 @@ From inside the skill, create a fresh collection, render a proof in PowerPoint a
 ```powershell
 cd skills/scientific-figure-studio
 python scripts/studio.py demo --out demo-files --collection --silhouettes
-.\scripts\office_proof.ps1 -InputFile .\demo-files\collection.pptx -OutputFolder .\proof -Width 1440
-python scripts/studio.py check demo-files/collection.pptx --project assets/example/project.json --metrics proof/metrics.json --silhouettes --strict --require-notes --out measured.json
+python scripts/studio.py proof demo-files/collection.pptx --project assets/example/project.json --silhouettes --require-notes --width 1440 --out proof
 ```
 
 For the independent model checks, follow [the Blender commands](../skills/scientific-figure-studio/references/geometry.md) and run the gauge plan on the additional `rig` view for the intermediate position.
+
+## New regression cases
+
+A right-aligned PowerPoint label at 13.5 pt extended about 4.8 slide pixels beyond its text box. Three callouts passed the earlier rectangle check with an 8-pixel offset. Preflight now accounts for the end of a paragraph and flags all three. The repaired presentation passed the measured check. The test suite uses small fixtures in place of private work.
+
+A marker edge could touch a spring turn or a slot while its center fell on transparent space. The revised PNG check rejects both original positions. The corrected coil marker hits the wire. The channel marker now points at the visible gasket wall. A camera-ray test also detects an opaque part in front of the requested target, including a hand knob in front of a screw.
 
 ## Release checks
 
 | Check | Result |
 | --- | --- |
-| Python 3.12 and 3.13 with Pillow | All 24 tests passed on each interpreter |
-| Base Python without site packages | 23 passed. The optional silhouette test was skipped |
-| Blender 5.3.1 | Six geometry tests passed, including interference, a missed seat, projection overlap, containment and sampled motion |
+| Python 3.12 and 3.13 with Pillow | All 34 tests passed on each interpreter |
+| Base Python without site packages | 32 passed. The two optional silhouette tests were skipped |
+| Blender 5.3.1 | Nine tests passed. Cases include a missed seat, a visible obstruction and camera rays in orthographic and perspective views |
 | Scene examples | 8 named pair checks in each of 3 fixture states, plus 4 checks on the exploded assembly. All 28 passed |
+| Callout targets | All 16 template points hit the expected surface. The example generators also checked 9 landmarks in each fixture state and 8 in the exploded cell |
 | Desktop PowerPoint | Opened, saved a separate copy of each single figure and the combined deck, and reopened each copy |
 | Collection | 7 pages, 7 notes, 355 drawing objects, 176 text objects matched to PowerPoint measurements, 16 anchors, 1 motion arrow, 3 protected features |
 | Collection check | No flagged geometry issues or unsupported elements in the tested collection |

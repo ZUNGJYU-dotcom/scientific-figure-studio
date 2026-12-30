@@ -19,6 +19,31 @@ blender --background --factory-startup --disable-autoexec cell/exploded.blend --
 
 The two scene scripts were tested with Blender 5.3. CPU rendering is the default. Lower sample counts are useful for proofs. Use `--blend` to save editable models. Omitting `--views` renders all available views, including components. Each main PNG has a JSON sidecar. When landmarks exist, their normalized coordinates map to `at` in the project file. Check visibility. A center projected from a model can lie behind another object. Use the visible upper rim for the indicator callout. The spring model exports `indicator` for that landmark and `dial_pivot` for the pointer axis. Keep the pointer clear.
 
+### Check which part is visible at a callout
+
+A dot may touch the drawing yet name the wrong part. Use named targets for precise callouts in a trusted Blender scene. The sample plans below refer to the two fixture views and the exploded cell. Run them after generating the three source scenes above.
+
+```sh
+blender --background --factory-startup --disable-autoexec rig/reference.blend --python-exit-code 1 --python scripts/mesh_check.py -- --plan assets/checks/targets-reference.json --out reference-labels.json
+blender --background --factory-startup --disable-autoexec rig/compressed.blend --python-exit-code 1 --python scripts/mesh_check.py -- --plan assets/checks/targets-compressed.json --out compressed-labels.json
+blender --background --factory-startup --disable-autoexec cell/exploded.blend --python-exit-code 1 --python scripts/mesh_check.py -- --plan assets/checks/targets-exploded.json --out cell-labels.json
+```
+
+A plan can contain `targets`, `pairs` or both. Give each target a descriptive name, its location in the full source image measured from the top left, and the exact Blender object names that can legitimately receive that callout.
+
+```json
+{
+  "targets": [
+    {"name": "Coil", "at": [0.392788, 0.645565], "objects": ["Spring"]},
+    {"name": "Platen", "at": [0.504, 0.518], "objects": ["Moving platen"]}
+  ]
+}
+```
+
+For every sampled frame a camera ray reports the first evaluated surface. A miss or a different object fails the check. Recalculate the target after changing the camera, pose, crop or render aspect ratio. Copy coordinates from the final project and verify object names against the actual scene. The supplied scene scripts also check their own projected landmarks and save the hits under `target_checks` in each labelled view's JSON sidecar.
+
+Use a full-frame orthographic or perspective camera with no render border. This is a geometric check on evaluated meshes and converted curves, text and surfaces. A transparent cover still counts as a surface. Instances, material transparency, collection exclusions, render-specific modifiers and compositing can change the apparent front surface. Check the actual rendering, especially at thin edges, transparent interfaces, holes and coincident faces.
+
 ### Define physical relationships
 
 List the pairs that must remain apart, those that must touch and those that must not obscure one another. Select the relevant object names in the user's own scene. Copy one of the [plans](../assets/checks/gauge.json) into the project. Include the two end states, closest approach and intermediate frames when motion matters.
@@ -60,17 +85,28 @@ The `--project` argument adds checks against the [protected regions](project.md)
 | `line-text`, `edge-text` | Move the line or the label. Include the stroke width and the label's reading direction |
 | `crossed-leaders` | Preserve the vertical order of targets. Swap sides or change the view if two paths still collide |
 | `motion-on-object` | Leave a visible gap between the arrow and the silhouette. Confirm its direction at the point of application |
+| `anchor-center-clear` | The edge of the marker touches the artwork while its center falls in transparent space. Move the center onto the actual wire, rim or channel wall |
 | `anchor-off-object` | Recheck the target coordinates, framing and crop. For a deliberately open feature, check that the marker touches a visible boundary |
 | `text-width`, `rotated-text-overflow` | Shorten the phrase or enlarge the reserved space. Check the font on the target computer |
 | `off-canvas` | Inspect the outermost group and any nested scaling or rotation |
 | `incomplete-metrics` | Rerender from the exact file and check unsupported or renamed objects |
 | `broken-link`, `missing-notes`, `blank-notes` | Repair the presentation source, replace the missing record or rebuild the notes |
 
+The static check reserves one third of an em beyond the end of a right-aligned text box when its font size is available. It works in slide pixels at 96 per inch before group scaling. The callout builder also accounts for half the stroke, the requested reading gap and rounding. The built-in minimum is 14 slide pixels. Real PowerPoint text measurements replace the estimate for their matching labels.
+
 The default checker transforms rectangles through nested groups, rotation and flips. It tests line segments, approximates curves and compares reserved text, image and graphic-frame extents. Transparent whitespace makes some checks conservative. Preset edges and complex shapes are approximations. Filled interiors, invisible overlaps in raster images, arrowhead outlines, text embedded in photos, masters and every Office effect are outside full coverage. Check the `review` list, visible output and the counts. A successful structural check does not verify a citation or the identity of the part a leader touches.
 
 ## 3. Real font and export proof
 
-On Windows with desktop PowerPoint, save a closed local copy with a unique name. The exporter opens it read-only and rejects embedded active objects or externally linked media. Use it with trusted schematic files. It exports a PNG per page and a PDF unless `-SkipPdf` is supplied. Output is written to a new folder.
+On Windows with desktop PowerPoint, save a closed local copy with a unique name. The shortest path to a measured proof is this command.
+
+```powershell
+python scripts/studio.py proof figures/collection.pptx --project work/project.json --out proof --width 2200 --require-notes --silhouettes
+```
+
+Check `proof/report.json` for complete text metrics, the expected object counts and an accepted result. The command prefers an installed PowerShell 7, falls back to Windows PowerShell and respects the host execution policy. If Office is unavailable or the policy prevents execution, inspect a manual export and disclose the missing measurements. A regular `check` or `build` never starts Office.
+
+For separate export and inspection, use the two commands below and choose a fresh folder. The exporter opens it read-only and rejects embedded active objects or externally linked media. Use it with trusted schematic files. It exports a PNG per page and a PDF unless `-SkipPdf` is supplied. Output is written to a new folder.
 
 ```powershell
 .\scripts\office_proof.ps1 -InputFile .\figures\collection.pptx -OutputFolder .\proof -Width 2200
